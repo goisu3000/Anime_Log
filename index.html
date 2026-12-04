@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.4.88">
+<meta name="ani-log-version" content="2.5.0">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -395,6 +395,9 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .annual-e
 .annual-hero-outline svg{display:block;width:100%;height:100%}
 .annual-hero-outline .mascot-line{fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .annual-year-control{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px;color:var(--muted);font-size:var(--fs-md);font-weight:var(--fw-semi);z-index:1}
+.annual-recap-controls{display:flex;align-items:flex-end;justify-content:flex-end;gap:10px;flex-wrap:wrap;max-width:100%;z-index:1;margin-left:auto}
+#annualRecapBtn{min-height:44px;padding:0 15px;border:1px solid var(--accent-border);border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-ink);font-weight:var(--fw-bold);letter-spacing:.04em;white-space:nowrap}
+#annualRecapBtn:disabled{opacity:.45;cursor:default}
 .annual-year-control select{background:var(--surface2);border:1px solid var(--border-ctrl);color:var(--ink);border-radius:var(--radius-sm);height:44px;min-width:140px;padding:0 12px;font-weight:var(--fw-bold);font-size:var(--fs-md);cursor:pointer}
 @media(max-width:740px){.annual-hero-outline{display:none}.annual-year-control{margin-left:auto}}
 .annual-rule{margin:14px 0 20px;color:var(--muted);font-size:var(--fs-md)}
@@ -3142,7 +3145,7 @@ html:has(>body.view-ranking){scrollbar-gutter:stable}
     <section id="annualView" class="hidden" aria-label="年間アニメまとめ">
       <header class="annual-hero">
         <div class="annual-hero-copy"><span class="annual-kicker">MY ANIME YEAR</span><h1><span id="annualHeadingYear">2026</span><span class="annual-heading-unit">年の視聴記録</span></h1><p>毎年刻む、作品と思い出のアニメ総決算</p></div>
-        <label class="annual-year-control" for="annualYear">集計する年<select id="annualYear" aria-label="年間まとめの対象年"></select></label>
+        <div class="annual-recap-controls"><label class="annual-year-control" for="annualYear">集計する年<select id="annualYear" aria-label="年間まとめの対象年"></select></label><button type="button" id="annualRecapBtn" disabled title="選択した年の視聴記録を振り返る">✦ RECAP</button></div>
         <div class="annual-hero-outline" aria-hidden="true"><svg viewBox="0 0 320 320" role="presentation" focusable="false"><circle class="mascot-line" cx="124" cy="75" r="20"/><circle class="mascot-line" cx="240" cy="75" r="20"/><path class="mascot-line" d="M96 92c18-18 42-28 86-28 43 0 68 10 86 28 20 20 31 49 31 83v54c0 24-9 42-26 54-16 12-39 18-63 18H154c-24 0-47-6-63-18-17-12-26-30-26-54v-54c0-34 11-63 31-83Z"/><path class="mascot-line" d="M100 143l10 10"/><path class="mascot-line" d="M262 143l-10 10"/><path class="mascot-line" d="M120 189c8-6 19-9 29-9 14 0 24 5 30 15"/><path class="mascot-line" d="M242 189c-8-6-19-9-29-9-14 0-24 5-30 15"/><circle class="mascot-line" cx="154" cy="195" r="7"/><circle class="mascot-line" cx="210" cy="195" r="7"/><path class="mascot-line" d="M174 221c5-4 10-6 16-6 6 0 12 2 17 6"/><path class="mascot-line" d="M176 232c5 4 10 6 16 6 6 0 12-2 17-6"/><path class="mascot-line" d="M134 223l-8 16"/><path class="mascot-line" d="M146 221l-7 16"/><path class="mascot-line" d="M222 223l8 16"/><path class="mascot-line" d="M234 221l7 16"/><path class="mascot-line" d="M106 247c-23 0-41 18-41 41v12"/><path class="mascot-line" d="M258 247c23 0 41 18 41 41v12"/><path class="mascot-line" d="M66 294v12"/><path class="mascot-line" d="M299 294v12"/></svg></div>
       </header>
 
@@ -5901,6 +5904,34 @@ function annualData(year){
  });
  return {all,works,rated,missingDate,missingGenres,ranked,monthCounts,ratingCounts,unknownMonth,movieCount,noteCount,genres:[...genres.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'))};
 }
+// Read-only RECAP adapter. All records are selected by the existing annualData.
+let annualRecapModule=null,annualRecapLoading=false,annualRecapRequest=0;
+function updateRecapButton(count){const b=$('#annualRecapBtn');b.disabled=annualRecapLoading||!count||window.__formalStorage?.ready!==true;b.title=count?'選択した年の視聴記録を振り返る':'視聴完了作品がある年で見られます'}
+function invalidateAnnualRecap(){annualRecapRequest++;annualRecapModule?.closeAnnualRecap()}
+function buildRecapSnapshot(year){
+ const d=annualData(year),themes=new Map();let themeKnown=0;
+ for(const a of d.works){const tags=cleanAnalysisMeta(a.analysisMeta)?.themes||[];if(tags.length)themeKnown++;
+  for(const t of tags){const key=t.id?'id:'+t.id:'name:'+t.name.trim().toLowerCase();if(!themes.has(key))themes.set(key,{name:genreJa(t.name),count:0});themes.get(key).count++}}
+ const sortedThemes=[...themes.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));
+ const now=new Date(),current=year===now.getFullYear();
+ return {year,works:d.works.length,movies:d.movieCount,notes:d.noteCount,ratings:d.ratingCounts.slice(),months:d.monthCounts.slice(),unknown:d.unknownMonth,
+  genreKnown:d.works.length-d.missingGenres.length,themeKnown,genres:d.genres.slice(0,3).map(g=>[g.name,g.count]),themes:sortedThemes.slice(0,4).map(g=>[g.name,g.count]),
+  top:d.ranked.slice(0,5).map((a,i)=>({title:String(a.title||'タイトル不明'),score:readReview(a.review).overall,...(i===0?{note:readNote(a)?.text||''}:{})})),
+  asOf:current?`${year}年${now.getMonth()+1}月${now.getDate()}日現在`:'',asOfMonth:current?now.getMonth()+1:0};
+}
+$('#annualRecapBtn').addEventListener('click',async()=>{
+ if(annualRecapLoading||mode!=='annual'||window.__formalStorage?.ready!==true||document.querySelector('dialog[open]'))return;
+ const year=annualYear,storage=window.__formalStorage,request=++annualRecapRequest;
+ const isAvailable=()=>request===annualRecapRequest&&mode==='annual'&&annualYear===year&&window.__formalStorage===storage&&storage.ready===true;
+ annualRecapLoading=true;$('#annualRecapBtn').disabled=true;
+ try{
+  const mod=await import('/client/recap.mjs');if(!isAvailable())return;annualRecapModule=mod;
+  await mod.prepareRecap();if(!isAvailable()||document.querySelector('dialog[open]'))return;
+  const snapshot=buildRecapSnapshot(year);if(!snapshot.works)return;
+  mod.openAnnualRecap({snapshot,triggerEl:$('#annualRecapBtn'),isAvailable});
+ }catch{if(isAvailable())toast('RECAPを開けませんでした。もう一度お試しください。','error')}
+ finally{annualRecapLoading=false;if(mode==='annual')updateRecapButton(annualData(annualYear).works.length)}
+});
 function annualNoContent(title,text){return `<div class="annual-empty"><strong>${safeText(title)}</strong>${safeText(text)}</div>`}
 function renderAnnual(){
  if(mode!=='annual')return;
@@ -5908,6 +5939,7 @@ function renderAnnual(){
  $('#annualYear').innerHTML=options.map(y=>`<option value="${y}" ${y===annualYear?'selected':''}>${y}年</option>`).join('');
  $('#annualHeadingYear').textContent=annualYear;
  const d=annualData(annualYear);
+ updateRecapButton(d.works.length);
  const average=d.rated.length?d.rated.reduce((t,a)=>t+readReview(a.review).overall,0)/d.rated.length:null;
  const metrics=[
   {label:'視聴完了',value:d.works.length,unit:'作品',note:'見終わった年を記録した作品'},
@@ -5934,9 +5966,11 @@ function renderAnnual(){
  $('#breadcrumb').textContent='年間まとめ';
 }
 function exitAnnual(){
+ invalidateAnnualRecap();
  if(mode==='annual'){$('#annualView').classList.add('hidden');document.body.classList.remove('view-annual');$$('[data-annual-open]').forEach(b=>b.classList.remove('active'));}
 }
 function showAnnual(){
+ invalidateAnnualRecap();
  closeSuggestions();closeDetail(false);exitSharedView();exitRanking();activeController?.abort();requestCounter++;loading=false;
  mode='annual';document.body.classList.remove('saved-mode');document.body.classList.add('view-annual');$('#annualView').classList.remove('hidden');
  $$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='saved'&&b.closest('.mobile-bottom')));
@@ -5945,7 +5979,7 @@ function showAnnual(){
  renderAnnual();window.scrollTo({top:0,behavior:'instant'});
 }
 $$('[data-annual-open]').forEach(b=>b.addEventListener('click',()=>showAnnual()));
-$('#annualYear').addEventListener('change',e=>{const y=Number(e.target.value);if(annualYears().includes(y)){annualYear=y;renderAnnual();aniHistorySave()}});
+$('#annualYear').addEventListener('change',e=>{const y=Number(e.target.value);if(annualYears().includes(y)){invalidateAnnualRecap();annualYear=y;renderAnnual();aniHistorySave()}});
 $('#annualView').addEventListener('click',e=>{
  const b=e.target.closest('[data-detail-id]');if(b){openDetail(detailSource(b.dataset.detailId));return}
  if(e.target.closest('[data-annual-missing]')){finishedYearFilter='unknown';showSaved('watched');return}

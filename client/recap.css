@@ -1,0 +1,173 @@
+/* RECAP only. Derived from approved design prototype v2. */
+#annualRecapDialog{color-scheme:dark;--lime:#c4e995;--cyan:#88dcee;--pink:#edb6dc;--gold:#f2c86c;--ink:#f0f4f2;--muted:#a8b8c4;--bg:#111417;font-family:Inter,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP",system-ui,sans-serif;font-size:14px;line-height:normal;font-weight:400;letter-spacing:normal;font-synthesis:none;border-radius:0;box-shadow:none}
+#annualRecapDialog *,#annualRecapDialog *::before,#annualRecapDialog *::after{box-sizing:border-box}
+#annualRecapDialog button{font:inherit;color:inherit;cursor:pointer;border:0;appearance:none}
+#annualRecapDialog button:disabled{cursor:default;opacity:.45}
+#annualRecapDialog button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+#annualRecapDialog svg{display:block}
+#annualRecapDialog h2,#annualRecapDialog h3,#annualRecapDialog p{margin:0;color:inherit;font-size:inherit;line-height:inherit}
+#annualRecapDialog label{margin:0;display:block;font-weight:inherit;font-size:inherit}
+#annualRecapDialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;background:#0b0d0f;color:var(--ink);overflow:hidden;overscroll-behavior:contain}
+#annualRecapDialog::backdrop{background:#0b0d0f}
+#annualRecapDialog .recap-shell{height:100%;width:100%;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 45%,#22292b 0%,#0b0d0f 68%)}
+#annualRecapDialog .stage{--theme:#17241d;--ac:var(--lime);position:relative;display:flex;flex-direction:column;height:min(100%,900px);width:min(100%,506px,calc(100dvh * .69));isolation:isolate;overflow:hidden;background:var(--theme);transition:background-color 300ms ease;border:1px solid #ffffff12;border-radius:22px;box-shadow:0 32px 100px #0009}
+#annualRecapDialog .stage:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff5 0.65px,transparent .65px);background-size:13px 13px;mask-image:linear-gradient(145deg,#000,transparent 55%)}
+#annualRecapDialog .stage:after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-100px;bottom:-90px;width:260px;height:260px;border:1px solid var(--ac);opacity:.12;border-radius:50%;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff05;transition:transform 500ms ease}
+#annualRecapDialog .stage[data-page="peak"]:after{transform:translate(-150px,-90px) scale(1.3)}
+#annualRecapDialog .stage[data-page="ratings"]:after{transform:translate(-130px,0) scale(.7)}
+#annualRecapDialog .stage[data-page="best"]:after{transform:translate(20px,-280px)}
+#annualRecapDialog .hud{position:relative;flex:none;padding: max(16px,env(safe-area-inset-top)) 24px 4px;z-index:3}
+#annualRecapDialog .progress{display:flex;gap:5px;height:4px}
+#annualRecapDialog .progress span{flex:1;border-radius:8px;background:#ffffff26}
+#annualRecapDialog .progress span.done{background:var(--ac);opacity:.60}
+#annualRecapDialog .progress span.now{background:var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 45%,transparent)}
+#annualRecapDialog .hudline{display:flex;align-items:center;justify-content:space-between;margin-top:10px;height:44px}
+#annualRecapDialog .hud-brand{font-size:12px;letter-spacing:.15em;font-weight:850;color:var(--ac)}
+#annualRecapDialog .close{background:transparent;font-size:29px;line-height:1;width:44px;height:44px;color:var(--ink);border-radius:50%}
+#annualRecapDialog .close:hover{background:#ffffff12}
+#annualRecapDialog .content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;display:flex;flex-direction:column;position:relative;padding:14px 28px 20px;justify-content:safe center}
+#annualRecapDialog .page{width:100%;margin:auto 0;position:relative;min-width:0;overflow-wrap:anywhere}
+#annualRecapDialog .eyebrow{font-size:11px;letter-spacing:.20em;font-weight:800;color:var(--ac);display:flex;align-items:center;gap:9px;margin-bottom:14px}
+#annualRecapDialog .eyebrow:before{content:"";width:7px;height:7px;background:var(--ac);border-radius:2px;transform:rotate(45deg)}
+#annualRecapDialog .headline{font-size:clamp(17px,4.8vw,25px);font-weight:700;line-height:1.55;letter-spacing:-.035em}
+#annualRecapDialog .muted{color:#c3cfce;font-size:12px;line-height:1.6}
+#annualRecapDialog .number{font-size:clamp(80px,23vw,146px);font-weight:900;letter-spacing:-.09em;line-height:.96;font-variant-numeric:tabular-nums;color:var(--ac);display:block}
+#annualRecapDialog .footer{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 28px max(16px,env(safe-area-inset-bottom));font-size:10px;color:#c3cfce;letter-spacing:.12em;min-height:48px}
+#annualRecapDialog .footer .count{font-variant-numeric:tabular-nums}
+#annualRecapDialog .nav{position:absolute;z-index:5;width:52px;height:52px;display:grid;place-items:center;border:1px solid #ffffff26;border-radius:50%;background:#ffffff08;font-size:28px;color:#dce4df;top:50%;transform:translateY(-50%)}
+#annualRecapDialog .nav:hover{background:#ffffff20}
+#annualRecapDialog .nav.prev{right:calc(50% + min(253px,100dvh * .345) + 24px)}
+#annualRecapDialog .nav.next{left:calc(50% + min(253px,100dvh * .345) + 24px)}
+#annualRecapDialog .nav:disabled{opacity:.18}
+#annualRecapDialog .reveal{animation:anirecap-rise .5s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0)*65ms)}
+@keyframes anirecap-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+#annualRecapDialog .opening .eyebrow{justify-content:center}
+#annualRecapDialog .opening{text-align:center}
+#annualRecapDialog .tile-art{width:min(100%,350px);margin:0 auto 5px;aspect-ratio:1.06;overflow:visible}
+#annualRecapDialog .tile-art .tile{transform-box:fill-box;transform-origin:center;animation:anirecap-tile .66s cubic-bezier(.18,.85,.29,1.16) both;animation-delay:calc(var(--i)*75ms)}
+@keyframes anirecap-tile{from{opacity:0;translate:var(--dx) var(--dy);scale:.72;rotate:-12deg}to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
+#annualRecapDialog .recap-word{font-size:clamp(50px,13.7vw,83px);font-weight:950;letter-spacing:-.075em;line-height:1.05;color:#f0f4f2;margin:0 auto 14px}
+#annualRecapDialog .intro-copy{font-size:15px;font-weight:650;color:var(--lime);line-height:1.7}
+#annualRecapDialog .date{font-size:10px;letter-spacing:.1em;margin-top:15px;color:#b6c6b8}
+#annualRecapDialog .year-main{margin:22px 0 30px;position:relative}
+#annualRecapDialog .year-main .unit{font-size:23px;color:var(--ink);font-weight:700;margin-left:5px}
+#annualRecapDialog .year-ornament{position:absolute;right:0;top:10px;width:74px;height:74px;border:1px solid #88dcee66;border-radius:50%;transform:rotate(-12deg)}
+#annualRecapDialog .year-ornament:before,#annualRecapDialog .year-ornament:after{position:absolute;content:"";inset:15px;border:1px solid #88dcee44;border-radius:8px;transform:rotate(45deg)}
+#annualRecapDialog .year-ornament:after{inset:28px;background:var(--ac);border:none}
+#annualRecapDialog .year-sub{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid #ffffff33;padding-top:23px}
+#annualRecapDialog .subnum{font-size:clamp(30px,9vw,49px);line-height:1;font-weight:850;letter-spacing:-.05em}
+#annualRecapDialog .sub-label{font-size:12px;color:#c1d7df;display:block;margin-top:8px}
+#annualRecapDialog .month-main{display:flex;align-items:baseline;gap:14px;margin:12px 0 20px;flex-wrap:wrap}
+#annualRecapDialog .month-main strong{font-size:clamp(44px,13vw,76px);color:var(--ac);line-height:1.1;letter-spacing:-.065em}
+#annualRecapDialog .month-main strong.ties{font-size:clamp(24px,7vw,38px);line-height:1.4;letter-spacing:-.03em}
+#annualRecapDialog .month-main span{font-size:18px;font-weight:750}
+#annualRecapDialog .month-plot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:clamp(130px,25dvh,205px);border-bottom:1px solid #ffffff40;padding-bottom:2px;margin:0 0 28px}
+#annualRecapDialog .month-col{height:100%;display:flex;align-items:flex-end;position:relative;min-width:0}
+#annualRecapDialog .month-bar{width:100%;height:var(--height);min-height:2px;border-radius:5px 5px 1px 1px;background:#ffffff35;transform-origin:bottom;animation:anirecap-grow .6s cubic-bezier(.18,.8,.25,1) both;animation-delay:calc(var(--i)*32ms)}
+#annualRecapDialog .month-col.peak .month-bar{background:var(--ac)}
+#annualRecapDialog .month-col.future .month-bar{background:#ffffff13}
+#annualRecapDialog .month-col b{position:absolute;bottom:calc(var(--height) + 5px);left:50%;transform:translateX(-50%);font-size:10px;color:var(--ac);font-weight:800}
+#annualRecapDialog .month-col label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:#d4c5d6;white-space:nowrap}
+#annualRecapDialog .month-col.future label{color:#aaa0ac;opacity:.55}
+@keyframes anirecap-grow{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
+#annualRecapDialog .rating-main{display:flex;align-items:baseline;gap:7px;margin:12px 0 5px}
+#annualRecapDialog .rating-main .number{color:var(--ink);font-size:clamp(68px,19vw,112px)}
+#annualRecapDialog .rating-main .unit{color:#cfbd9e;font-size:23px}
+#annualRecapDialog .dist{display:grid;gap:8px;margin:24px 0}
+#annualRecapDialog .dist-row{display:grid;grid-template-columns:31px 1fr 28px;gap:10px;align-items:center;font-size:12px;color:#e0d7ca}
+#annualRecapDialog .track{background:#ffffff12;height:9px;border-radius:5px;overflow:hidden}
+#annualRecapDialog .fill{height:100%;background:#a79d89;border-radius:5px;transform-origin:left;animation:anirecap-stretch .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+#annualRecapDialog .dist-row:first-child .fill{background:var(--gold)}
+#annualRecapDialog .dist-row strong{text-align:right;font-variant-numeric:tabular-nums}
+@keyframes anirecap-stretch{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#annualRecapDialog .gold-feature{border:1px solid #f2c86c55;border-radius:14px;background:#f2c86c0b;padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#annualRecapDialog .gold-feature .stars{letter-spacing:.1em;color:var(--gold);font-size:16px}
+#annualRecapDialog .gold-feature strong{font-size:31px;color:var(--gold);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#annualRecapDialog .gold-feature small{font-size:12px;letter-spacing:0}
+#annualRecapDialog .best-title{font-size:clamp(21px,5.5vw,33px);font-weight:850;letter-spacing:-.035em;line-height:1.4;overflow-wrap:anywhere}
+#annualRecapDialog .winner{margin-top:15px;padding:20px 17px 18px;border-top:1px solid #f2c86c7a;border-bottom:1px solid #f2c86c42;position:relative;background:linear-gradient(130deg,#f2c86c0b,transparent 70%);border-radius:2px}
+#annualRecapDialog .rank-one{display:flex;gap:10px;align-items:center;color:var(--gold);font-size:11px;letter-spacing:.15em;margin-bottom:8px}
+#annualRecapDialog .rank-one strong{font-size:45px;line-height:1;font-weight:900;letter-spacing:-.08em}
+#annualRecapDialog .winner .stars{color:var(--gold);font-size:14px;letter-spacing:.1em;margin-top:9px}
+#annualRecapDialog .quote{border-left:2px solid var(--gold);padding:1px 0 1px 11px;margin:13px 0 0;color:#e0e7dc;font-size:13px;line-height:1.65;white-space:pre-wrap}
+#annualRecapDialog .quote small{display:block;font-size:10px;color:#b3bfb2;margin-bottom:4px}
+#annualRecapDialog .runners{display:grid;gap:0;margin-top:12px}
+#annualRecapDialog .runner{display:grid;grid-template-columns:28px minmax(0,1fr) 31px;align-items:center;gap:7px;border-bottom:1px solid #ffffff14;padding:10px 0;font-size:13px;line-height:1.45}
+#annualRecapDialog .runner .rank{font-size:14px;font-weight:800;color:var(--ac);letter-spacing:.03em}
+#annualRecapDialog .runner .score{color:var(--gold);font-size:11px;text-align:right;white-space:nowrap}
+#annualRecapDialog .summary-card{padding:20px;border:1px solid #c4e99555;border-radius:17px;background:#141b18;position:relative;overflow:hidden}
+#annualRecapDialog .summary-card:after{content:"";position:absolute;pointer-events:none;width:95px;height:95px;top:-26px;right:-27px;border:1px solid #c4e99540;border-radius:18px;transform:rotate(18deg);box-shadow:0 0 0 15px #c4e99508}
+#annualRecapDialog .summary-year{font-size:clamp(48px,14vw,74px);letter-spacing:-.075em;color:var(--lime);font-weight:900;line-height:1.05}
+#annualRecapDialog .summary-label{font-size:10px;color:#bfd0be;letter-spacing:.15em;margin-bottom:9px}
+#annualRecapDialog .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:19px;padding-top:16px;border-top:1px solid #ffffff25}
+#annualRecapDialog .summary-grid strong{font-size:28px;font-weight:850;letter-spacing:-.04em;display:block;line-height:1.1}
+#annualRecapDialog .summary-grid span{font-size:11px;color:#b5c6b7}
+#annualRecapDialog .summary-best{border-top:1px solid #ffffff25;margin-top:17px;padding-top:13px}
+#annualRecapDialog .summary-best small{font-size:10px;color:var(--lime);letter-spacing:.12em}
+#annualRecapDialog .summary-best p{font-size:15px;font-weight:700;line-height:1.55;margin-top:6px}
+#annualRecapDialog .ending-copy{text-align:center;margin:20px 0 14px;font-size:14px;color:#dfe9db}
+#annualRecapDialog .end-actions{display:flex;gap:9px;flex-wrap:wrap}
+#annualRecapDialog .end-actions button{flex:1;border-radius:9px;min-height:44px;padding:11px 9px;font-size:12px;font-weight:750;background:transparent;border:1px solid #c4e99570;color:var(--lime)}
+#annualRecapDialog .end-actions .return{background:var(--lime);color:#182414;border-color:var(--lime)}
+#annualRecapDialog .end-actions button:hover{filter:brightness(1.12)}
+@media (max-width:700px){
+#annualRecapDialog .stage{width:100%;height:100%;max-width:none;border:0;border-radius:0;box-shadow:none}
+#annualRecapDialog .nav{display:none}
+#annualRecapDialog .hud{padding-left:22px;padding-right:22px}
+#annualRecapDialog .content{padding:10px 24px 16px}
+#annualRecapDialog .footer{padding-left:24px;padding-right:24px}
+}
+@media (min-width:701px) and (max-height:650px){
+#annualRecapDialog .stage{width:min(500px,calc(100dvh * .83));border-radius:12px}
+#annualRecapDialog .nav.prev{right:auto;left:22px}
+#annualRecapDialog .nav.next{left:auto;right:22px}
+}
+@media (max-height:620px){
+#annualRecapDialog .content{justify-content:flex-start}
+#annualRecapDialog .page{margin:auto 0}
+#annualRecapDialog .tile-art{width:min(58%,235px)}
+#annualRecapDialog .recap-word{font-size:48px}
+#annualRecapDialog .year-main{margin:15px 0}
+#annualRecapDialog .number{font-size:90px}
+#annualRecapDialog .month-plot{height:105px}
+#annualRecapDialog .dist{gap:5px;margin:12px 0}
+#annualRecapDialog .winner{padding:12px}
+#annualRecapDialog .runner{padding:6px 0}
+#annualRecapDialog .summary-card{padding:14px}
+#annualRecapDialog .summary-grid{gap:9px;margin-top:12px;padding-top:12px}
+#annualRecapDialog .ending-copy{margin:12px 0}
+#annualRecapDialog .hudline{height:40px}
+#annualRecapDialog .footer{min-height:36px;padding-top:5px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+#annualRecapDialog,#annualRecapDialog *,#annualRecapDialog::before,#annualRecapDialog *::before,#annualRecapDialog::after,#annualRecapDialog *::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+#annualRecapDialog .taste-page .eyebrow{margin-bottom:8px}
+#annualRecapDialog .taste-page .headline{margin:0 0 14px}
+#annualRecapDialog .taste-genre,#annualRecapDialog .taste-themes{margin-top:12px}
+#annualRecapDialog .taste-kicker{font-size:13px;font-weight:800;color:#e7f3ed;display:flex;align-items:center;justify-content:space-between;letter-spacing:.02em}
+#annualRecapDialog .taste-kicker span{font-size:10px;color:var(--ac);letter-spacing:.15em}
+#annualRecapDialog .taste-art{display:block;width:100%;height:auto;max-height:clamp(160px,33dvh,300px);margin:3px auto}
+#annualRecapDialog .taste-bubble{transform-origin:0 0;animation:anirecap-taste-grow .65s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(100ms + var(--i)*90ms)}
+@keyframes anirecap-taste-grow{from{transform:scale(.03);opacity:0}to{transform:scale(1);opacity:1}}
+#annualRecapDialog .taste-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:12px;color:#e2f0e9}
+#annualRecapDialog .taste-legend span{display:inline-flex;align-items:center;gap:5px}
+#annualRecapDialog .taste-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+#annualRecapDialog .taste-legend b{font-variant-numeric:tabular-nums}
+#annualRecapDialog .taste-note{font-size:10px;color:#a8bcb4;margin:6px 0 0;line-height:1.5}
+#annualRecapDialog .taste-themes{border-top:1px solid #ffffff20;padding-top:12px}
+#annualRecapDialog .theme-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+#annualRecapDialog .theme-tags>span{display:flex;align-items:center;gap:8px;border:1px solid #9de0c84a;border-radius:30px;padding:6px 9px;color:#e4f3ed;font-size:12px}
+#annualRecapDialog .theme-tags b{color:#9de0c8;font-variant-numeric:tabular-nums}
+#annualRecapDialog .theme-tags small{font-size:9px;margin-left:2px;font-weight:400}
+#annualRecapDialog .taste-foot{margin-top:12px}
+@media (max-height:700px){
+#annualRecapDialog .taste-art{max-height:26dvh}
+#annualRecapDialog .taste-page .headline{margin-bottom:8px}
+#annualRecapDialog .taste-genre,#annualRecapDialog .taste-themes{margin-top:8px}
+#annualRecapDialog .taste-themes{padding-top:8px}
+#annualRecapDialog .taste-foot{margin-top:6px}
+}
+#annualRecapDialog .best-title,#annualRecapDialog .runner,#annualRecapDialog .summary-best,#annualRecapDialog .quote,#annualRecapDialog .taste-legend,#annualRecapDialog .theme-tags{overflow-wrap:anywhere}
+#annualRecapDialog .month-main strong{overflow-wrap:anywhere}
+#annualRecapDialog .content{overscroll-behavior:contain}
