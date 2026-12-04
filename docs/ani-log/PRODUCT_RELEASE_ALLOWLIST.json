@@ -61,7 +61,7 @@
     "client/v411-approved-device-resume.mjs": "261436a4f3fa6b2e9995c34806b5529c35dae7efffe848ac0d52d912114f53b3",
     "client/v411-https-staging-page-entry.mjs": "d8dcb1a305222011fafadd96086c059c648178cee869c924894885e4fad95024",
     "client/verified-wal-cache-poc.mjs": "45454a7ece643d941085a19cf4e504ef6ed64dbc2c97bf929d0b12f2e439cf8b",
-    "index.html": "ce6e74a45abf856c36354fdaf1ae4d4b5090fd8a12c1c517c80a43d875235cf2",
+    "index.html": "37f623b4c2c7044e29cf342be3da324d458a187a1dedc3c4203f48ea432bf214",
     "notice/broadcast-clock.mjs": "2cc703b1a7ace8c9d0390f82c0ea879cc0b1face68ab317ce8c32241dcdd1888",
     "notice/episode-auto.mjs": "9269040483141a046396c87052a85b24e711d7503a56315c15cabfdcc099fe0d",
     "shared/rank-semantics.mjs": "14887c95c57a0827356f3bd216a4cb8e296ac26bb23f51eb4a60247b99980ede",
@@ -77,7 +77,7 @@
     "tests/",
     ".vercelignore"
   ],
-  "note": "Prepared v2.5.0 delivery bytes:68 static runtime assets + vercel.json. RECAP integrated into v2.4.88; all existing changes retained. Development evidence excluded. Release commit recorded separately after creation.",
-  "baseCommit": "c59f285f99de03771453783f2830fa41d6d5ba79",
-  "releaseVersion": "2.5.0"
+  "note": "Prepared2.5.1 delivery69 bytes. Only annual RECAP/year DOM order and version changed from2.5.0. Release commit recorded separately.",
+  "baseCommit": "73f6af8f48d514f09765500bb80d1eede834b169",
+  "releaseVersion": "2.5.1"
 }
