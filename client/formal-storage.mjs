@@ -3,7 +3,7 @@
  */
 import {appToSnapshot,snapshotToApp} from './app-bridge.mjs';
 import {assertMixedMap,assertMixedTombstones} from './v29-mixed-record-gate.mjs';
-import {parseLosslessObject} from './v351-readonly-general-id-preflight.mjs';
+import {parseLosslessObject,parseLosslessBackup} from './v351-readonly-general-id-preflight.mjs';
 import {checkLineage} from '../shared/sync-lineage.mjs';
 import {digestText} from '../shared/registration-ticket.mjs';
 import {mergeSnapshots} from '../sync-core.mjs';
@@ -277,7 +277,7 @@ export function createFormalStorage({vault,independentVault,now=()=>new Date().t
   },
   restoreBackup(raw,{replace=false,restoreWeekly=true}={}){return transaction(async()=>{
    editable();
-   const incoming=decodeFormalBackup(raw),current=read(),candidate=cp(current);
+   const incoming=decodeBackupFile(raw),current=read(),candidate=cp(current);
    if(incoming.weeklyOptions.__syncLineage&&canonical(incoming.weeklyOptions.__syncLineage)!==canonical(current.weeklyOptions.__syncLineage))stop('BACKUP_LINEAGE_MISMATCH');
    // A backup is not a concurrent replica. No field is chosen by timestamp.
    for(const [id,record] of Object.entries(incoming.records)){
@@ -348,4 +348,16 @@ export function createFormalStorage({vault,independentVault,now=()=>new Date().t
     if(!connection||connection.boxId!==line.boxId||connection.api!==line.api)stop('LINEAGE_CONNECTION_REQUIRED');return}
    if(state.weeklyOptions.__migration?.history==='unknown')stop('HISTORICAL_DELETIONS_UNCONFIRMED')}
  });
+}
+
+// Only explicit backup-file consumers select this entry. Legacy forms keep their old budget.
+export function decodeBackupFile(raw){
+ const dump=typeof raw==='string'?parseLosslessBackup(raw):parseLosslessBackup(JSON.stringify(raw));
+ if(dump.app==='ANI:LOG'&&[4,5].includes(dump.version)&&dump.format==='encrypted-primary-portable'){
+  const app=validateFormalApp(dump.state);
+  if(dump.items!==undefined&&!same(dump.items,Object.values(app.records)))stop('BACKUP_ALIAS_MISMATCH');
+  if(dump.weeklyOptions!==undefined&&!same(dump.weeklyOptions,app.weeklyOptions))stop('BACKUP_ALIAS_MISMATCH');
+  return app;
+ }
+ return decodeFormalBackup(raw);
 }

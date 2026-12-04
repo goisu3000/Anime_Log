@@ -1,6 +1,6 @@
 import {buildConflictReview,applyConflictChoices,rankEditorRows} from './conflict-resolution-plan.mjs';
 import {appToSnapshot,snapshotToApp} from './app-bridge.mjs';
-import {canonical,decodeFormalBackup,validateFormalApp} from './formal-storage.mjs';
+import {canonical,decodeBackupFile,validateFormalApp} from './formal-storage.mjs';
 import {encryptSnapshot,decryptSnapshot} from '../sync-core.mjs';
 import {assessEncryptedPut} from '../shared/wire-limits.mjs';
 import {confirmTransportAndCommitVault} from './v401-confirmed-worker-vault-commit.mjs';
@@ -34,7 +34,7 @@ export function createConflictResolution({vault,transport,isPaused,isQuiescent,w
    const bytes=new TextEncoder().encode(JSON.stringify(backup));if(bytes.length>12000000)stop('BACKUP_CAPACITY');
    const result=await saveAndReadBackBackup({bytes:new Uint8Array(bytes)});
    if(result?.savedConfirmed!==true||!(result.readBack instanceof Uint8Array)||result.readBack.length!==bytes.length||result.readBack.some((x,i)=>x!==bytes[i]))stop('BACKUP_NOT_VERIFIED');
-   if(!same(decodeFormalBackup(new TextDecoder('utf-8',{fatal:true}).decode(result.readBack)),raw))stop('BACKUP_NOT_RESTORABLE');
+   if(!same(decodeBackupFile(new TextDecoder('utf-8',{fatal:true}).decode(result.readBack)),raw))stop('BACKUP_NOT_RESTORABLE');
    await unchanged();await remoteUnchanged();phase='backed-up';return {verified:true};
   })},
   async previewRanking({reviewToken,choices,unitId,membershipSource}={}){return act(async()=>{

@@ -11,7 +11,7 @@ function put(s,path,source){const keys=parts(path);let parent=s;for(const k of k
  const key=keys.at(-1);if(['__proto__','constructor','prototype'].includes(key))stop('UNSAFE_PATH');if(source.missing)delete parent[key];else parent[key]=cp(source.value);
 }
 const category=p=>{const k=parts(p);return k[0]==='settings'?'settings':k[2]==='watchedEpisodes'?'progress':k[2]==='status'?'status':k[2]?.startsWith('note')?'note':k[2]?.startsWith('review')?'review':'other'};
-const fields={watchedEpisodes:'視聴話数',status:'視聴状況',review:'評価',overall:'総合評価',aspects:'詳細評価',story:'ストーリー',visual:'映像',characters:'キャラクター',music:'音楽',note:'メモ',text:'メモ',noteDeletedAt:'メモの削除',reviewDeletedAt:'評価の削除',completedOn:'視聴完了日',streamPreference:'視聴サイト',weeklySchedule:'週間予定',weeklyOptions:'カレンダー設定',updatedAt:'更新情報',rankUpdatedAt:'順位情報'};
+const fields={watchedEpisodes:'視聴話数',status:'視聴状況',review:'評価',overall:'総合評価',aspects:'詳細評価',story:'ストーリー',visual:'映像',character:'キャラクター',music:'音楽',note:'メモ',text:'メモ',noteDeletedAt:'メモの削除',reviewDeletedAt:'評価の削除',completedOn:'視聴完了日',streamPreference:'視聴サイト',weeklySchedule:'週間予定',weeklyOptions:'カレンダー設定',updatedAt:'更新情報',rankUpdatedAt:'順位情報'};
 function label(path){const keys=parts(path);return fields[keys.at(-1)]??fields[keys[2]]??'保存内容'}
 function state(s,id){return own(s.records,id)?{kind:'live',record:cp(s.records[id])}:own(s.tombstones,id)?{kind:'deleted',deletedAt:s.tombstones[id].deletedAt}:{kind:'unknown'}}
 function rankComponents(snapshots,ids){
@@ -73,7 +73,7 @@ function manual(unit,value){
  if(field==='watchedEpisodes'&&Number.isInteger(value)&&value>=0&&value<=9999)return {value};
  if(field==='status'&&['watching','watched','planned','paused','dropped'].includes(value))return {value};
  if(field==='overall'&&Number.isInteger(value)&&value>=1&&value<=5)return {value};
- if(['story','visual','characters','music'].includes(field)&&path.includes('aspects')&&Number.isInteger(value)&&value>=1&&value<=4)return {value};
+ if(['story','visual','character','music'].includes(field)&&path.includes('aspects')&&Number.isInteger(value)&&value>=1&&value<=4)return {value};
  if(path[2]==='note'&&field==='text'&&typeof value==='string'&&value.trim().length>0&&value.trim().length<=500)return {value:value.trim()};
  if(path[2]==='note'&&field==='note'&&typeof value==='string'&&value.trim().length>0&&value.trim().length<=500)return {value:{text:value.trim(),updatedAt:new Date().toISOString()}};
  stop('MANUAL_VALUE_NOT_SUPPORTED');
@@ -82,7 +82,7 @@ export function manualConflictKind(unit){
  if(unit.kind==='lifecycle'&&unit.property==='note')return 'note';
  if(unit.kind!=='field')return null;const p=parts(unit.paths[0]),f=p.at(-1);
  if(f==='status')return 'status';if(f==='watchedEpisodes')return 'episodes';if(f==='overall')return 'rating';
- if(['story','visual','characters','music'].includes(f)&&p.includes('aspects'))return 'aspect';if(p[2]==='note'&&['text','note'].includes(f))return 'note';return null;
+ if(['story','visual','character','music'].includes(f)&&p.includes('aspects'))return 'aspect';if(p[2]==='note'&&['text','note'].includes(f))return 'note';return null;
 }
 export function applyConflictChoices({review,base,local,remote,choices}={}){
  const current=buildConflictReview(base,local,remote);if(!same(current.units.map(u=>[u.id,u.paths]),review.units.map(u=>[u.id,u.paths])))stop('PLAN_CHANGED');

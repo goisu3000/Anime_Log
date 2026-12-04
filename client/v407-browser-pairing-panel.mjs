@@ -87,7 +87,7 @@ export function mountV407PairingPanel({root,syncFactory,getPassphrase,automaticM
     if(recoveryKind==='APPROVAL_UNAVAILABLE')phase='OWNER_APPROVAL_BLOCKED';
     if(['CODE_NOT_MATCHED','NOT_CLAIMED'].includes(recoveryKind))code.value='';
     if(['INVITATION_EXPIRED','INVITATION_DENIED','INVITATION_USED','UNAVAILABLE'].includes(recoveryKind)){
-     clearQr();phase='OWNER_'+(recoveryKind==='UNAVAILABLE'?'UNAVAILABLE':recoveryKind.slice(11));
+     clearQr();phase=(receiver&&!owner?'RECEIVER_':'OWNER_')+(recoveryKind==='UNAVAILABLE'?'UNAVAILABLE':recoveryKind.slice(11));
      if(receiver){newCode.textContent='';receiverStatus='expired';}
     }
     if(recoveryKind==='DEVICE_LIMIT'){stopped=true;clearQr();}

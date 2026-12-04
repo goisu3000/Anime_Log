@@ -18,10 +18,10 @@ export const classifyV351Id=id=>canonicalJikanId(id)?'jikan':(canonicalCustomId(
 
 // Duplicate object keys are dangerous: JSON.parse silently discards the earlier value.
 // This strictly validates an entire caller-supplied JSON text before parsing it.
-function strictParse(raw,label,maxBytes,maxRootFields,maxNestedFields=120){
+function strictParse(raw,label,maxBytes,maxRootFields,maxNestedFields=120,maxNodes=200000){
  if(typeof raw!=='string')deny(label+'_MISSING_OR_NOT_TEXT');
  if(bytes(raw)>maxBytes)deny(label+'_TOO_LARGE');
- let i=0, seenNodes=0;
+ let i=0, seenNodes=0;const header={};let portableBudget=false;
  const ws=()=>{while(i<raw.length&&/\s/.test(raw[i]))i++};
  function readString(){
   const start=i;
@@ -35,9 +35,9 @@ function strictParse(raw,label,maxBytes,maxRootFields,maxNestedFields=120){
   deny('JSON_UNTERMINATED_STRING');
  }
  function value(depth=0,root=false){
-  if(depth>22||++seenNodes>200000)deny('JSON_COMPLEXITY');
+  if(depth>22||++seenNodes>(portableBudget?maxNodes:200000))deny('JSON_COMPLEXITY');
   ws();const c=raw[i];
-  if(c==='"'){readString();return}
+  if(c==='"'){return readString()}
   if(c==='{'){
    i++;ws();const names=new Set();let fields=0;
    if(raw[i]==='}'){i++;return}
@@ -46,7 +46,7 @@ function strictParse(raw,label,maxBytes,maxRootFields,maxNestedFields=120){
     if(!key||key.length>120||forbidden.has(key))deny('JSON_DANGEROUS_KEY');
     if(names.has(key))deny('JSON_DUPLICATE_KEY');names.add(key);
     if(++fields>(root?maxRootFields:maxNestedFields))deny('JSON_TOO_MANY_FIELDS');
-    ws();if(raw[i++]!==':')deny('JSON_COLON');value(depth+1);ws();
+    ws();if(raw[i++]!==':')deny('JSON_COLON');const child=value(depth+1);if(root&&['app','version','format'].includes(key)){header[key]=child;portableBudget=header.app==='ANI:LOG'&&[4,5].includes(header.version)&&header.format==='encrypted-primary-portable';}ws();
     if(raw[i]==='}'){i++;return}if(raw[i++]!==',')deny('JSON_OBJECT_SEPARATOR');
    }
   }
@@ -60,7 +60,7 @@ function strictParse(raw,label,maxBytes,maxRootFields,maxNestedFields=120){
   if(!match)deny('JSON_VALUE');
   const number=Number(match[0]);
   if(!Number.isFinite(number)||match[0]!==JSON.stringify(number))deny('JSON_NONCANONICAL_NUMBER');
-  i+=match[0].length;
+  i+=match[0].length;return number;
  }
  try{ws();value(0,true);ws();if(i!==raw.length)deny('JSON_TRAILING_BYTES');const parsed=JSON.parse(raw);if(!plain(parsed))deny(label+'_NOT_DICTIONARY');return parsed}
  catch(e){if(String(e.message).startsWith('V351_READ_ONLY_BLOCKED:'))throw e;deny(label+'_INVALID_JSON')}
@@ -118,3 +118,6 @@ export function inspectV351MigrationInput({recordsRaw,weeklyRaw=null,tombstonesR
 
 // Shared strict, duplicate-key rejecting decoder for frozen development backups.
 export const parseLosslessObject=raw=>strictParse(raw,"BACKUP",12000000,1500,10000);
+
+// Explicit file-backup profile only; general/migration parser remains unchanged.
+export const parseLosslessBackup=raw=>strictParse(raw,"BACKUP",12000000,1500,10000,750000);
