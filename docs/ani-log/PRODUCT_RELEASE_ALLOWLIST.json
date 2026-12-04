@@ -25,8 +25,8 @@
     "client/owner-group-close.mjs": "01ae9c5608e7401c5a0851107b22f6b666e18355af2e34ca167659375dfa57f1",
     "client/pairing-client.mjs": "5037cfa008357f382fd4a094bc99dd5baf71c7dee2f83ba50ed169274bfc5b8d",
     "client/private-wal-tab-fence.mjs": "b2bcfe752518c18b513900178b89b15dec52a79fe5c5b92425aa38ac87e14715",
-    "client/recap.css": "1fbbc5ac817847440aab5c6023d73d58d71b4ced390ad032020167dce42006bc",
-    "client/recap.mjs": "759a553e08b3abebdf78e3facd4fd6617b6de679a78d4cb129e93482491b012d",
+    "client/recap.css": "3fbbb8c6da1f675615b1b30449ab0541485ddc268704f27e9d0ebf25178649ec",
+    "client/recap.mjs": "4abf2d8d84c4f6c9acfa2a1d61e4291e489824e426d2fe5232d5ba33a51d23b3",
     "client/recovery-kit.mjs": "0c7d899843c5aa1a2ebd3636dd458e432cf26836baee9a03ecdd34e6fecad052",
     "client/registration-challenge.mjs": "1f2f3c4f866723f1e2f4cfd05ecbae61ddb779f000afbea28d4ba30475a49e01",
     "client/registration-intent.mjs": "3d653dd8bf98e0aede6dcf22fe865819b09c038f1703cf0bfb2fcc2458f79dd4",
@@ -61,7 +61,7 @@
     "client/v411-approved-device-resume.mjs": "261436a4f3fa6b2e9995c34806b5529c35dae7efffe848ac0d52d912114f53b3",
     "client/v411-https-staging-page-entry.mjs": "d8dcb1a305222011fafadd96086c059c648178cee869c924894885e4fad95024",
     "client/verified-wal-cache-poc.mjs": "45454a7ece643d941085a19cf4e504ef6ed64dbc2c97bf929d0b12f2e439cf8b",
-    "index.html": "37f623b4c2c7044e29cf342be3da324d458a187a1dedc3c4203f48ea432bf214",
+    "index.html": "48f6c1070050a39aba9815a6dfa6abe9bada564b45f989d1c0061d3987ea0852",
     "notice/broadcast-clock.mjs": "2cc703b1a7ace8c9d0390f82c0ea879cc0b1face68ab317ce8c32241dcdd1888",
     "notice/episode-auto.mjs": "9269040483141a046396c87052a85b24e711d7503a56315c15cabfdcc099fe0d",
     "shared/rank-semantics.mjs": "14887c95c57a0827356f3bd216a4cb8e296ac26bb23f51eb4a60247b99980ede",
@@ -77,7 +77,8 @@
     "tests/",
     ".vercelignore"
   ],
-  "note": "Prepared2.5.1 delivery69 bytes. Only annual RECAP/year DOM order and version changed from2.5.0. Release commit recorded separately.",
-  "baseCommit": "73f6af8f48d514f09765500bb80d1eede834b169",
-  "releaseVersion": "2.5.1"
+  "note": "Approved2.5.2 RECAP Phase2 release:69 delivery bytes. Existing2.5.1 retained, tested awards/hall additions. Release commit/publication evidence recorded separately.",
+  "baseCommit": "b5256e463563bbfb033b1566ac64f2d38e7426fd",
+  "releaseVersion": "2.5.2",
+  "candidateStatus": "VALIDATED_RELEASE_APPROVED"
 }

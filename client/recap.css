@@ -171,3 +171,31 @@
 #annualRecapDialog .best-title,#annualRecapDialog .runner,#annualRecapDialog .summary-best,#annualRecapDialog .quote,#annualRecapDialog .taste-legend,#annualRecapDialog .theme-tags{overflow-wrap:anywhere}
 #annualRecapDialog .month-main strong{overflow-wrap:anywhere}
 #annualRecapDialog .content{overscroll-behavior:contain}
+
+/* Phase 2: annual awards / hall of fame. Existing RECAP rules untouched. */
+#annualRecapDialog .awards-page .headline,#annualRecapDialog .hall-page .headline{margin-bottom:12px}
+#annualRecapDialog .award-grand{display:grid;gap:7px;padding:16px 15px;border:1px solid #f2c86c80;border-radius:12px;background:linear-gradient(130deg,#f2c86c18,transparent);margin:12px 0}
+#annualRecapDialog .award-grand-label{color:var(--gold);font-size:11px;letter-spacing:.06em;font-weight:800}
+#annualRecapDialog .award-grand strong{font-size:clamp(19px,5vw,25px);font-weight:800;line-height:1.38;letter-spacing:0;overflow-wrap:anywhere}
+#annualRecapDialog .award-grand-score{color:var(--gold);font-size:14px;letter-spacing:.08em}
+#annualRecapDialog .award-grand-score small{font-size:11px}
+#annualRecapDialog .award-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#annualRecapDialog .award-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:12px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff07;line-height:1.42}
+#annualRecapDialog .award-mark{color:var(--gold);font-size:25px;line-height:1;font-weight:700}
+#annualRecapDialog .award-item small{color:var(--gold);font-size:9px;letter-spacing:.09em;font-weight:800}
+#annualRecapDialog .award-label{font-size:12px;color:#e2d4bc;font-weight:650}
+#annualRecapDialog .award-item strong{font-size:14px;font-weight:750;letter-spacing:0;line-height:1.45;overflow-wrap:anywhere}
+#annualRecapDialog .award-grade{margin-top:auto;padding-top:4px;color:#d6c8af;font-size:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#annualRecapDialog .award-grade b{color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums}
+#annualRecapDialog .award-note{margin-top:13px;color:#c3cfce;font-size:11px;line-height:1.6;font-weight:400;letter-spacing:0}
+#annualRecapDialog .hall-period{font-size:12px;color:var(--cyan);margin:0 0 15px;letter-spacing:.03em}
+#annualRecapDialog .hall-list{display:grid;gap:10px;margin-top:15px}
+#annualRecapDialog .hall-entry{display:grid;grid-template-columns:75px minmax(0,1fr);gap:13px;align-items:center;padding:13px 12px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff08}
+#annualRecapDialog .hall-selected{border-color:#88dcee99;background:#88dcee12}
+#annualRecapDialog .hall-year{font-size:27px;font-weight:900;letter-spacing:-.065em;color:var(--cyan);line-height:1.05;font-variant-numeric:tabular-nums}
+#annualRecapDialog .hall-year small{display:block;font-size:9px;letter-spacing:.16em;margin-top:5px;color:#b9c8d5}
+#annualRecapDialog .hall-work{display:grid;gap:3px;min-width:0;border-left:1px solid #ffffff20;padding-left:12px}
+#annualRecapDialog .hall-work>span{font-size:10px;color:#bdc9d5}
+#annualRecapDialog .hall-work strong{font-size:15px;font-weight:750;line-height:1.45;letter-spacing:0;overflow-wrap:anywhere}
+#annualRecapDialog .hall-stars{font-size:12px;color:var(--gold);letter-spacing:.06em}
+@media(max-width:350px){#annualRecapDialog .award-item{padding:9px}#annualRecapDialog .hall-entry{grid-template-columns:62px minmax(0,1fr);gap:8px}#annualRecapDialog .hall-year{font-size:23px}}
