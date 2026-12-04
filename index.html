@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.4.87">
+<meta name="ani-log-version" content="2.4.88">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -6737,10 +6737,17 @@ $('#addForm').addEventListener('submit',e=>{
  }).finally(()=>{addingCustom=false;button.disabled=false});
 });
 function download(filename,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+// Presentation only: fixed explanations, never infer a single cause from a combined error.
+function backupErrorHint(error){
+ const code=String(error?.message??'').split(':').pop();
+ if(code==='JSON_COMPLEXITY')return 'バックアップの構造が読み込み上限を超えています。（JSON_COMPLEXITY）';
+ if(code==='FORMAL_ROUNDTRIP_OR_SIZE')return '記録の整合性を確認できないか、保存容量の上限（3MB）を超えています。（FORMAL_ROUNDTRIP_OR_SIZE）';
+ return '';
+}
 function exportData(){
  try{const raw=window.__formalStorage.exportBackup();download('anime-log-backup-'+new Date().toISOString().slice(0,10)+'.json',raw,'application/json;charset=utf-8');
   try{localStorage.setItem(BACKUP_AT_KEY,String(Date.now()))}catch{}updateBackupDate();toast('削除履歴を含むバックアップを書き出しました');
- }catch(error){toast('バックアップ作成を停止しました。解錠状態と保存容量を確認してください。 '+String(error.message),'error')}
+ }catch(error){toast('バックアップ作成を停止しました。解錠状態と保存容量を確認してください。 '+(backupErrorHint(error)||String(error.message)),'error')}
 }
 $('#exportBtn').addEventListener('click',exportData);$('#mobileExport').addEventListener('click',()=>$('#backupDialog').showModal());$('#mobileDownloadBtn').addEventListener('click',()=>{exportData();$('#backupDialog').close()});$('#mobileImportBtn').addEventListener('click',()=>{$('#backupDialog').close();$('#importFile').click()});$('#mobileCloseBackup').addEventListener('click',()=>$('#backupDialog').close());
 
@@ -6800,7 +6807,7 @@ $('#importFile').addEventListener('change',async e=>{const file=e.target.files?.
  $('#importPreview').textContent=`バックアップ：${Object.keys(candidate).length}作品 ／ 現在の記録：${Object.keys(saved).length}作品。`;
  $('#importDetails').textContent='未知フィールドと削除履歴を保持します。同じ作品に異なる内容がある場合、統合は上書きせず停止します。';$('#importTiePreference').value='current';$('#importTiePreference').disabled=true;
  $('#importModeDialog').showModal();
- }catch{toast('ANI:LOGの正しいバックアップJSONを選択してください','error')}
+ }catch(error){toast(backupErrorHint(error)||'ANI:LOGの正しいバックアップJSONを選択してください','error')}
 });
 function whenChanged(x){const t=Date.parse(x?.updatedAt||'');return Number.isFinite(t)?t:0}
 function reviewChanged(x){const t=Date.parse(x?.review?.updatedAt||'');return Number.isFinite(t)?t:0}
@@ -6866,7 +6873,7 @@ async function commitImportImpl(replace){if(!importCandidate||!formalImportRaw)r
  if(replace&&!confirm('現在の記録を入れ替えます。バックアップは保存済みですか？削除履歴は保持します。'))return;
  try{const app=await window.__formalStorage.restoreBackup(formalImportRaw,{replace,restoreWeekly:$('#importWeeklyOptions').checked});
   window.__formalUI.hydrate(app);importCandidate=null;formalImportRaw=null;$('#importModeDialog').close();toast('バックアップの保存と再読み取りが完了しました');showSaved();
- }catch(error){toast('復元を停止しました。保存領域を消去せず、再解錠して状態を確認してください。 '+String(error.message),'error')}
+ }catch(error){toast('復元を停止しました。保存領域を消去せず、再解錠して状態を確認してください。 '+(backupErrorHint(error)||String(error.message)),'error')}
 }
 $('#importMerge').addEventListener('click',()=>commitImport(false));
 $('#importReplace').addEventListener('click',()=>commitImport(true));

@@ -48,7 +48,7 @@
     "client/v405-browser-explicit-sync-session.mjs": "bd763b535d8fe8a0cade0adcbb880a7b6718f96dc5637f432c0fd3c3cf6e0088",
     "client/v405-browser-worker-fetch.mjs": "ba24cb5cf35023cde14fa55bbfe98e2e8364ac825982cc6855c21cf3b05548f7",
     "client/v406-browser-approved-pairing-flow.mjs": "81b63bf951afeeec1ea6c320aa04e8528d4a896dfe019cb273844af85ea02dd5",
-    "client/v407-browser-pairing-panel.mjs": "050d2914b82b38958ed634749608055043d4e65cd7791e4613655603df48ed8a",
+    "client/v407-browser-pairing-panel.mjs": "ee648198830a35e74bb916bc4eb56e684c14257f63c7aed01426479b500f1b3b",
     "client/v407-offline-qr.mjs": "2a1e8472e59817dd430065e7c96f53636da50cb5216c75a4dca2ba8ef0df26ac",
     "client/v408-ani-handler-bridge.mjs": "31046f6784034b5c4a61f33899431d370ff5434fdded440e6d6d8a0c603ef7a8",
     "client/v408-first-receiver-ani-ui-bridge.mjs": "416c0637b7a1b1d24b31c345334e0e06f5474686774084b133582a7afc20e72e",
@@ -59,7 +59,7 @@
     "client/v411-approved-device-resume.mjs": "261436a4f3fa6b2e9995c34806b5529c35dae7efffe848ac0d52d912114f53b3",
     "client/v411-https-staging-page-entry.mjs": "d8dcb1a305222011fafadd96086c059c648178cee869c924894885e4fad95024",
     "client/verified-wal-cache-poc.mjs": "45454a7ece643d941085a19cf4e504ef6ed64dbc2c97bf929d0b12f2e439cf8b",
-    "index.html": "8879ff6e9c100149ab56513a8ac63dbf2da2e962d628f7bdb177220358dcf9ef",
+    "index.html": "3da47b0d751852c6c6879250c8e000fae2cd884288009a01f7db21b2625debef",
     "notice/broadcast-clock.mjs": "2cc703b1a7ace8c9d0390f82c0ea879cc0b1face68ab317ce8c32241dcdd1888",
     "notice/episode-auto.mjs": "9269040483141a046396c87052a85b24e711d7503a56315c15cabfdcc099fe0d",
     "shared/rank-semantics.mjs": "14887c95c57a0827356f3bd216a4cb8e296ac26bb23f51eb4a60247b99980ede",
@@ -76,6 +76,6 @@
     ".vercelignore"
   ],
   "note": "Prepared delivery bytes (66 static runtime assets + vercel.json). No release commit/push/deployment yet. Hashes describe this exact candidate, not a future Git checkout.",
-  "baseCommit": "5d164941953eea226185cce475d509b181ca8d96",
-  "releaseVersion": "2.4.87"
+  "baseCommit": "d16e6eb5ea053995112ed1cb731147a29c318478",
+  "releaseVersion": "2.4.88"
 }

@@ -91,7 +91,11 @@ export function mountV407PairingPanel({root,syncFactory,getPassphrase,automaticM
      if(receiver){newCode.textContent='';receiverStatus='expired';}
     }
     if(recoveryKind==='DEVICE_LIMIT'){stopped=true;clearQr();}
-    show(messages[recoveryKind]);
+    show(recoveryKind==='NETWORK'&&receiver&&!owner
+     ?receiverStatus==='approved'
+      ?'通信結果を確認できませんでした。接続完了は確認できていません。保存領域を消去せず、時間を置いて状態を確認してください。'
+      :'通信結果を確認できませんでした。少し待ってから「'+check.textContent.trim()+'」で承認状態を確認してください。'
+     :messages[recoveryKind]);
    }else if(localRetry){
     if(reason.endsWith('VISIBLE_CODE_MISMATCH'))code.value='';
     show(reason.endsWith('VISIBLE_CODE_MISMATCH')
