@@ -22,7 +22,7 @@ client/owner-authority.mjs,25334,client/formal-simple-page.mjs / client/local-de
 client/owner-group-close.mjs,8955,client/formal-simple-page.mjs / client/local-device-reset.mjs,index.html -> client/formal-simple-page.mjs -> client/owner-group-close.mjs,既存製品として維持。名称のみを理由に削除しない
 client/pairing-client.mjs,5351,client/formal-registration.mjs / client/formal-setup.mjs / client/formal-simple-page.mjs / client/owner-authority.mjs / client/recovery-kit.mjs / client/v411-https-staging-page-entry.mjs,index.html -> client/formal-simple-page.mjs -> client/pairing-client.mjs,既存製品として維持。名称のみを理由に削除しない
 client/private-wal-tab-fence.mjs,4953,client/formal-simple-page.mjs / client/local-device-reset.mjs,index.html -> client/formal-simple-page.mjs -> client/private-wal-tab-fence.mjs,既存製品として維持。名称のみを理由に削除しない
-client/recap.mjs,19455,index.html,index.html -> client/recap.mjs,RECAP押下時に遅延取得、recap.cssのみ追加取得
+client/recap.mjs,22626,index.html,index.html -> client/recap.mjs,RECAP押下時に遅延取得、recap.cssのみ追加取得
 client/recovery-kit.mjs,3556,client/formal-registration.mjs / client/owner-authority.mjs,index.html -> client/formal-simple-page.mjs -> client/formal-registration.mjs -> client/recovery-kit.mjs,既存製品として維持。名称のみを理由に削除しない
 client/registration-challenge.mjs,1340,client/formal-simple-page.mjs,index.html -> client/formal-simple-page.mjs -> client/registration-challenge.mjs,既存製品として維持。名称のみを理由に削除しない
 client/registration-intent.mjs,2507,client/formal-simple-page.mjs,index.html -> client/formal-simple-page.mjs -> client/registration-intent.mjs,既存製品として維持。名称のみを理由に削除しない
