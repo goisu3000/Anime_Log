@@ -56,7 +56,39 @@ function profilePage(s){
  const radar=`<svg class="profile-art" viewBox="0 0 280 268" role="img" aria-label="${esc(axes.map(a=>a.label+' '+(a.average===null?'未評価':a.average.toFixed(2)+'/4')).join('、'))}">${rings}${coords.map(([x,y])=>`<path d="M140 134 L${x} ${y}" stroke="#c7b5fa" stroke-opacity=".2"/>`).join('')}${poly}${dots}<g fill="#e8dfff" font-size="11" font-weight="700" text-anchor="middle"><text x="140" y="15">ストーリー</text><text x="250" y="122">映像</text><text x="140" y="261">キャラ</text><text x="30" y="122">音楽</text></g></svg>`;
  return page(`${eyebrow('YOUR ANIME PROFILE')}<h2 class="headline reveal">${s.year}年、評価に表れた個性。</h2><div class="profile-type reveal" style="--i:1"><span>${p.comparable?'選択年の評価プロファイル':'詳細評価の記録'}</span><strong>${p.type?profileNames[p.type]:'評価の傾向（参考）'}</strong></div><div class="profile-radar reveal" style="--i:2">${radar}</div><div class="profile-metrics reveal" style="--i:3">${axes.map(a=>`<div><span>${esc(a.label)}</span><strong>${a.average===null?'—':a.average.toFixed(2)}${a.average===null?'':'<small>/4</small>'}</strong><small>${a.count?`${a.count}作品`:'未評価'}</small></div>`).join('')}</div><p class="profile-note reveal" style="--i:4">${p.comparable?`4項目すべてを評価した${p.completeCount} / ${p.total}作品で比較。`:'項目ごとに評価済み作品のみ集計。比較できる共通サンプルが少ないためタイプ判定なし。'}<br>現在の4段階評価の傾向です。好みや重視する項目を断定するものではありません。</p>`,'profile-page');
 }
-function endPage(s){return page(`${eyebrow('YOUR YEAR / IN REVIEW')}<div class="summary-card reveal" style="--i:1"><div class="summary-label">ANI:LOG RECAP</div><div class="summary-year">${s.year}</div><div class="summary-grid"><div><strong style="color:var(--cyan)">${format(s.works)}</strong><span>視聴完了作品</span></div><div><strong>${s.average===null?'未評価':s.average.toFixed(2)}</strong><span>平均評価</span></div><div><strong style="color:var(--gold)">${s.rated?format(s.ratings[5]):'—'}</strong><span>★5作品</span></div><div><strong style="color:var(--pink);font-size:${s.peaks.length>2?'17':'28'}px">${s.peak?esc(s.peakLabel):'—'}</strong><span>最多月</span></div></div>${s.top.length?`<div class="summary-best"><small>MY BEST ANIME</small><p>${esc(s.top[0].title)}</p></div>`:''}${s.asOf?`<p class="date">${s.asOf}</p>`:''}</div><p class="ending-copy reveal" style="--i:2">また、新しい物語へ。</p><div class="end-actions reveal" style="--i:3"><button data-recap="replay">もう一度見る</button><button class="return" data-recap="return">年間まとめへ戻る</button></div>`)}
+// Phase 5: a local, static 4:5 keepsake. Draw only the selected year's summary.
+export function renderRecapPoster(s){
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+ const c=canvas.getContext('2d');if(!c)throw Error('RECAP_CANVAS_UNAVAILABLE');
+ const ink='#111817',white='#f0f4f2',muted='#a8b8c4',lime='#c4e995',cyan='#88dcee',pink='#edb6dc',gold='#f2c86c';
+ const family='system-ui,"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif';
+ function rect(x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fill()}
+ function text(v,x,y,size,color=white,weight=700){c.font=`${weight} ${size}px ${family}`;c.fillStyle=color;c.textBaseline='alphabetic';c.fillText(String(v),x,y)}
+ function line(x,y,w){c.fillStyle='#34443b';c.fillRect(x,y,w,2)}
+ function fit(v,x,y,max,size,min,color=white,weight=800){v=String(v);for(;size>min;size-=2){c.font=`${weight} ${size}px ${family}`;if(c.measureText(v).width<=max)break}c.font=`${weight} ${size}px ${family}`;if(c.measureText(v).width>max){let a=Array.from(v);while(a.length&&c.measureText(a.join('')+'…').width>max)a.pop();v=a.join('')+'…'}text(v,x,y,size,color,weight)}
+ function wrapped(v,x,y,max,size,lines,leading,color=white){const a=Array.from(String(v).replace(/\s+/g,' ').trim());c.font=`800 ${size}px ${family}`;let result=[],row='';for(const ch of a){if(row&&c.measureText(row+ch).width>max){result.push(row);row=ch}else row+=ch}if(row)result.push(row);if(result.length>lines){result=result.slice(0,lines);let last=Array.from(result[lines-1]);while(last.length&&c.measureText(last.join('')+'…').width>max)last.pop();result[lines-1]=last.join('')+'…'}result.forEach((l,i)=>text(l,x,y+i*leading,size,color,800))}
+ c.fillStyle=ink;c.fillRect(0,0,1080,1350);
+ // Crop-safe rings and the four recurring graphic motifs.
+ c.save();c.strokeStyle='#c4e99516';c.lineWidth=2;for(const r of [140,198,256]){c.beginPath();c.arc(940,95,r,0,Math.PI*2);c.stroke()}c.restore();
+ text('ANI:LOG  /  ANNUAL RECAP',64,78,28,lime,800);
+ text(s.year,60,275,184,lime,900);
+ const tiles=[[805,110,lime,-.18],[928,120,cyan,.15],[813,217,pink,.14],[932,223,gold,-.12]];
+ for(const [x,y,col,angle] of tiles){c.save();c.translate(x,y);c.rotate(angle);rect(-45,-45,90,90,col===cyan?45:16,col);c.restore()}
+ text('アニメと過ごした、あなたの一年。',66,336,33,white,700);
+ line(64,372,952);
+ rect(64,400,952,224,26,'#1b2b2e');text('視聴完了作品',94,450,27,cyan,700);fit(format(s.works),89,583,635,135,80,cyan,900);text('作品',89+c.measureText(format(s.works)).width+28,578,37,white,700);
+ const stats=[['平均評価',s.rated?s.average.toFixed(2)+' / 5':'未評価',white],['★5作品',s.rated?format(s.ratings[5])+' 作品':'未評価',gold],['最多月',s.peak?(s.peaks.length>6?`${s.peaks.length}ヶ月同率`:s.peakLabel):'月不明',pink]];
+ for(let i=0;i<3;i++){const x=64+i*322;rect(x,648,308,150,20,'#202b28');text(stats[i][0],x+20,687,23,muted,700);if(i===2&&s.peaks.length>3&&s.peaks.length<=6){wrapped(stats[i][1],x+20,728,268,25,3,29,pink)}else fit(stats[i][1],x+20,752,268,48,25,stats[i][2],850)}
+ rect(64,824,952,250,24,'#26281e');text('MY BEST ANIME',94,872,23,gold,800);text(s.top.length?'年間ランキング 1位':'年間ランキング',94,918,29,gold,700);
+ wrapped(s.top[0]?.title||'評価済み作品なし',94,974,890,40,2,43,white);if(s.top.length)text(`自分の評価  ${s.top[0].score} / 5`,94,1050,24,gold,700);
+ const tags=[['最多ジャンル',s.genres||[]],['最多テーマ',s.themes||[]]].map(([label,rows])=>{const v=rows.find(g=>g[1]>0);return [v&&rows.filter(g=>g[1]===v[1]).length>1?label+'の一つ':label,v]});
+ tags.forEach(([label,v],i)=>{const x=64+i*486;text(label,x,1124,23,muted,700);fit(v?`${v[0]}  ${format(v[1])}作品`:'情報なし',x,1171,466,31,21,i===0?lime:cyan,800)});
+ line(64,1205,952);text('また、新しい物語へ。',64,1253,33,white,700);
+ fit(s.asOf||`${s.year}年の視聴完了記録`,64,1300,690,22,18,muted,500);text('ANI:LOG',875,1300,23,lime,800);
+ return canvas;
+}
+
+function endPage(s){return page(`${eyebrow('YOUR YEAR / IN REVIEW')}<div class="summary-card reveal" style="--i:1"><div class="summary-label">ANI:LOG RECAP</div><div class="summary-year">${s.year}</div><div class="summary-grid"><div><strong style="color:var(--cyan)">${format(s.works)}</strong><span>視聴完了作品</span></div><div><strong>${s.average===null?'未評価':s.average.toFixed(2)}</strong><span>平均評価</span></div><div><strong style="color:var(--gold)">${s.rated?format(s.ratings[5]):'—'}</strong><span>★5作品</span></div><div><strong style="color:var(--pink);font-size:${s.peaks.length>2?'17':'28'}px">${s.peak?esc(s.peakLabel):'—'}</strong><span>最多月</span></div></div>${s.top.length?`<div class="summary-best"><small>MY BEST ANIME</small><p>${esc(s.top[0].title)}</p></div>`:''}${s.asOf?`<p class="date">${s.asOf}</p>`:''}</div><p class="ending-copy reveal" style="--i:2">また、新しい物語へ。</p><div class="poster-save reveal" style="--i:3"><button type="button" data-recap="save-png"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 記念画像を保存 <small>PNG</small></button><p data-recap="save-status" role="status" aria-live="polite"></p></div><div class="end-actions reveal" style="--i:3"><button data-recap="replay">もう一度見る</button><button class="return" data-recap="return">年間まとめへ戻る</button></div>`)}
 const definitions=[{id:'opening',theme:'#17241d',ac:'#c4e995',enabled:()=>true,render:opening},{id:'year',theme:'#18313e',ac:'#88dcee',enabled:()=>true,render:yearPage},{id:'peak',theme:'#302438',ac:'#edb6dc',enabled:s=>s.peak>0,render:peakPage},{id:'taste',theme:'#182f2c',ac:'#9de0c8',enabled:s=>(s.genres||[]).some(g=>g[1]>0)||(s.themes||[]).some(g=>g[1]>0),render:tastePage},{id:'evolution',theme:'#222e43',ac:'#88dcee',enabled:s=>s.evolution?.rows?.length>0,render:evolutionPage},{id:'ratings',theme:'#32291f',ac:'#f2c86c',enabled:s=>s.rated>0,render:ratingPage},{id:'profile',theme:'#2d2643',ac:'#c7b5fa',enabled:s=>s.profile?.axes?.some(a=>a.count>0),render:profilePage},{id:'best',theme:'#202e28',ac:'#c4e995',enabled:s=>s.top.length>0,render:bestPage},{id:'awards',theme:'#30271d',ac:'#f2c86c',enabled:s=>s.top.length>0&&(s.awards||[]).length>0,render:awardsPage},{id:'hall',theme:'#222a37',ac:'#88dcee',enabled:s=>(s.hall||[]).filter(a=>a.year<=s.year).length>=2,render:hallPage},{id:'milestone',theme:'#29271e',ac:'#f2c86c',enabled:s=>s.milestone?.total>0,render:milestonePage},{id:'memories',theme:'#2c2332',ac:'#edb6dc',enabled:s=>s.memories?.entries?.length>0,render:memoriesPage},{id:'ending',theme:'#111817',ac:'#c4e995',enabled:()=>true,render:endPage}];
 
 const MARKUP="<dialog id=\"annualRecapDialog\" aria-label=\"ANI:LOG RECAP\"><div class=\"recap-shell\"><div class=\"stage\" data-recap=\"stage\"><header class=\"hud\"><div class=\"progress\" data-recap=\"progress\" role=\"progressbar\" aria-label=\"RECAP進行状況\"></div><div class=\"hudline\"><span class=\"hud-brand\">ANI:LOG</span><button type=\"button\" class=\"close\" data-recap=\"close\" aria-label=\"RECAPを閉じる\">×</button></div></header><div class=\"content\" data-recap=\"content\"></div><footer class=\"footer\"><span data-recap=\"hint\">タップ / スワイプ</span><span class=\"count\" data-recap=\"count\"></span></footer></div><button type=\"button\" class=\"nav prev\" data-recap=\"prev\" aria-label=\"前のページ\">‹</button><button type=\"button\" class=\"nav next\" data-recap=\"next\" aria-label=\"次のページ\">›</button></div></dialog>";
@@ -78,6 +110,22 @@ export function openAnnualRecap({snapshot:input,triggerEl,isAvailable}){
  const $=name=>dialog.querySelector('[data-recap="'+name+'"]'),content=$('content'),stage=$('stage');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController(),signal=events.signal;
  const originalOverflow=document.documentElement.style.overflow,scrollX=window.scrollX,scrollY=window.scrollY;
+ const posterURLs=new Map();
+ function releasePosterURL(url){clearTimeout(posterURLs.get(url));posterURLs.delete(url);URL.revokeObjectURL(url)}
+ function savePoster(){
+  if(closed||!available()||pages[index]?.id!=='ending')return;
+  const status=$('save-status');let url=null,anchor=null,canvas=null;
+  try{
+   canvas=renderRecapPoster(snapshot);
+   // Synchronous PNG encoding keeps the download inside the original click gesture (including Safari).
+   const png=canvas.toDataURL('image/png');if(!png.startsWith('data:image/png;base64,'))throw Error('RECAP_PNG_ENCODE_FAILED');
+   const bytes=Uint8Array.from(atob(png.split(',')[1]),ch=>ch.charCodeAt(0));
+   url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));posterURLs.set(url,setTimeout(()=>releasePosterURL(url),60000));
+   anchor=document.createElement('a');anchor.href=url;anchor.download=`ANI-LOG_RECAP_${snapshot.year}.png`;anchor.hidden=true;dialog.append(anchor);anchor.click();
+   status.textContent='PNGの保存を開始しました。ブラウザの保存先を確認してください。';
+  }catch(error){if(url)releasePosterURL(url);status.textContent='画像を保存できませんでした。もう一度お試しください。'}
+  finally{anchor?.remove();if(canvas){canvas.width=0;canvas.height=0}}
+ }
  const available=()=>{try{return isAvailable()&&!Array.from(document.querySelectorAll('dialog[open]')).some(d=>d!==dialog)}catch{return false}};
  function stopMotion(finish=false){cancelAnimationFrame(raf);raf=0;if(finish)content.querySelectorAll('[data-count]').forEach(el=>{const n=Number(el.dataset.count),d=Number(el.dataset.decimals||0);el.textContent=d?n.toFixed(d):format(Math.round(n))})}
  function animateCount(){const el=content.querySelector('[data-count]');if(!el||reduced.matches||document.hidden)return;const target=Number(el.dataset.count),d=Number(el.dataset.decimals||0),start=performance.now(),duration=700;const frame=t=>{const p=Math.min(1,Math.max(0,(t-start)/duration)),v=p===1?target:target*(1-Math.pow(2,-10*p));el.textContent=d?v.toFixed(d):format(Math.round(v));if(p<1&&dialog.open&&el.isConnected)raf=requestAnimationFrame(frame);else raf=0};raf=requestAnimationFrame(frame)}
@@ -90,7 +138,7 @@ export function openAnnualRecap({snapshot:input,triggerEl,isAvailable}){
  }
  function move(delta){if(closed||!dialog.open)return;if(!available()){close(false);return}const n=Math.max(0,Math.min(pages.length-1,index+delta));if(n!==index){index=n;render()}}
  function close(restore=true){
-  if(closed)return;closed=true;stopMotion();clearInterval(watch);observer?.disconnect();events.abort();pointer=null;snapshot=null;pages=[];input=null;
+  if(closed)return;closed=true;stopMotion();clearInterval(watch);observer?.disconnect();events.abort();for(const url of posterURLs.keys())releasePosterURL(url);pointer=null;snapshot=null;pages=[];input=null;
   // Keep the connected dialog until its native close event reaches the existing refresh listener.
   if(document.documentElement.style.overflow==='hidden')document.documentElement.style.overflow=originalOverflow;
   const finish=()=>{dialog.remove();if(active?.dialog===dialog)active=null;if(restore&&availableAfterClose()){triggerEl?.focus({preventScroll:true});window.scrollTo({left:scrollX,top:scrollY,behavior:'instant'})}triggerEl=null};
@@ -101,7 +149,7 @@ export function openAnnualRecap({snapshot:input,triggerEl,isAvailable}){
  function guard(){if(!available())close(false)}
  function interactive(el){return el instanceof Element&&el.closest('button,a,input,textarea,select,[contenteditable]')}
  dialog.addEventListener('close',()=>close(),{signal});dialog.addEventListener('cancel',e=>{e.preventDefault();close()},{signal});
- dialog.addEventListener('click',e=>{const b=e.target.closest('button[data-recap]');if(!b)return;const action=b.dataset.recap;if(action==='close'||action==='return')close();else if(action==='prev')move(-1);else if(action==='next')move(1);else if(action==='replay'&&available()){index=0;render()}},{signal});
+ dialog.addEventListener('click',e=>{const b=e.target.closest('button[data-recap]');if(!b)return;const action=b.dataset.recap;if(action==='close'||action==='return')close();else if(action==='prev')move(-1);else if(action==='next')move(1);else if(action==='save-png')savePoster();else if(action==='replay'&&available()){index=0;render()}},{signal});
  dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return}if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}else if(e.code==='Space'&&!interactive(e.target)){e.preventDefault();move(1)}},{signal});
  content.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||interactive(e.target))return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:content.scrollTop}},{signal});
  content.addEventListener('pointercancel',()=>{pointer=null},{signal});

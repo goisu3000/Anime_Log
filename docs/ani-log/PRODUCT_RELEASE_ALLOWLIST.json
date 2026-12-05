@@ -25,8 +25,8 @@
     "client/owner-group-close.mjs": "01ae9c5608e7401c5a0851107b22f6b666e18355af2e34ca167659375dfa57f1",
     "client/pairing-client.mjs": "5037cfa008357f382fd4a094bc99dd5baf71c7dee2f83ba50ed169274bfc5b8d",
     "client/private-wal-tab-fence.mjs": "b2bcfe752518c18b513900178b89b15dec52a79fe5c5b92425aa38ac87e14715",
-    "client/recap.css": "f13f0331a3010ecfdc26ac549885db95c1ca46ae1869ae2788cc2c9c9b6a7cf0",
-    "client/recap.mjs": "3260e4b000a458d4c5ecd7c4b43f32752c5b483abbf64c2de31bd051b78ad599",
+    "client/recap.css": "7949acd7b7990e91b252da01c1ef51269b3e047dccc6bef4f26d4efb0e4a36d9",
+    "client/recap.mjs": "49d74bde2728ccb9978f5330161934fdaa6e27b1335f8f7b03d1626e9ca3b1d9",
     "client/recovery-kit.mjs": "0c7d899843c5aa1a2ebd3636dd458e432cf26836baee9a03ecdd34e6fecad052",
     "client/registration-challenge.mjs": "1f2f3c4f866723f1e2f4cfd05ecbae61ddb779f000afbea28d4ba30475a49e01",
     "client/registration-intent.mjs": "3d653dd8bf98e0aede6dcf22fe865819b09c038f1703cf0bfb2fcc2458f79dd4",
@@ -61,7 +61,7 @@
     "client/v411-approved-device-resume.mjs": "261436a4f3fa6b2e9995c34806b5529c35dae7efffe848ac0d52d912114f53b3",
     "client/v411-https-staging-page-entry.mjs": "d8dcb1a305222011fafadd96086c059c648178cee869c924894885e4fad95024",
     "client/verified-wal-cache-poc.mjs": "45454a7ece643d941085a19cf4e504ef6ed64dbc2c97bf929d0b12f2e439cf8b",
-    "index.html": "faeb2da1562df793794a11810133cbdb881ade95075165038812bbdaf1488cfa",
+    "index.html": "c6ac65644bd59c3a0ca7c1e3054cde3e73004cc09c51ee0f1added577bc0d178",
     "notice/broadcast-clock.mjs": "2cc703b1a7ace8c9d0390f82c0ea879cc0b1face68ab317ce8c32241dcdd1888",
     "notice/episode-auto.mjs": "9269040483141a046396c87052a85b24e711d7503a56315c15cabfdcc099fe0d",
     "shared/rank-semantics.mjs": "14887c95c57a0827356f3bd216a4cb8e296ac26bb23f51eb4a60247b99980ede",
@@ -77,8 +77,8 @@
     "tests/",
     ".vercelignore"
   ],
-  "note": "Approved2.5.4:YOUR EVOLUTION/ANIME PROFILE plus user-requested genre bubble labels. Existing2.5.3 retained;69 delivery bytes. Evidence excluded; commit/publication recorded separately.",
-  "baseCommit": "6d35258baf56d5aaa2329853984e2532a340f901",
-  "releaseVersion": "2.5.4",
-  "candidateStatus": "VALIDATED_RELEASE_APPROVED"
+  "note": "RECAP keepsake PNG. Prepared delivery hashes; verification assets excluded.",
+  "baseCommit": "9476adee8191956d4edba22d5963932a35a24d07",
+  "releaseVersion": "2.5.5",
+  "candidateStatus": "approved"
 }

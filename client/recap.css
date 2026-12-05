@@ -267,3 +267,11 @@
 #annualRecapDialog .profile-metrics div>small{grid-column:1/-1}
 @media (max-height:740px){#annualRecapDialog .evo-rows{gap:8px}#annualRecapDialog .evo-row{padding-bottom:7px}#annualRecapDialog .evo-foot,#annualRecapDialog .profile-note{margin-top:7px}#annualRecapDialog .profile-radar,#annualRecapDialog .profile-art{max-height:27dvh}}
 @media (prefers-reduced-motion:reduce){#annualRecapDialog .evo-track div,#annualRecapDialog .profile-shape,#annualRecapDialog .profile-dot{animation:none!important}}
+
+/* Phase 5: one explicit local image export action, ending only. */
+#annualRecapDialog .poster-save{margin:0 0 10px}
+#annualRecapDialog .poster-save button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px 12px;border-radius:9px;background:#c4e99512;border:1px solid #c4e99580;color:var(--lime);font-size:13px;font-weight:800;letter-spacing:0}
+#annualRecapDialog .poster-save button:hover{background:#c4e99522}
+#annualRecapDialog .poster-save button small{font-size:10px;letter-spacing:.06em;opacity:.75}
+#annualRecapDialog .poster-save p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 0}
+#annualRecapDialog .poster-save p:empty{display:none}
