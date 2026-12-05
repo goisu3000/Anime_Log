@@ -228,3 +228,42 @@
 #annualRecapDialog .memory-unrated{color:var(--muted);font-size:11px}
 #annualRecapDialog .memory-copy{font-size:15px;color:var(--pink);text-align:center;margin-top:24px;font-weight:650;line-height:1.6;letter-spacing:0}
 @media(max-width:350px){#annualRecapDialog .memory-entry{grid-template-columns:56px minmax(0,1fr);gap:8px}#annualRecapDialog .memory-year strong{font-size:22px}#annualRecapDialog .memory-work{padding:11px}}
+
+/* Phase 4: isolated evolution and profile styles. */
+#annualRecapDialog .evolution-page .headline,#annualRecapDialog .profile-page .headline{margin-bottom:14px}
+#annualRecapDialog .evo-years{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;color:#d1dce8;font-size:12px;font-weight:700}
+#annualRecapDialog .evo-years span{display:flex;align-items:center;gap:6px}
+#annualRecapDialog .evo-years i{width:9px;height:9px;border-radius:3px;background:#8493aa}
+#annualRecapDialog .evo-years span+span i{background:#88dcee}
+#annualRecapDialog .evo-rows{display:grid;gap:15px}
+#annualRecapDialog .evo-row{border-bottom:1px solid #ffffff22;padding-bottom:12px}
+#annualRecapDialog .evo-row-head{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:8px}
+#annualRecapDialog .evo-row-head div{display:grid;gap:2px;min-width:0}
+#annualRecapDialog .evo-row-head div small{font-size:10px;color:#b8c8d9;letter-spacing:.06em}
+#annualRecapDialog .evo-row-head div strong{font-size:clamp(16px,4vw,22px);font-weight:800;line-height:1.25}
+#annualRecapDialog .evo-delta{font-size:25px;line-height:1;color:#88dcee;white-space:nowrap;font-weight:900;font-variant-numeric:tabular-nums}
+#annualRecapDialog .evo-delta.down{color:#edb6dc}
+#annualRecapDialog .evo-delta small{font-size:12px;margin-left:3px}
+#annualRecapDialog .evo-pair{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:8px;margin:5px 0;font-size:12px;color:#d1dce8;font-variant-numeric:tabular-nums;text-align:right}
+#annualRecapDialog .evo-pair.current{color:#88dcee;font-weight:800}
+#annualRecapDialog .evo-track{height:10px;background:#ffffff12;border-radius:3px;overflow:hidden}
+#annualRecapDialog .evo-track div{width:var(--w);height:100%;background:#8493aa;border-radius:3px;transform-origin:left;animation:anirecap-evo .6s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0)*65ms)}
+#annualRecapDialog .evo-pair.current .evo-track div{background:#88dcee}
+@keyframes anirecap-evo{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#annualRecapDialog .evo-foot,#annualRecapDialog .profile-note{margin-top:12px;color:#c5c8d9;font-size:11px;line-height:1.65}
+#annualRecapDialog .profile-type{display:grid;gap:2px;border-left:3px solid #c7b5fa;padding-left:12px}
+#annualRecapDialog .profile-type span{color:#d4c7f2;font-size:11px;font-weight:700}
+#annualRecapDialog .profile-type strong{color:#e9ddff;font-size:clamp(21px,5.5vw,32px);line-height:1.25;font-weight:850;letter-spacing:-.02em}
+#annualRecapDialog .profile-radar{margin:7px auto 0;width:min(100%,320px);max-height:32dvh}
+#annualRecapDialog .profile-art{width:100%;height:100%;max-height:32dvh;overflow:visible}
+#annualRecapDialog .profile-shape{transform-origin:140px 134px;animation:anirecap-profile .6s cubic-bezier(.2,.75,.25,1) both}
+#annualRecapDialog .profile-dot{animation:anirecap-profile .5s ease both;transform-box:fill-box;transform-origin:center;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes anirecap-profile{from{transform:scale(.12);opacity:0}to{transform:scale(1);opacity:1}}
+#annualRecapDialog .profile-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:8px}
+#annualRecapDialog .profile-metrics div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 4px;border-top:1px solid #ffffff25;padding-top:6px;min-width:0}
+#annualRecapDialog .profile-metrics span{font-size:12px;color:#e5dff1;overflow-wrap:anywhere}
+#annualRecapDialog .profile-metrics strong{color:#c7b5fa;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#annualRecapDialog .profile-metrics small{color:#c5c8d9;font-size:10px}
+#annualRecapDialog .profile-metrics div>small{grid-column:1/-1}
+@media (max-height:740px){#annualRecapDialog .evo-rows{gap:8px}#annualRecapDialog .evo-row{padding-bottom:7px}#annualRecapDialog .evo-foot,#annualRecapDialog .profile-note{margin-top:7px}#annualRecapDialog .profile-radar,#annualRecapDialog .profile-art{max-height:27dvh}}
+@media (prefers-reduced-motion:reduce){#annualRecapDialog .evo-track div,#annualRecapDialog .profile-shape,#annualRecapDialog .profile-dot{animation:none!important}}

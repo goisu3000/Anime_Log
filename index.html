@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.5.3">
+<meta name="ani-log-version" content="2.5.4">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -5943,6 +5943,48 @@ function buildRecapMemories(year,month,d){
  }
  return {month,entries};
 }
+// Phase 4: compare only dated watched records, using the existing tag identity and review rules.
+function buildRecapEvolution(year,d){
+ const collect=works=>{
+  const result={genres:{known:0,tags:new Map()},themes:{known:0,tags:new Map()},total:works.length};
+  for(const a of works){const meta=cleanAnalysisMeta(a.analysisMeta);
+   for(const kind of ['genres','themes']){const tags=meta?.[kind]||[],g=result[kind];if(!tags.length)continue;g.known++;
+    for(const t of tags){const key=t.id?'id:'+t.id:'name:'+t.name.trim().toLowerCase();if(!g.tags.has(key))g.tags.set(key,{name:genreJa(t.name),count:0});g.tags.get(key).count++}
+   }
+  }return result;
+ };
+ const current=collect(d.works),previous=collect(d.all.filter(a=>validCompletedOn(a.completedOn)&&Number(a.completedOn.slice(0,4))===year-1));
+ const groups=[];
+ for(const kind of ['genres','themes']){
+  const a=previous[kind],b=current[kind];
+  // Avoid comparing tiny or poorly covered samples. Missing metadata is not a zero count.
+  if(a.known<3||b.known<3||a.known/previous.total<.5||b.known/current.total<.5)continue;
+  const rows=[...new Set([...a.tags.keys(),...b.tags.keys()])].map(key=>{
+   const before=a.tags.get(key)?.count||0,after=b.tags.get(key)?.count||0;
+   const from=Math.round(before/a.known*100),to=Math.round(after/b.known*100);
+   return {kind,name:(b.tags.get(key)||a.tags.get(key)).name,from,to,before,after,delta:to-from};
+  }).sort((x,y)=>Math.abs(y.delta)-Math.abs(x.delta)||y.after-x.after||y.before-x.before||x.name.localeCompare(y.name,'ja'));
+  if(rows.length)groups.push({kind,beforeKnown:a.known,afterKnown:b.known,rows});
+ }
+ // One row per available category first; fill the remaining slot by largest change.
+ const selected=groups.map(g=>g.rows[0]);
+ const rest=groups.flatMap(g=>g.rows.slice(1)).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||b.after-a.after||a.name.localeCompare(b.name,'ja'));
+ selected.push(...rest.slice(0,3-selected.length));
+ selected.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||b.after-a.after||a.name.localeCompare(b.name,'ja'));
+ return {previousYear:year-1,previousTotal:previous.total,currentTotal:current.total,coverage:groups.map(({kind,beforeKnown,afterKnown})=>({kind,beforeKnown,afterKnown})),rows:selected};
+}
+function buildRecapProfile(d){
+ const keys=Object.keys(REVIEW_ASPECTS),ratings=d.works.map(a=>readReview(a.review)?.aspects).filter(Boolean);
+ const complete=ratings.filter(a=>keys.every(k=>Number.isInteger(a[k]))),comparable=complete.length>=3;
+ // A like-for-like profile uses the same works on every axis. Otherwise show available scores only, without a type.
+ const source=comparable?complete:ratings;
+ const axes=keys.map(key=>{const values=source.map(a=>a[key]).filter(n=>Number.isInteger(n)&&n>=1&&n<=4);return {key,label:REVIEW_ASPECTS[key],count:values.length,average:values.length?values.reduce((a,b)=>a+b,0)/values.length:null}});
+ let type=null;
+ if(comparable){const ranked=axes.slice().sort((a,b)=>b.average-a.average),gap=ranked[0].average-ranked[1].average;
+  if(ranked[0].average-ranked[3].average<=.25)type='balance';else if(gap>=.25)type=ranked[0].key;else type='mixed';
+ }
+ return {axes,type,completeCount:complete.length,comparable,total:d.works.length};
+}
 function buildRecapSnapshot(year){
  const d=annualData(year),themes=new Map();let themeKnown=0;
  for(const a of d.works){const tags=cleanAnalysisMeta(a.analysisMeta)?.themes||[];if(tags.length)themeKnown++;
@@ -5954,6 +5996,7 @@ function buildRecapSnapshot(year){
   top:d.ranked.slice(0,5).map((a,i)=>({title:String(a.title||'タイトル不明'),score:readReview(a.review).overall,...(i===0?{note:readNote(a)?.text||''}:{})})),
   awards:buildRecapAwards(d),hall:buildRecapHall(year,d),
   milestone:buildRecapMilestone(year,d),memories:buildRecapMemories(year,current?now.getMonth()+1:12,d),
+  evolution:buildRecapEvolution(year,d),profile:buildRecapProfile(d),
   asOf:current?`${year}年${now.getMonth()+1}月${now.getDate()}日現在`:'',asOfMonth:current?now.getMonth()+1:0};
 }
 $('#annualRecapBtn').addEventListener('click',async()=>{
