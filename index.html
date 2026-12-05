@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.5.9">
+<meta name="ani-log-version" content="2.5.10">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -3054,12 +3054,47 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
 .anilog-completion-host{position:relative!important;overflow:hidden!important}
 .anilog-completion-stamp{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;overflow:hidden;color:var(--accent)}
 .anilog-completion-stamp.is-gold{color:var(--gold)}
-.anilog-completion-stamp .stamp-ink{grid-area:1/1;width:76.8%;max-width:173px;aspect-ratio:1;max-height:100%;display:grid;place-items:center;animation:anilogStampHit .85s both;filter:drop-shadow(0 2px 4px #0008)}
-.anilog-completion-stamp .stamp-ripple{grid-area:1/1;width:76.8%;max-width:173px;aspect-ratio:1;border-radius:50%;border:1px solid currentColor;animation:anilogStampRipple .40s .10s both}
+.anilog-completion-stamp .stamp-ink{grid-area:1/1;width:96%;max-width:260px;aspect-ratio:1;max-height:100%;display:grid;place-items:center;animation:anilogStampHit 1.7s both;filter:drop-shadow(0 2px 4px #0008)}
+.anilog-completion-stamp .stamp-ripple{grid-area:1/1;width:96%;max-width:260px;aspect-ratio:1;border-radius:50%;border:1px solid currentColor;animation:anilogStampRipple .40s .10s both}
 @keyframes anilogStampRipple{0%{transform:scale(.78);opacity:.7}100%{transform:scale(1.22);opacity:0}}
 .anilog-completion-stamp .stamp-ink svg{display:block;width:100%;height:100%}
-@keyframes anilogStampHit{0%{opacity:0;transform:scale(1.26) rotate(-24deg);animation-timing-function:cubic-bezier(.45,0,.88,.55)}17%{opacity:1;transform:scale(.90) rotate(-12deg) translateY(1px);animation-timing-function:cubic-bezier(.15,.65,.25,1)}30%{transform:scale(1.22) rotate(-9deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}47%,72%{opacity:1;transform:scale(1) rotate(-10deg)}100%{opacity:0;transform:scale(.99) rotate(-10deg)}}
-@media(prefers-reduced-motion:reduce){.anilog-completion-stamp .stamp-ink{animation:none;transform:rotate(-10deg)}.anilog-completion-stamp .stamp-ripple{display:none}}
+@keyframes anilogStampHit{0%{opacity:0;transform:scale(1.26) rotate(-24deg);animation-timing-function:cubic-bezier(.45,0,.88,.55)}8.5%{opacity:1;transform:scale(.90) rotate(-12deg) translateY(1px);animation-timing-function:cubic-bezier(.15,.65,.25,1)}15%{transform:scale(1.10) rotate(-9deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}23.5%,84%{opacity:1;transform:scale(1) rotate(-10deg)}100%{opacity:0;transform:scale(.99) rotate(-10deg)}}
+/* Only when the completed work leaves the visible list. No layout or input capture. */
+.anilog-completion-fallback{position:fixed;z-index:100;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(180px,50vw);aspect-ratio:1;display:grid;place-items:center;pointer-events:none;isolation:isolate}
+.anilog-completion-fallback .anilog-completion-stamp{position:absolute;overflow:visible}
+.anilog-completion-fallback .stamp-ink{width:90%;max-width:none}
+.anilog-completion-fallback .stamp-ripple{width:90%;max-width:none}
+.anilog-completion-fallback .stamp-work-title{position:absolute;bottom:-2px;left:0;right:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);background:var(--surface-input);border-radius:var(--radius-sm);font-size:var(--fs-xs);padding:3px 6px;animation:anilogStampLabel 1.7s both}
+@keyframes anilogStampLabel{0%{opacity:0}12%,84%{opacity:1}100%{opacity:0}}
+@media(max-width:767px){.anilog-completion-fallback{bottom:calc(145px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.anilog-completion-stamp .stamp-ink{animation:none;transform:rotate(-10deg)}.anilog-completion-stamp .stamp-ripple{display:none}.anilog-completion-fallback .stamp-work-title{animation:none}}
+
+/* MY ANIME LIFE: read-only medal collection, scoped to summary and gallery. */
+#lifeAchievements[hidden]{display:none!important}
+#lifeAchievements{margin-top:16px}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px}
+.ach-preview{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ach-medal{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--muted)}
+.ach-medal.is-earned{border-color:color-mix(in srgb,var(--medal) 35%,var(--border));color:var(--ink);background:linear-gradient(155deg,color-mix(in srgb,var(--medal) 7%,var(--surface2)),var(--surface2) 65%)}
+.ach-medal svg{display:block;width:min(86px,100%);height:auto;color:var(--medal);flex:none}
+.ach-medal strong{font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere}
+.ach-medal small{font-size:var(--fs-xs);line-height:1.5;color:var(--subtle);overflow-wrap:anywhere}
+.ach-medal.is-earned .ach-state{color:var(--medal)}
+.ach-count{font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
+.ach-count strong{color:var(--accent);font-size:var(--fs-xl);font-variant-numeric:tabular-nums}
+.ach-open{display:block;margin:16px auto 0;padding:9px 20px;border:1px solid var(--border-ctrl);border-radius:var(--radius-sm);color:var(--accent);background:var(--surface2);font-weight:var(--fw-semi);font-size:var(--fs-sm);cursor:pointer}
+.ach-open:hover{border-color:var(--accent)}
+.ach-open:focus-visible,#achClose:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#achievementDialog{width:min(900px,calc(100% - 32px));max-width:900px;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:24px}
+#achievementDialog .ach-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#achievementDialog .ach-dialog-head h3{margin:5px 0 0}
+#achievementDialog .ach-close{border:1px solid var(--border-ctrl);border-radius:var(--radius-sm);padding:8px 12px;background:var(--surface2);color:var(--ink);font-size:var(--fs-sm);white-space:nowrap}
+#achievementDialog h4{margin:22px 0 10px;color:var(--ink);font-size:var(--fs-md)}
+#achievementDialog .ach-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#achievementDialog .ach-grid.ach-secret-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#achievementDialog .ach-note{margin:14px 0 0;font-size:var(--fs-xs);color:var(--subtle)}
+@media(max-width:900px){.ach-preview{grid-template-columns:repeat(3,minmax(0,1fr))}#achievementDialog .ach-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){#achievementDialog{padding:14px;width:calc(100% - 20px);max-height:calc(100dvh - 20px)}#achievementDialog .ach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#achievementDialog .ach-grid.ach-secret-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ach-medal{padding:8px 4px}.ach-grid{gap:8px}.ach-medal svg{width:min(70px,100%)}}
 </style>
 <!-- ANI:LOG WEEKLY ROW COMPACT APPLIED -->
 </head>
@@ -3252,6 +3287,7 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
       </div>
       <section class="annual-panel" id="annualLifeDrop" aria-labelledby="annualLifeDropTitle" hidden style="margin-top:16px"><div class="annual-panel-head"><div><span class="annual-section-index" id="annualDropIndex">LIFE / VIEWING RESULTS</span><h2 id="annualLifeDropTitle">視聴中止率</h2></div><span class="annual-panel-note" id="annualDropPeriod">全期間</span></div><div id="annualLifeDropBody"></div></section>
       <section class="annual-coverage" aria-labelledby="annualCoverageTitle"><div class="annual-coverage-head"><span class="annual-section-index">05 / DATA QUALITY</span><h2 id="annualCoverageTitle">記録の集計について</h2></div><div id="annualCoverage"></div></section>
+      <section class="annual-panel" id="lifeAchievements" aria-labelledby="lifeAchievementsTitle" hidden><div class="annual-panel-head"><div><span class="annual-section-index">LIFE / ACHIEVEMENTS</span><h2 id="lifeAchievementsTitle">称号コレクション</h2></div><span class="ach-count" id="achPreviewCount"></span></div><div id="achPreview" class="ach-grid ach-preview"></div><button type="button" id="achOpen" class="ach-open">すべての称号を見る ›</button><p class="annual-genre-note">現在の視聴記録から判定しています。</p></section>
       <p class="annual-foot" id="annualFoot">集計は「見た」作品に入力された<strong>見終わった年</strong>を基準にしています。放送年ではありません。</p>
     </section>
     <section id="rankingView" class="hidden" aria-label="アニメランキング">
@@ -3379,6 +3415,7 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
 </form></dialog>
 <dialog id="noteDialog" aria-labelledby="noteTitle"><form id="noteForm" class="review-dialog-inner"><div class="review-dialog-eyebrow">作品メモ · 点数なしで保存</div><h2 id="noteTitle">メモ</h2><label for="noteText">感想・印象に残ったこと</label><textarea id="noteText" maxlength="500" placeholder="3話の演出がよかった、視聴を中止した理由など"></textarea><div class="review-meta"><span>空欄で保存すると削除します。共有は作成時に選べます。</span><span id="noteCount"></span></div><div class="review-dialog-actions"><button type="button" id="noteCancel" class="review-cancel">キャンセル</button><button type="submit" class="review-save">メモを保存</button></div></form></dialog>
 <dialog id="listDateDialog" aria-labelledby="listDateTitle"><h3 id="listDateTitle"></h3><p id="listDateWork"></p><div id="listDateEditor"></div><menu><button type="button" class="secondary" id="listDateCancel">キャンセル</button></menu></dialog>
+<dialog id="achievementDialog" aria-labelledby="achDialogTitle"><div class="ach-dialog-head"><div><span class="annual-section-index">MY ANIME LIFE / ACHIEVEMENTS</span><h3 id="achDialogTitle">称号コレクション</h3></div><button type="button" id="achClose" class="ach-close" autofocus>閉じる</button></div><p id="achGalleryCount"></p><div id="achGallery"></div><p class="ach-note">現在の記録に応じたコレクションです。記録を変更・削除すると、獲得状態も変わります。ジャンル・テーマなど未登録の情報は推測しません。</p></dialog>
 <dialog id="ratingDialog" aria-labelledby="ratingTitle">
   <form id="ratingForm" class="review-dialog-inner">
     <div class="review-dialog-eyebrow">MY REVIEW · ブラウザに保存</div>
@@ -4477,19 +4514,23 @@ async function clearRatingImpl(){if(!ratingItemId||!saved[ratingItemId])return;c
 }
 function updateCounts(){let counts={watched:0,watching:0,planned:0,paused:0,dropped:0};Object.values(saved).forEach(v=>{if(v&&validStatuses.has(v.status))counts[v.status]++});$('#countWatched').textContent=counts.watched;$('#countWatching').textContent=counts.watching;$('#countPlanned').textContent=counts.planned;$('#countPaused').textContent=counts.paused;$('#countDropped').textContent=counts.dropped;$('#savedBadge').textContent=Object.values(counts).reduce((a,b)=>a+b,0);$('#countAll').textContent=$('#savedBadge').textContent}
 let completionEffect=null,completionEffectTimer=null;
-function clearCompletionEffect(){clearTimeout(completionEffectTimer);if(completionEffect){completionEffect.parentElement?.classList.remove('anilog-completion-host');completionEffect.remove();completionEffect=null}}
+function clearCompletionEffect(){clearTimeout(completionEffectTimer);if(completionEffect){const host=completionEffect.parentElement;host?.classList.remove('anilog-completion-host');completionEffect.remove();if(host?.classList.contains('anilog-completion-fallback'))host.remove();completionEffect=null}}
 function showCompletionEffect(id){
  // UI effect only. Never let animation failure affect a committed record.
  try{
   clearCompletionEffect();if(saved[id]?.status!=='watched'||document.hidden)return;
   const detail=document.body.classList.contains('view-detail')&&detailActiveItem?.id===id;
   const host=detail?$('#detailContent .detail-cover'):$$('#cards .pattern-a-card .record-poster').find(b=>b.dataset.detailId===id&&b.getClientRects().length);
-  if(!host||!host.getClientRects().length)return;
+  const rect=host?.getBoundingClientRect();
+  const visible=!!(rect&&rect.width&&rect.height&&rect.top>=0&&rect.bottom<=innerHeight-(innerWidth<768?130:65)&&rect.left>=0&&rect.right<=innerWidth);
+  const target=visible?host:document.createElement('span');
+  if(!visible){target.className='anilog-completion-fallback';target.setAttribute('aria-hidden','true');}
   const count=Object.values(saved).filter(a=>a?.status==='watched').length;
   const gold=[10,50,100,250,500,750,1000,1500].includes(count),label=gold?count+'作品到達':'視聴完了',en=gold?'MILESTONE / '+count:'WATCHED';
   const el=document.createElement('span');el.className='anilog-completion-stamp'+(gold?' is-gold':'');el.setAttribute('aria-hidden','true');
   el.innerHTML=`<span class="stamp-ripple"></span><span class="stamp-ink"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#18231f" fill-opacity=".96" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><text x="100" y="42" fill="currentColor" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="2">ANI:LOG</text><path d="M78 67l15 15 31-32" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 96H174M26 137H174" stroke="currentColor" stroke-width="2"/><text x="100" y="125" font-size="${gold?24:29}" font-weight="900" fill="currentColor" text-anchor="middle" letter-spacing="1">${label}</text><text x="100" y="161" font-size="12" font-weight="750" fill="currentColor" text-anchor="middle" letter-spacing="1.3">${en}</text></svg></span>`;
-  host.classList.add('anilog-completion-host');host.append(el);completionEffect=el;completionEffectTimer=setTimeout(clearCompletionEffect,850);
+  if(visible){target.classList.add('anilog-completion-host');target.append(el)}else{const title=document.createElement('span');title.className='stamp-work-title';title.textContent=saved[id]?.title||'';target.append(el,title);document.body.append(target)}
+  completionEffect=el;completionEffectTimer=setTimeout(clearCompletionEffect,1700);
  }catch{clearCompletionEffect()}
 }
 function setStatus(...args){return queueRecordWrite(()=>setStatusImpl(...args))}
@@ -6282,6 +6323,73 @@ function renderLifeDrop(year='all'){
  $('#annualDropPeriod').textContent=life?'全期間':year+'年・時期登録済み';
  $('#annualLifeDropBody').innerHTML=`<div class="life-drop-layout"><div class="life-drop-ring${total?'':' is-empty'}" style="--drop-angle:${rate===null?0:rate*3.6}deg" role="img" aria-label="視聴中止率：${display}"><div class="life-drop-center"><strong>${display}</strong><span>視聴中止率</span></div></div><div class="life-drop-legend"><div class="life-drop-line"><span class="life-drop-dot"></span>視聴完了<strong>${completed}作品</strong></div><div class="life-drop-line"><span class="life-drop-dot dropped"></span>視聴中止<strong>${dropped}作品</strong></div><p class="annual-chart-note">${total?`対象 ${total}作品 · ${life?'現在の登録状況':'時期登録済みの記録'}`:'集計対象の記録がありません。'}</p>${life?'':`<p class="annual-chart-note">全期間の視聴中止率：${all.rate===null?'--':all.rate.toFixed(1)+'%'}</p>`}</div></div><p class="annual-chart-note">視聴中止 ÷（視聴完了＋視聴中止）。見てる・見たい・一時中断は含みません。</p>${life?'':`<p class="annual-chart-note">全期間で時期不明：完了 ${d.unknownCompleted}作品・中止 ${d.unknownDropped}作品。年間集計には含まれません。現在の視聴状態と登録時期による集計です。</p>`}`;
 }
+// Lifetime achievements: current data only; no award ledger or write hooks.
+function lifeAchievements(works){
+ const genres=new Set(),decades=new Set(),seasons=new Map();let isekai=0,movies=0,stars=0,notes=0,classic=false,masterpiece=false;
+ const now=new Date().getFullYear();
+ for(const a of works){
+  const meta=cleanAnalysisMeta(a.analysisMeta),review=readReview(a.review),year=Number(a.year);
+  for(const t of meta?.genres||[])genres.add(genreJa(t.name).trim().toLowerCase());
+  if((meta?.themes||[]).some(t=>t.id===62||['isekai','異世界'].includes(t.name.trim().toLowerCase())))isekai++;
+  if(String(a.type||'').trim().toLowerCase()==='movie')movies++;
+  if(readNote(a)?.text?.trim())notes++;
+  const validYear=Number.isInteger(year)&&year>=1900&&year<=now;
+  if(validYear)decades.add(Math.floor(year/10)*10);
+  if(review?.overall===5){stars++;
+   if(validYear&&validCompletedOn(a.completedOn)&&Number(a.completedOn.slice(0,4))-year>=20)classic=true;
+   if(Object.keys(REVIEW_ASPECTS).every(k=>review.aspects[k]===4))masterpiece=true;
+  }
+  if(validCompletedOn(a.completedOn)&&a.completedOn.length>=7){const y=Number(a.completedOn.slice(0,4)),m=Number(a.completedOn.slice(5,7));if(!seasons.has(y))seasons.set(y,new Set());seasons.get(y).add(Math.floor((m-1)/3));}
+ }
+ const marks=[1,10,50,100,250,500,750,1000,1500];
+ const colors=['#bdcbd4','#9ed6bf','#88dcee','#e1c17d','#f2c86c','#c7b5fa','#edb6dc','#f5dda0','#d4e99f'];
+ const count=works.length;
+ const normal=marks.map((n,i)=>({id:'count-'+n,title:n===1?'はじまりの物語':n===1000?'千の物語':n.toLocaleString('ja-JP')+'の物語',condition:n.toLocaleString('ja-JP')+'作品を視聴完了',color:colors[i],kind:'count',value:n,earned:count>=n}));
+ normal.push(...[
+  ['cinema','銀幕の旅人','映画20作品を視聴完了','#88dcee','film',movies>=20],
+  ['genres','物語の探検家','10種類のジャンルを視聴','#c4e995','compass',genres.size>=10],
+  ['isekai','異世界の旅人','異世界テーマ30作品を視聴','#c7b5fa','portal',isekai>=30],
+  ['stars','五つ星の記憶','★5評価の視聴完了作品20件','#f2c86c','star',stars>=20],
+  ['notes','記憶の収集家','メモ付き視聴完了作品50件','#edb6dc','book',notes>=50],
+  ['decades','時代を越える旅人','5つの異なる放送年代の作品を視聴','#9ed6bf','clock',decades.size>=5]
+ ].map(([id,title,condition,color,kind,earned])=>({id,title,condition,color,kind,earned})));
+ const secret=[
+  ['classic','時を越えた名作','視聴完了年より20年以上前に放送された作品に★5','#f2c86c','clock',classic],
+  ['perfect','四つの輝き','総合★5かつ詳細評価4項目すべて満点','#c7b5fa','spark',masterpiece],
+  ['seasons','四季の物語','同じ年の1〜3月、4〜6月、7〜9月、10〜12月のすべてに視聴完了記録','#edb6dc','compass',[...seasons.values()].some(v=>v.size===4)]
+ ].map(([id,title,condition,color,kind,earned])=>({id,title,condition,color,kind,earned,secret:true}));
+ return [...normal,...secret];
+}
+function achievementMedal(a,compact=false){
+ const hidden=a.secret&&!a.earned,color=a.earned?a.color:'#82919a',kind=a.earned?a.kind:'lock';
+ const art={film:'<rect x="34" y="28" width="32" height="44" rx="3"/><path d="M42 28v44m16-44v44M34 40h8m-8 20h8m16-20h8m-8 20h8M42 50h16"/>',compass:'<circle cx="50" cy="50" r="22"/><path d="m60 39-5 16-16 6 6-16Z" fill="currentColor"/>',portal:'<path d="M34 73V42a16 16 0 0 1 32 0v31M27 73h46M40 62l10-8 10 8M50 37v13"/>',star:'<path d="m50 25 7 17 19 2-14 13 4 19-16-10-16 10 4-19-14-13 19-2Z" fill="currentColor" fill-opacity=".3"/>',book:'<path d="M50 34q-10-7-24-3v34q14-4 24 4 10-8 24-4V31q-14-4-24 3v35M32 43h10m-10 9h10m16-9h10m-10 9h10"/>',clock:'<circle cx="50" cy="50" r="22"/><path d="M50 34v17l12 7M50 28v4M72 50h-4M50 72v-4M28 50h4"/>',spark:'<path d="m50 24 6 18 19 8-19 8-6 18-6-18-19-8 19-8Z" fill="currentColor" fill-opacity=".28"/><path d="m28 24 3 7 7 3-7 3-3 7-3-7-7-3 7-3ZM72 63l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>',lock:'<rect x="36" y="47" width="28" height="23" rx="4"/><path d="M42 47v-8a8 8 0 0 1 16 0v8M50 56v6"/>'};
+ const frame=a.secret&&a.earned?'<path d="M50 5 89 27v46L50 95 11 73V27Z"/>':'<circle cx="50" cy="50" r="44"/>';
+ const emblem=kind==='count'?`<path d="M24 61q4 16 18 20m34-20q-4 16-18 20"/><text x="50" y="55" text-anchor="middle" fill="currentColor" stroke="none" font-weight="800" font-size="${a.value>=1000?19:26}">${a.value}</text><text x="50" y="68" text-anchor="middle" fill="currentColor" stroke="none" font-size="7" letter-spacing="1">ANIME</text>`:art[kind];
+ return `<div class="ach-medal${a.earned?' is-earned':''}" style="--medal:${color}" data-ach-id="${hidden?'secret-locked':a.id}"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" fill-opacity=".08">${frame}</g><circle cx="50" cy="50" r="37" opacity=".6"/><circle cx="50" cy="50" r="32" opacity=".3" stroke-dasharray="1 3"/><g stroke-width="2.5">${emblem}</g></svg><strong>${safeText(hidden?'？？？':a.title)}</strong>${compact?'':`<small>${safeText(hidden?'獲得するまで秘密':a.condition)}</small>`}<small class="ach-state">${a.earned?'獲得済み':hidden?'未発見':'未獲得'}</small></div>`;
+}
+function closeAchievementGallery(){const dialog=$('#achievementDialog');if(dialog.open)dialog.close();$('#achGallery').replaceChildren();$('#achGalleryCount').textContent=''}
+function renderLifeAchievements(d,life){
+ const section=$('#lifeAchievements');section.hidden=!life;
+ if(!life){$('#achPreview').replaceChildren();$('#achPreviewCount').textContent='';closeAchievementGallery();return}
+ const list=lifeAchievements(d.works),earned=list.filter(a=>a.earned),normal=list.filter(a=>!a.secret);
+ $('#achPreviewCount').innerHTML=`<strong>${earned.length}</strong> / ${list.length} 獲得`;
+ // Show the highest reached count medal and a varied selection, then known locked medals.
+ const count=earned.filter(a=>a.kind==='count').reverse(),other=earned.filter(a=>a.kind!=='count');
+ const preview=[...count.slice(0,1),...other,...count.slice(1),...normal.filter(a=>!a.earned)].slice(0,6);
+ $('#achPreview').innerHTML=preview.map(a=>achievementMedal(a,true)).join('');
+ if($('#achievementDialog').open)renderAchievementGallery(list);
+}
+function renderAchievementGallery(list){
+ const earned=list.filter(a=>a.earned).length,normal=list.filter(a=>!a.secret),secret=list.filter(a=>a.secret);
+ $('#achGalleryCount').textContent=`${earned} / ${list.length} 獲得 · 自分のペースで集まる物語の記念章`;
+ $('#achGallery').innerHTML=`<h4>称号・実績</h4><div class="ach-grid">${normal.map(a=>achievementMedal(a)).join('')}</div><h4>隠し称号</h4><div class="ach-grid ach-secret-grid">${secret.map(a=>achievementMedal(a)).join('')}</div>`;
+}
+$('#achOpen').addEventListener('click',()=>{
+ if(mode!=='annual'||annualYear!=='all'||window.__formalStorage?.ready!==true||document.querySelector('dialog[open]'))return;
+ renderAchievementGallery(lifeAchievements(annualValidEntries()));$('#achievementDialog').showModal();
+});
+$('#achClose').addEventListener('click',closeAchievementGallery);
+$('#achievementDialog').addEventListener('close',()=>{if(!$('#achievementDialog').open){$('#achGallery').replaceChildren();$('#achGalleryCount').textContent='';if(pendingStorageRefresh)setTimeout(refreshStoredRecords,0)}});
 function annualNoContent(title,text){return `<div class="annual-empty"><strong>${safeText(title)}</strong>${safeText(text)}</div>`}
 function renderAnnual(){
  if(mode!=='annual')return;
@@ -6327,10 +6435,12 @@ function renderAnnual(){
  else $('#annualCoverage').innerHTML=`<div class="annual-coverage-grid"><div class="annual-coverage-item"><strong>見終わった年が未登録：${d.missingDate.length}作品</strong><p>これは全期間の「見た」作品のうち、年が不明な件数です。${annualYear}年の作品とは限らないため、年間集計には含めていません。</p><button type="button" data-annual-missing ${d.missingDate.length?'':'disabled'}>未登録の作品を確認</button></div><div class="annual-coverage-item"><strong>ジャンル情報なし：${d.missingGenres.length}作品</strong><p>${annualYear}年に見終わった作品のうち、ジャンルを取得できていない件数です。未登録作品はジャンルランキングに含まれません。</p><button type="button" data-annual-insights ${d.missingGenres.length?'':'disabled'}>視聴分析で作品情報を確認</button></div></div>`;
  $('#annualLifeDrop').hidden=false;
  renderLifeDrop(annualYear);
+ renderLifeAchievements(d,life);
  $('#annualFoot').innerHTML=life?'ANI:LOGに登録された<strong>全期間の「見た」作品</strong>を集計しています。視聴完了年が不明な作品も含みます。':'集計は「見た」作品に入力された<strong>見終わった年</strong>を基準にしています。放送年ではありません。';
  $('#breadcrumb').textContent='視聴まとめ';
 }
 function exitAnnual(){
+ closeAchievementGallery();
  invalidateAnnualRecap();
  if(mode==='annual'){$('#annualView').classList.add('hidden');document.body.classList.remove('view-annual');$$('[data-annual-open]').forEach(b=>b.classList.remove('active'));}
 }
@@ -7162,7 +7272,7 @@ $('#exportBtn').addEventListener('click',exportData);$('#mobileExport').addEvent
 const ANI_DIALOG_BACKDROP_POLICY=Object.freeze({
  'anilog-sync-dialog':'always',backupDialog:'always',shareDialog:'share-before-generated',streamDialog:'if-clean',
  weeklyEditDialog:'if-clean',addDialog:'add-when-idle',importModeDialog:'never',
- noteDialog:'never',ratingDialog:'rating-cancel',listDateDialog:'never'
+ noteDialog:'never',ratingDialog:'rating-cancel',listDateDialog:'never',achievementDialog:'always'
 });
 function clickedDialogBackdrop(e,dialog){
  if(e.target!==dialog)return false;

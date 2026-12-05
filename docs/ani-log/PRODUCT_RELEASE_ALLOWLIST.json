@@ -61,7 +61,7 @@
     "client/v411-approved-device-resume.mjs": "261436a4f3fa6b2e9995c34806b5529c35dae7efffe848ac0d52d912114f53b3",
     "client/v411-https-staging-page-entry.mjs": "d8dcb1a305222011fafadd96086c059c648178cee869c924894885e4fad95024",
     "client/verified-wal-cache-poc.mjs": "45454a7ece643d941085a19cf4e504ef6ed64dbc2c97bf929d0b12f2e439cf8b",
-    "index.html": "12d794ca1928fcb0c14c989f7a1c164b5118d697b3a4fb9e8b521e865524aa49",
+    "index.html": "db8a86e6e442a9dba612188b772fe5e12acde9b21e2c94db32de64df2e071144",
     "notice/broadcast-clock.mjs": "2cc703b1a7ace8c9d0390f82c0ea879cc0b1face68ab317ce8c32241dcdd1888",
     "notice/episode-auto.mjs": "9269040483141a046396c87052a85b24e711d7503a56315c15cabfdcc099fe0d",
     "shared/rank-semantics.mjs": "14887c95c57a0827356f3bd216a4cb8e296ac26bb23f51eb4a60247b99980ede",

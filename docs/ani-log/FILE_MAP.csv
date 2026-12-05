@@ -59,7 +59,7 @@ client/v409-owner-handoff.mjs,3456,e091b4d56007d385053d7ac795cad07a64913a25e4957
 client/v411-approved-device-resume.mjs,2399,261436a4f3fa6b2e9995c34806b5529c35dae7efffe848ac0d52d912114f53b3,製品モジュール,client/v411-https-staging-page-entry.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/v411-https-staging-page-entry.mjs,11973,d8dcb1a305222011fafadd96086c059c648178cee869c924894885e4fad95024,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/verified-wal-cache-poc.mjs,5030,45454a7ece643d941085a19cf4e504ef6ed64dbc2c97bf929d0b12f2e439cf8b,製品モジュール,client/v408-https-staging-encrypted-primary.mjs,維持。docs/監査/試験/資格情報は配送対象外
-index.html,776444,12d794ca1928fcb0c14c989f7a1c164b5118d697b3a4fb9e8b521e865524aa49,入口HTML,製品入口,維持。docs/監査/試験/資格情報は配送対象外
+index.html,789760,db8a86e6e442a9dba612188b772fe5e12acde9b21e2c94db32de64df2e071144,入口HTML,製品入口,維持。docs/監査/試験/資格情報は配送対象外
 notice/broadcast-clock.mjs,7556,2cc703b1a7ace8c9d0390f82c0ea879cc0b1face68ab317ce8c32241dcdd1888,製品モジュール,index.html,維持。docs/監査/試験/資格情報は配送対象外
 notice/episode-auto.mjs,20976,9269040483141a046396c87052a85b24e711d7503a56315c15cabfdcc099fe0d,製品モジュール,index.html,維持。docs/監査/試験/資格情報は配送対象外
 shared/rank-semantics.mjs,3222,14887c95c57a0827356f3bd216a4cb8e296ac26bb23f51eb4a60247b99980ede,製品モジュール,client/conflict-resolution-plan.mjs / sync-core.mjs,維持。docs/監査/試験/資格情報は配送対象外
