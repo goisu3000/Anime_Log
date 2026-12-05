@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.5.7">
+<meta name="ani-log-version" content="2.5.8">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -3030,6 +3030,36 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
 #annualMonths .life-year-row>span:last-child{text-align:right;color:var(--muted)}
 #annualView.is-life #annualHeadingYear{font-size:clamp(28px,3.8vw,46px)}
 
+
+/* v2.5.8: edit in existing date/notice slots; stamp is paint-only. */
+.pattern-a-card [data-list-date-id]{color:var(--muted);cursor:pointer;text-decoration:none}
+.pattern-a-card [data-list-date-id]:hover,.pattern-a-card [data-list-date-id]:focus-visible{color:var(--muted);text-decoration:underline}
+.pattern-a-card [data-list-date-id]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pattern-a-card .list-date-notice{display:none}
+.pattern-a-card .list-drop-near{position:absolute;top:100%;left:0;width:100%;height:12px;line-height:12px;font-size:11px;font-weight:700;padding:0;border:0;background:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
+@media(min-width:1251px){body.saved-mode.saved-list-view .pattern-a-card .list-drop-near{top:calc(100% + 4px);height:16px;line-height:16px;font-size:var(--fs-md)}}
+@media(min-width:1251px){
+ body.saved-mode:not(.saved-list-view) .pattern-a-card .list-date-notice{display:block}
+ body.saved-mode:not(.saved-list-view) .pattern-a-card .list-drop-near{display:none}
+ /* A dropped card reserves its original caption height; the date uses the
+    same absolute notice slot as watching, not an additional grid row. */
+}
+#listDateDialog{position:fixed;inset:auto;margin:0;width:min(380px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;padding:16px}
+#listDateDialog::backdrop{background:transparent;backdrop-filter:none}
+#listDateWork{color:var(--muted);font-size:var(--fs-sm);overflow-wrap:anywhere;margin-top:6px}
+#listDateDialog .watch-date-actions{flex-wrap:wrap}
+#listDateDialog .watch-date-hint{margin-top:8px}
+#listDateDialog .watch-date-actions [data-completion-save]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#listDateDialog menu{margin-top:8px}
+.anilog-completion-host{position:relative!important;overflow:hidden!important}
+.anilog-completion-stamp{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;overflow:hidden;color:var(--accent)}
+.anilog-completion-stamp.is-gold{color:var(--gold)}
+.anilog-completion-stamp .stamp-ink{grid-area:1/1;width:76.8%;max-width:173px;aspect-ratio:1;max-height:100%;display:grid;place-items:center;animation:anilogStampHit .85s both;filter:drop-shadow(0 2px 4px #0008)}
+.anilog-completion-stamp .stamp-ripple{grid-area:1/1;width:76.8%;max-width:173px;aspect-ratio:1;border-radius:50%;border:1px solid currentColor;animation:anilogStampRipple .40s .10s both}
+@keyframes anilogStampRipple{0%{transform:scale(.78);opacity:.7}100%{transform:scale(1.22);opacity:0}}
+.anilog-completion-stamp .stamp-ink svg{display:block;width:100%;height:100%}
+@keyframes anilogStampHit{0%{opacity:0;transform:scale(1.26) rotate(-24deg);animation-timing-function:cubic-bezier(.45,0,.88,.55)}17%{opacity:1;transform:scale(.90) rotate(-12deg) translateY(1px);animation-timing-function:cubic-bezier(.15,.65,.25,1)}30%{transform:scale(1.22) rotate(-9deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}47%,72%{opacity:1;transform:scale(1) rotate(-10deg)}100%{opacity:0;transform:scale(.99) rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){.anilog-completion-stamp .stamp-ink{animation:none;transform:rotate(-10deg)}.anilog-completion-stamp .stamp-ripple{display:none}}
 </style>
 <!-- ANI:LOG WEEKLY ROW COMPACT APPLIED -->
 </head>
@@ -3348,6 +3378,7 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
   <menu><button class="secondary" type="button" id="streamCancel">キャンセル</button><button class="primary" type="submit" id="streamSave">保存する</button></menu>
 </form></dialog>
 <dialog id="noteDialog" aria-labelledby="noteTitle"><form id="noteForm" class="review-dialog-inner"><div class="review-dialog-eyebrow">作品メモ · 点数なしで保存</div><h2 id="noteTitle">メモ</h2><label for="noteText">感想・印象に残ったこと</label><textarea id="noteText" maxlength="500" placeholder="3話の演出がよかった、視聴を中止した理由など"></textarea><div class="review-meta"><span>空欄で保存すると削除します。共有は作成時に選べます。</span><span id="noteCount"></span></div><div class="review-dialog-actions"><button type="button" id="noteCancel" class="review-cancel">キャンセル</button><button type="submit" class="review-save">メモを保存</button></div></form></dialog>
+<dialog id="listDateDialog" aria-labelledby="listDateTitle"><h3 id="listDateTitle"></h3><p id="listDateWork"></p><div id="listDateEditor"></div><menu><button type="button" class="secondary" id="listDateCancel">キャンセル</button></menu></dialog>
 <dialog id="ratingDialog" aria-labelledby="ratingTitle">
   <form id="ratingForm" class="review-dialog-inner">
     <div class="review-dialog-eyebrow">MY REVIEW · ブラウザに保存</div>
@@ -3664,7 +3695,7 @@ function offerUndo(id,oldItem,afterItem,label,offerRating=false,undoDuration=950
   const before=current?structuredClone(current):null;
   if(pendingUndo.oldItem)saved[id]=pendingUndo.oldItem;else delete saved[id];
   if(!await persist(false,null,'undo')){if(before)saved[id]=before;else delete saved[id];return}
-  pendingUndo=null;clearTimeout(undoTimer);
+  pendingUndo=null;clearTimeout(undoTimer);clearCompletionEffect();
   updateCounts();render();if(detailActiveItem?.id===id)renderDetailParts(detailNonce);toast('直前の操作を取り消しました');
  });
  node.append(btn);
@@ -4224,9 +4255,9 @@ function completionYearOptions(year){
  return {options,chosen};
 }
 function completionDateMarkup(a,scope='detail'){
- const drop=scope==='drop',field=drop?'droppedOn':'completedOn',label=drop?'視聴中止した':'見終わった';
+ const drop=scope==='drop'||scope==='listDrop',field=drop?'droppedOn':'completedOn',label=drop?'視聴中止した':'見終わった';
  if(mode==='share'||saved[a.id]?.status!==(drop?'dropped':'watched'))return '';
- const prefix=scope==='rating'?'ratingCompletion':'completion';
+ const prefix=scope==='rating'?'ratingCompletion':scope.startsWith('list')?'listCompletion':'completion';
  const rawDate=saved[a.id]?.[field],savedDate=validCompletedOn(rawDate)?rawDate:'';
  const [year='',month='',day='']=savedDate.split('-');
  const years=completionYearOptions(year);
@@ -4234,7 +4265,7 @@ function completionDateMarkup(a,scope='detail'){
  return `<div class="watch-date"${drop?` data-drop-date-original="${safeText(savedDate)}"`:""}><strong class="watch-date-title">${label}時期（任意）</strong><div class="watch-date-fields" role="group" aria-label="${label}時期"><label class="watch-date-field" for="${prefix}YearPreset"><span>年</span><select id="${prefix}YearPreset" aria-label="${label}年">${years.options}</select><input id="${prefix}Year" type="number" inputmode="numeric" min="1900" max="${localTodayParts()[0]}" step="1" placeholder="例：1995" value="${safeText(year)}" aria-label="${label}年を直接入力" ${years.chosen==='other'?'':'hidden disabled'}></label><label class="watch-date-field" for="${prefix}Month"><span>月（任意）</span><select id="${prefix}Month" aria-label="${label}月"><option value="">不明</option>${months}</select></label><label class="watch-date-field" for="${prefix}Day"><span>日（任意）</span><select id="${prefix}Day" aria-label="${label}日" ${!month?'disabled':''}>${completionDayOptions(Number(year),Number(month),day)}</select></label></div>${scope==='rating'?'':`<div class="watch-date-actions"><button type="button" data-completion-save="${safeText(a.id)}" data-completion-scope="${scope}">時期を保存</button>${savedDate?`<button type="button" data-completion-clear="${safeText(a.id)}" data-completion-scope="${scope}">記録を消す</button>`:''}</div>`}<p class="watch-date-hint">1999年以前は「他の年を入力」から登録できます。</p></div>`;
 }
 function completionFields(scope='detail'){
- const prefix=scope==='rating'?'ratingCompletion':'completion';
+ const prefix=scope==='rating'?'ratingCompletion':scope.startsWith('list')?'listCompletion':'completion';
  return {preset:document.getElementById(prefix+'YearPreset'),input:document.getElementById(prefix+'Year'),month:document.getElementById(prefix+'Month'),day:document.getElementById(prefix+'Day')};
 }
 function completionYearValue(scope='detail'){
@@ -4297,6 +4328,59 @@ async function saveCompletionDateImpl(id,clear=false,scope='detail'){
  if(mode==='annual'||mode==='saved')render();
  toast(value?'見終わった時期を保存しました':'見終わった時期の記録を削除しました');
 }
+
+let listDateDraft=null,listDateBusy=false;
+function positionListDateDialog(trigger){
+ const dialog=$('#listDateDialog'),rect=trigger?.getBoundingClientRect(),v=window.visualViewport;
+ const width=v?.width||innerWidth,height=v?.height||innerHeight,x=v?.offsetLeft||0,y=v?.offsetTop||0;
+ const w=dialog.offsetWidth,h=dialog.offsetHeight;
+ const left=Math.max(x+8,Math.min(rect?.left??x+(width-w)/2,x+width-w-8));
+ const below=(rect?.bottom??y+8)+8;
+ const top=Math.max(y+8,Math.min(below+h<=y+height-8?below:(rect?.top??y+height)-h-8,y+height-h-8));
+ dialog.style.left=left+'px';dialog.style.top=top+'px';
+}
+function openListDate(button){
+ const id=button.dataset.listDateId,item=saved[id],dialog=$('#listDateDialog');
+ if(mode!=='saved'||!['watched','dropped'].includes(item?.status)||dialog.open||document.querySelector('dialog[open]'))return;
+ const drop=item.status==='dropped',field=drop?'droppedOn':'completedOn',scope=drop?'listDrop':'listWatch';
+ listDateDraft={id,status:item.status,field,scope,original:structuredClone(item[field]),trigger:button};
+ $('#listDateTitle').textContent=drop?'視聴中止時期':'視聴完了時期';$('#listDateWork').textContent=item.title||'';
+ $('#listDateEditor').innerHTML=completionDateMarkup(item,scope);
+ clearDialogNotice(dialog);dialog.showModal();positionListDateDialog(button);
+}
+function commitListDate(clear=false){
+ const ctx=listDateDraft,dialog=$('#listDateDialog');if(!ctx||listDateBusy||!dialog.open)return;
+ let value='';
+ if(!clear){
+  const f=completionFields(ctx.scope),y=completionYearValue(ctx.scope),m=f.month.value,d=f.day.value;
+  if(!/^\d{4}$/.test(y)){toast('年を選択してください。','error');return}
+  value=y+(m?'-'+m:'')+(m&&d?'-'+d:'');
+  if(!validCompletedOn(value)){toast('未来の日付や存在しない日付は保存できません','error');return}
+ }
+ listDateBusy=true;dialog.querySelectorAll('button').forEach(b=>b.disabled=true);
+ return queueRecordWrite(async()=>{
+  const item=saved[ctx.id];
+  if(mode!=='saved'||item?.status!==ctx.status||!sameRecordValue(item[ctx.field],ctx.original)){toast('視聴状況または日付が変更されました。閉じて最新の記録を確認してください。','error');return false}
+  if((validCompletedOn(item[ctx.field])?item[ctx.field]:'')!==value){
+   const draft=structuredClone(saved),target=draft[ctx.id];
+   if(ctx.field==='droppedOn')target.droppedOn=value||null;else if(value)target.completedOn=value;else delete target.completedOn;
+   target.updatedAt=new Date().toISOString();
+   if(!await persist(false,draft))return false;
+   const committed=saved[ctx.id];
+   if(committed?.status!==ctx.status||(committed[ctx.field]||'')!==value){toast('保存結果が変更されました。閉じて最新の記録を確認してください。','error');return false}
+  }
+  dialog.close();render();if(detailActiveItem?.id===ctx.id)renderDetailParts(detailNonce);
+  const replacement=$$('#cards [data-list-date-id]').find(b=>b.dataset.listDateId===ctx.id&&b.getClientRects().length);
+  replacement?.focus({preventScroll:true});toast(value?'視聴時期を保存しました':'視聴時期の記録を削除しました');return true;
+ }).finally(()=>{listDateBusy=false;dialog.querySelectorAll('button').forEach(b=>b.disabled=false)});
+}
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-list-date-id]');if(b){e.preventDefault();openListDate(b)}});
+$('#listDateDialog').addEventListener('change',e=>{if(listDateDraft&&e.target.matches('#listCompletionYearPreset,#listCompletionYear,#listCompletionMonth')){refreshCompletionDay(listDateDraft.scope);positionListDateDialog(listDateDraft.trigger)}});
+$('#listDateDialog').addEventListener('click',e=>{if(e.target.closest('[data-completion-save]'))commitListDate();else if(e.target.closest('[data-completion-clear]'))commitListDate(true)});
+$('#listDateCancel').addEventListener('click',()=>{if(!listDateBusy)$('#listDateDialog').close()});
+$('#listDateDialog').addEventListener('cancel',e=>{if(listDateBusy)e.preventDefault()});
+$('#listDateDialog').addEventListener('close',()=>{listDateDraft=null;$('#listDateEditor').replaceChildren();clearDialogNotice($('#listDateDialog'))});
+window.addEventListener('resize',()=>{if($('#listDateDialog').open)positionListDateDialog(listDateDraft?.trigger)});
 
 function reviewAspectStarMarkup(value){
  if(!Number.isInteger(value)||value<1||value>4)return '<span class="detail-aspect-unrated">未評価</span>';
@@ -4392,6 +4476,22 @@ async function clearRatingImpl(){if(!ratingItemId||!saved[ratingItemId])return;c
  if(!await persist()){saved[item.id]=before;return}closeRating();render();if(detailActiveItem?.id===item.id)renderDetailParts(detailNonce);toast('評価を削除しました');
 }
 function updateCounts(){let counts={watched:0,watching:0,planned:0,paused:0,dropped:0};Object.values(saved).forEach(v=>{if(v&&validStatuses.has(v.status))counts[v.status]++});$('#countWatched').textContent=counts.watched;$('#countWatching').textContent=counts.watching;$('#countPlanned').textContent=counts.planned;$('#countPaused').textContent=counts.paused;$('#countDropped').textContent=counts.dropped;$('#savedBadge').textContent=Object.values(counts).reduce((a,b)=>a+b,0);$('#countAll').textContent=$('#savedBadge').textContent}
+let completionEffect=null,completionEffectTimer=null;
+function clearCompletionEffect(){clearTimeout(completionEffectTimer);if(completionEffect){completionEffect.parentElement?.classList.remove('anilog-completion-host');completionEffect.remove();completionEffect=null}}
+function showCompletionEffect(id){
+ // UI effect only. Never let animation failure affect a committed record.
+ try{
+  clearCompletionEffect();if(saved[id]?.status!=='watched'||document.hidden)return;
+  const detail=document.body.classList.contains('view-detail')&&detailActiveItem?.id===id;
+  const host=detail?$('#detailContent .detail-cover'):$$('#cards .pattern-a-card .record-poster').find(b=>b.dataset.detailId===id&&b.getClientRects().length);
+  if(!host||!host.getClientRects().length)return;
+  const count=Object.values(saved).filter(a=>a?.status==='watched').length;
+  const gold=[10,50,100,250,500,750,1000,1500].includes(count),label=gold?count+'作品到達':'視聴完了',en=gold?'MILESTONE / '+count:'WATCHED';
+  const el=document.createElement('span');el.className='anilog-completion-stamp'+(gold?' is-gold':'');el.setAttribute('aria-hidden','true');
+  el.innerHTML=`<span class="stamp-ripple"></span><span class="stamp-ink"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#18231f" fill-opacity=".96" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><text x="100" y="42" fill="currentColor" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="2">ANI:LOG</text><path d="M78 67l15 15 31-32" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 96H174M26 137H174" stroke="currentColor" stroke-width="2"/><text x="100" y="125" font-size="${gold?24:29}" font-weight="900" fill="currentColor" text-anchor="middle" letter-spacing="1">${label}</text><text x="100" y="161" font-size="12" font-weight="750" fill="currentColor" text-anchor="middle" letter-spacing="1.3">${en}</text></svg></span>`;
+  host.classList.add('anilog-completion-host');host.append(el);completionEffect=el;completionEffectTimer=setTimeout(clearCompletionEffect,850);
+ }catch{clearCompletionEffect()}
+}
 function setStatus(...args){return queueRecordWrite(()=>setStatusImpl(...args))}
 function pinnedNextWatch(a){return a?.status==='planned'&&typeof a.nextWatchPinnedAt==='string'&&Number.isFinite(Date.parse(a.nextWatchPinnedAt))}
 function nextWatchToggleMarkup(a){
@@ -4467,6 +4567,7 @@ async function setStatusImpl(id,status,options={}){const candidate=saved[id]||(d
   }
  }
  updateCounts();render();if(detailActiveItem?.id===id)renderDetailParts(detailNonce);
+ if(status==='watched'&&before?.status!=='watched'&&saved[id]?.status==='watched')showCompletionEffect(id);
  if(!validStatuses.has(status))offerUndo(id,before,null,'マイリストから外しました');
  else if(before&&before.status!==status)offerUndo(id,undoBefore,saved[id],`「${statusLabels[status]}」に変更しました`,fromFinalPlusOne&&!readReview(before.review));
  else toast(`${candidate.title} を「${statusLabels[status]}」に登録しました`);
@@ -4539,6 +4640,7 @@ async function setWatchedProgressImpl(id,requested,fromPlusOne=false){const item
   }
   try{updateCounts();render();if(detailActiveItem?.id===id)renderDetailParts(detailNonce)}
   catch{toast('保存しましたが表示の更新に失敗しました。再読み込みして確認してください。','error');return true;}
+  showCompletionEffect(id);
   offerUndo(id,undoBefore,committed,'全話視聴しました！「見た」に変更しました',false,10000);
   return true;
  }
@@ -4681,7 +4783,7 @@ function card(a){return mode==='saved'?recordCard(a):discoveryCard(a)}
 function discoveryCard(a){const status=saved[a.id]?.status;return `<article class="anime-card discovery-card"><div class="poster-wrap"><button class="poster-button" data-detail-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の詳細">${posterMarkup(a)}</button></div><div class="card-body">${recordTitle(a)}<div class="card-meta"><span>${a.year?a.year+'年':'放送年未登録'}${a.type?' · '+safeText(typeJa(a.type)):''}</span></div>${a.score?`<div class="public-score">MAL ${Number(a.score).toFixed(1)} / 10</div>`:''}<div class="discovery-actions">${status?`<button type="button" class="record-secondary" data-detail-id="${safeText(a.id)}">${savedStatusIcons[status]||''}${safeText(statusLabels[status])} · 記録を開く</button>`:quickStatus(a,'planned','見たいに追加')}${stateMenu(a)}</div></div></article>`}
 
 function patternAStatusMenu(a){const status=a.status||'watched',id=safeText(a.id),label=safeText(statusLabels[status]||'未登録');
- return `<div class="record-menu pattern-a-status-menu"><div class="pattern-a-status-summary" aria-hidden="true">${savedStatusIcons[status]||uiIcon('check')}<span>${label}</span>${uiIcon('chevron-down')}</div><select data-status-id="${id}" aria-label="${safeText(a.title)}の視聴状況（現在：${label}）"><option value="">リストから削除</option>${Object.entries(statusLabels).filter(([v])=>validStatuses.has(v)).map(([v,l])=>`<option value="${v}" ${v===status?'selected':''}>${safeText(l)}</option>`).join('')}</select></div>`;
+ return `<div class="record-menu pattern-a-status-menu"><div class="pattern-a-status-summary" aria-hidden="true">${savedStatusIcons[status]||uiIcon('check')}<span>${label}</span>${uiIcon('chevron-down')}</div><select data-status-id="${id}" aria-label="${safeText(a.title)}の視聴状況（現在：${label}）"><option value="">リストから削除</option>${Object.entries(statusLabels).filter(([v])=>validStatuses.has(v)).map(([v,l])=>`<option value="${v}" ${v===status?'selected':''}>${safeText(l)}</option>`).join('')}</select>${status==='dropped'?listDateMarkup(a,'list-drop-near'):''}</div>`;
 }
 function patternAReview(a){const r=readReview(saved[a.id]?.review);if(!REVIEWABLE_STATUSES.has(a.status))return `<div class="pattern-a-rating-unavailable">評価は視聴後に記録できます</div>`;
  if(!r)return `<div class="pattern-a-rating"><button type="button" class="pattern-a-rate-cta" data-rate-id="${safeText(a.id)}" aria-label="${safeText(a.title)}を評価する">${uiIcon('star')}<span>作品を評価する</span></button></div>`;
@@ -5061,7 +5163,7 @@ function refreshAutomaticNoticeLabels({initializeBaseline=true}={}){
  for(const card of $$('#cards .pattern-a-card')){
   const id=card.querySelector('[data-status-id]')?.dataset.statusId;
   const column=card.querySelector('.pattern-a-watch-column');
-  if(!id||!column||!saved[id])continue;
+  if(!id||!column||!saved[id]||['watched','dropped'].includes(saved[id].status))continue;
   column.querySelector('.episode-notice')?.remove();
   column.querySelector('.pattern-a-status-menu')?.insertAdjacentHTML('afterend',episodeNoticeMarkup(saved[id]));
   const poster=card.querySelector('.record-poster');
@@ -5257,11 +5359,18 @@ document.addEventListener('click',e=>{
  void acknowledgeEpisodeNotice(button.dataset.noticeAck,through);
 });
 
+function listDateMarkup(a,kind){
+ if(!['watched','dropped'].includes(a.status)||mode==='share')return '';
+ const drop=a.status==='dropped',raw=a[drop?'droppedOn':'completedOn'];
+ const originalSlot=kind==='record-date pattern-a-date'||kind==='pattern-a-date-watch';
+ const label=originalSlot?(raw?'見終えた時期：'+formatCompletedOn(raw):'見終えた時期を記録'):validCompletedOn(raw)?raw.replaceAll('-','/'):(drop?'中止時期を設定':'完了時期を設定');
+ return `<button type="button" class="${kind}" data-list-date-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の${drop?'視聴中止':'視聴完了'}時期を編集：${safeText(label)}" title="${safeText(label)}">${safeText(label)}</button>`;
+}
 function recordCard(a){const status=a.status,id=safeText(a.id),watch=['watching','paused'].includes(status),completed=status==='watched';
- const date=completed?`<button class="record-date pattern-a-date" data-detail-id="${id}">${a.completedOn?'見終えた時期：'+safeText(formatCompletedOn(a.completedOn)):'見終えた時期を記録'}</button>`:'';
+ const date=completed?listDateMarkup(a,'record-date pattern-a-date'):'';
  const malMetric=patternAMalMetric(a);
  const current=watchedCount(a),total=totalEpisodes(a),progressReserve=total!==null&&current>total?'warning':'normal';
- return `<article class="anime-card record-card record-row pattern-a-card pattern-a-${safeText(status)}" data-progress-reserve="${progressReserve}"><button class="record-poster" data-detail-id="${id}" aria-label="${safeText(a.title)}の作品詳細を開く">${posterMarkup(a)}${episodeNewBadgeMarkup(a)}</button><div class="record-main"><div class="pattern-a-main-copy">${recordTitle(a)}${patternARecordMeta(a)}${patternAGridTools(a)}${streamRowMarkup(a)}${date}${status==='planned'?nextWatchToggleMarkup(a):''}</div><div class="pattern-a-score-aside">${malMetric}</div></div><div class="pattern-a-watch-column">${patternAStatusMenu(a)}${episodeNoticeMarkup(a)}${watch||status==='dropped'?progressMarkup(a):''}${status==='planned'?quickStatus(a,'watching','見始める'):''}${completed?`<button type="button" class="pattern-a-date-watch" data-detail-id="${id}">${a.completedOn?'見終えた時期：'+safeText(formatCompletedOn(a.completedOn)):'見終えた時期を記録'}</button>`:''}${malMetric?`<div class="pattern-a-mobile-score" aria-label="スマホ用MAL評価">${malMetric}</div>`:''}</div><div class="pattern-a-personal-column">${patternAReview(a)}${noteMarkup(a)}${a.updatedAt&&Number.isFinite(Date.parse(a.updatedAt))?`<span class="pattern-a-update">更新日：${safeText(new Date(a.updatedAt).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'}))}</span>`:''}</div></article>`;
+ return `<article class="anime-card record-card record-row pattern-a-card pattern-a-${safeText(status)}" data-progress-reserve="${progressReserve}"><button class="record-poster" data-detail-id="${id}" aria-label="${safeText(a.title)}の作品詳細を開く">${posterMarkup(a)}${episodeNewBadgeMarkup(a)}</button><div class="record-main"><div class="pattern-a-main-copy">${recordTitle(a)}${patternARecordMeta(a)}${patternAGridTools(a)}${streamRowMarkup(a)}${date}${status==='planned'?nextWatchToggleMarkup(a):''}</div><div class="pattern-a-score-aside">${malMetric}</div></div><div class="pattern-a-watch-column">${patternAStatusMenu(a)}${completed||status==='dropped'?listDateMarkup(a,'episode-notice list-date-notice'):episodeNoticeMarkup(a)}${watch||status==='dropped'?progressMarkup(a):''}${status==='planned'?quickStatus(a,'watching','見始める'):''}${completed?listDateMarkup(a,'pattern-a-date-watch'):''}${malMetric?`<div class="pattern-a-mobile-score" aria-label="スマホ用MAL評価">${malMetric}</div>`:''}</div><div class="pattern-a-personal-column">${patternAReview(a)}${noteMarkup(a)}${a.updatedAt&&Number.isFinite(Date.parse(a.updatedAt))?`<span class="pattern-a-update">更新日：${safeText(new Date(a.updatedAt).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'}))}</span>`:''}</div></article>`;
 }
 document.addEventListener('click',e=>{const panel=$('#filterDisclosure');if(panel.open&&!panel.contains(e.target))panel.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#filterDisclosure').open){$('#filterDisclosure').open=false;$('#filterDisclosure summary').focus()}});
@@ -7053,7 +7162,7 @@ $('#exportBtn').addEventListener('click',exportData);$('#mobileExport').addEvent
 const ANI_DIALOG_BACKDROP_POLICY=Object.freeze({
  'anilog-sync-dialog':'always',backupDialog:'always',shareDialog:'share-before-generated',streamDialog:'if-clean',
  weeklyEditDialog:'if-clean',addDialog:'add-when-idle',importModeDialog:'never',
- noteDialog:'never',ratingDialog:'rating-cancel'
+ noteDialog:'never',ratingDialog:'rating-cancel',listDateDialog:'never'
 });
 function clickedDialogBackdrop(e,dialog){
  if(e.target!==dialog)return false;
