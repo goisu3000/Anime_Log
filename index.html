@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.5.8">
+<meta name="ani-log-version" content="2.5.9">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -5363,7 +5363,7 @@ function listDateMarkup(a,kind){
  if(!['watched','dropped'].includes(a.status)||mode==='share')return '';
  const drop=a.status==='dropped',raw=a[drop?'droppedOn':'completedOn'];
  const originalSlot=kind==='record-date pattern-a-date'||kind==='pattern-a-date-watch';
- const label=originalSlot?(raw?'見終えた時期：'+formatCompletedOn(raw):'見終えた時期を記録'):validCompletedOn(raw)?raw.replaceAll('-','/'):(drop?'中止時期を設定':'完了時期を設定');
+ const label=originalSlot?(raw?'見終えた時期：'+formatCompletedOn(raw):'見終えた時期を記録'):validCompletedOn(raw)?(drop?'中止日：':'完了日：')+(raw.length===4?raw+'年':raw.replaceAll('-','/')):(drop?'中止時期を設定':'完了時期を設定');
  return `<button type="button" class="${kind}" data-list-date-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の${drop?'視聴中止':'視聴完了'}時期を編集：${safeText(label)}" title="${safeText(label)}">${safeText(label)}</button>`;
 }
 function recordCard(a){const status=a.status,id=safeText(a.id),watch=['watching','paused'].includes(status),completed=status==='watched';
