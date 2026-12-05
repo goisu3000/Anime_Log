@@ -52,7 +52,7 @@ const GROUPS=[
  {fields:['streamPreference'],time:(r,now)=>timestamp(r.streamPreference?.updatedAt,now)},
 ];
 const groupFields=new Set(GROUPS.flatMap(g=>g.fields));
-const progressFields=new Set(['status','watchedEpisodes','completedOn']);
+const progressFields=new Set(['status','watchedEpisodes','completedOn','droppedOn']);
 const metadataFields=new Set(['updatedAt']);
 function resolveRecord(local,remote,preview,now){
  const out=copy(preview),prefer=winner(local,remote,local.updatedAt,remote.updatedAt,now);
@@ -70,6 +70,8 @@ function resolveRecord(local,remote,preview,now){
   // The completed date belongs to the chosen status and must not be invented.
   if(has(local,'completedOn')&&has(remote,'completedOn')&&!equal(local.completedOn,remote.completedOn))
    applyGroup(out,main,['completedOn']);
+  if(has(local,'droppedOn')&&has(remote,'droppedOn')&&!equal(local.droppedOn,remote.droppedOn))
+   applyGroup(out,main,['droppedOn']);
  }
  for(const group of GROUPS){
   // Entire review/note/rank/settings group wins atomically; never assemble

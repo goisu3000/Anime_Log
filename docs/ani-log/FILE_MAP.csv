@@ -4,7 +4,7 @@ client/app-bridge.mjs,5475,b0c68ccda99cdf8158fe36692a57694d2eefaca41e27688d900be
 client/automatic-device-key.mjs,2719,d800673ecc8f60e56181c5bf3887ef89cc05e1e075d786946ef8443889e82c1a,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/automatic-sync.mjs,3666,bc43f6f5f4c395ab606bf83cd04508cfe90626ffdd395145e106299e2fb61dd5,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/conflict-resolution-integration.mjs,5639,6af314892287857daf6b431ff4b0e9718680052896049c6facc22c57106a0dcd,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
-client/conflict-resolution-plan.mjs,15487,11889e03615d47af6f54cf91d57aca6d738e10a7d7e18aae1073f9628907d36c,製品モジュール,client/conflict-resolution-view.mjs / client/conflict-resolution.mjs,維持。docs/監査/試験/資格情報は配送対象外
+client/conflict-resolution-plan.mjs,15518,a3bfe1ce915fff9c227fa458d48b47a904a1b410a3e72ebb358db766dfc6d6a5,製品モジュール,client/conflict-resolution-view.mjs / client/conflict-resolution.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/conflict-resolution-view.mjs,19371,90c7d997bc8a901e90f420a2de37dbb71dfd317f8caac3c9fb7f28f3b97d7840,製品モジュール,client/conflict-resolution-integration.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/conflict-resolution.mjs,8522,11cf2d97e2a1225593b74ed46b5b54ad3792f842296fcd071cc0b88c0561eec3,製品モジュール,client/conflict-resolution-integration.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/device-registration-management.mjs,4383,7824b2ed7dcaefe7a5ba0331a0d9220b48ac23d4926e4ec23b8c695b1213c8ad,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
@@ -12,9 +12,9 @@ client/durable-journal.mjs,14662,83385e22765b5221725d1da496d1244f5b33c46fbcea9b7
 client/formal-owner-baseline.mjs,4568,4db6647ee68883e3a9d0fe0aa019fc274777d0b409cb976a4fb674472d0b2e9a,製品モジュール,固定配送集合を維持。参照不明は削除根拠にしない,維持。docs/監査/試験/資格情報は配送対象外
 client/formal-registration.mjs,15419,65ff3e3de81403877392e53e20e0d86b2212eb41807b50299339b5f4d338810b,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/formal-setup.mjs,10253,4b80b661fa592330deeb607b35d4a43c4680a501a1857e39a85f3b0e8e3b1f36,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
-client/formal-simple-page.mjs,131394,fcaa980129f363f481e7d3c73d9287fc49aec0f195b4989e903a2212961cbab2,製品モジュール,index.html,維持。docs/監査/試験/資格情報は配送対象外
+client/formal-simple-page.mjs,131406,ac194b8bfb3dc7a7da7ed65bfbe3e0c5b5df9e6ecfdc7e4744588bf0d5fa7da9,製品モジュール,index.html,維持。docs/監査/試験/資格情報は配送対象外
 client/formal-storage.mjs,24488,2263ebe968bd3b80d8f79dd987d914a88297df6a82e6166b6c7f9b4c99af1813,製品モジュール,client/conflict-resolution.mjs / client/formal-owner-baseline.mjs / client/formal-registration.mjs / client/formal-setup.mjs / client/formal-simple-page.mjs / client/initial-record-merge.mjs / client/legacy-cutover.mjs,維持。docs/監査/試験/資格情報は配送対象外
-client/initial-record-merge.mjs,9517,ab3da25d9670af840e4588f86ac0b36cb8de94381e97a4f692fea0f8ca45c321,製品モジュール,client/formal-registration.mjs / client/v406-browser-approved-pairing-flow.mjs,維持。docs/監査/試験/資格情報は配送対象外
+client/initial-record-merge.mjs,9664,6eb024e8f66032e060588b1085ab0d7b830b99d10fd79c01262b2366a3962107,製品モジュール,client/formal-registration.mjs / client/v406-browser-approved-pairing-flow.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/isolated-write-boundary.mjs,5878,b686218a88f1d9adacfd5590e0ff05a4e5cdf259dd2ba62bd324dca69ea521c7,製品モジュール,client/v353-browser-mixed-id-test-only.mjs / client/v354-reviewed-general-ops-test-only.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/legacy-cutover.mjs,2480,8e4717158b555617d52c906881919cff1401780968a719962f84ac07847b21ab,製品モジュール,client/formal-setup.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/legacy-operation-gate.mjs,5209,c1b3d409e537219d357fc2bd4e5c8363e4eebf99296c605148ef719a1c31f975,製品モジュール,client/v27-real-record-gate.mjs / client/v29-mixed-record-gate.mjs,維持。docs/監査/試験/資格情報は配送対象外
@@ -59,7 +59,7 @@ client/v409-owner-handoff.mjs,3456,e091b4d56007d385053d7ac795cad07a64913a25e4957
 client/v411-approved-device-resume.mjs,2399,261436a4f3fa6b2e9995c34806b5529c35dae7efffe848ac0d52d912114f53b3,製品モジュール,client/v411-https-staging-page-entry.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/v411-https-staging-page-entry.mjs,11973,d8dcb1a305222011fafadd96086c059c648178cee869c924894885e4fad95024,製品モジュール,client/formal-simple-page.mjs,維持。docs/監査/試験/資格情報は配送対象外
 client/verified-wal-cache-poc.mjs,5030,45454a7ece643d941085a19cf4e504ef6ed64dbc2c97bf929d0b12f2e439cf8b,製品モジュール,client/v408-https-staging-encrypted-primary.mjs,維持。docs/監査/試験/資格情報は配送対象外
-index.html,761548,df6d77e8035da9a5661e49455aa4a0cbd73a4af1da953c99504be9ff9312c012,入口HTML,製品入口,維持。docs/監査/試験/資格情報は配送対象外
+index.html,765310,ec27c3f3efd57d4816e7ffcd9a181268774b1efd5f7135880644a94156945de0,入口HTML,製品入口,維持。docs/監査/試験/資格情報は配送対象外
 notice/broadcast-clock.mjs,7556,2cc703b1a7ace8c9d0390f82c0ea879cc0b1face68ab317ce8c32241dcdd1888,製品モジュール,index.html,維持。docs/監査/試験/資格情報は配送対象外
 notice/episode-auto.mjs,20976,9269040483141a046396c87052a85b24e711d7503a56315c15cabfdcc099fe0d,製品モジュール,index.html,維持。docs/監査/試験/資格情報は配送対象外
 shared/rank-semantics.mjs,3222,14887c95c57a0827356f3bd216a4cb8e296ac26bb23f51eb4a60247b99980ede,製品モジュール,client/conflict-resolution-plan.mjs / sync-core.mjs,維持。docs/監査/試験/資格情報は配送対象外

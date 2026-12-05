@@ -11,7 +11,7 @@ function put(s,path,source){const keys=parts(path);let parent=s;for(const k of k
  const key=keys.at(-1);if(['__proto__','constructor','prototype'].includes(key))stop('UNSAFE_PATH');if(source.missing)delete parent[key];else parent[key]=cp(source.value);
 }
 const category=p=>{const k=parts(p);return k[0]==='settings'?'settings':k[2]==='watchedEpisodes'?'progress':k[2]==='status'?'status':k[2]?.startsWith('note')?'note':k[2]?.startsWith('review')?'review':'other'};
-const fields={watchedEpisodes:'視聴話数',status:'視聴状況',review:'評価',overall:'総合評価',aspects:'詳細評価',story:'ストーリー',visual:'映像',character:'キャラクター',music:'音楽',note:'メモ',text:'メモ',noteDeletedAt:'メモの削除',reviewDeletedAt:'評価の削除',completedOn:'視聴完了日',streamPreference:'視聴サイト',weeklySchedule:'週間予定',weeklyOptions:'カレンダー設定',updatedAt:'更新情報',rankUpdatedAt:'順位情報'};
+const fields={watchedEpisodes:'視聴話数',status:'視聴状況',review:'評価',overall:'総合評価',aspects:'詳細評価',story:'ストーリー',visual:'映像',character:'キャラクター',music:'音楽',note:'メモ',text:'メモ',noteDeletedAt:'メモの削除',reviewDeletedAt:'評価の削除',completedOn:'視聴完了日',droppedOn:'視聴中止時期',streamPreference:'視聴サイト',weeklySchedule:'週間予定',weeklyOptions:'カレンダー設定',updatedAt:'更新情報',rankUpdatedAt:'順位情報'};
 function label(path){const keys=parts(path);return fields[keys.at(-1)]??fields[keys[2]]??'保存内容'}
 function state(s,id){return own(s.records,id)?{kind:'live',record:cp(s.records[id])}:own(s.tombstones,id)?{kind:'deleted',deletedAt:s.tombstones[id].deletedAt}:{kind:'unknown'}}
 function rankComponents(snapshots,ids){
