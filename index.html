@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.5.10">
+<meta name="ani-log-version" content="2.5.11">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -3683,13 +3683,15 @@ function clearDialogNotice(dialog){
 }
 function centerToastOnContent(){
  const node=$('#toast'),cards=$('#cards');if(!node)return;
+ let left='50%';
  if(mode==='saved'&&cards){
   const bounds=cards.getBoundingClientRect();
-  if(bounds.width>0){node.style.left=(bounds.left+bounds.width/2)+'px';return;}
+  if(bounds.width>0)left=(bounds.left+bounds.width/2)+'px';
  }
- node.style.left='50%';
+ node.style.left=left;
+ const fallback=$('.anilog-completion-fallback');if(fallback)fallback.style.left=left;
 }
-window.addEventListener('resize',()=>{if($('#toast')?.classList.contains('show'))centerToastOnContent()});
+window.addEventListener('resize',()=>{if($('#toast')?.classList.contains('show')||$('.anilog-completion-fallback'))centerToastOnContent()});
 function toast(msg,kind='info'){
  const el=$('#toast');clearTimeout(toastTimer);el.classList.remove('show','completion-toast','auto-completion-toast');
  const dialogs=$$('dialog[open]');const active=dialogs[dialogs.length-1];
@@ -4529,7 +4531,7 @@ function showCompletionEffect(id){
   const gold=[10,50,100,250,500,750,1000,1500].includes(count),label=gold?count+'作品到達':'視聴完了',en=gold?'MILESTONE / '+count:'WATCHED';
   const el=document.createElement('span');el.className='anilog-completion-stamp'+(gold?' is-gold':'');el.setAttribute('aria-hidden','true');
   el.innerHTML=`<span class="stamp-ripple"></span><span class="stamp-ink"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#18231f" fill-opacity=".96" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><text x="100" y="42" fill="currentColor" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="2">ANI:LOG</text><path d="M78 67l15 15 31-32" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 96H174M26 137H174" stroke="currentColor" stroke-width="2"/><text x="100" y="125" font-size="${gold?24:29}" font-weight="900" fill="currentColor" text-anchor="middle" letter-spacing="1">${label}</text><text x="100" y="161" font-size="12" font-weight="750" fill="currentColor" text-anchor="middle" letter-spacing="1.3">${en}</text></svg></span>`;
-  if(visible){target.classList.add('anilog-completion-host');target.append(el)}else{const title=document.createElement('span');title.className='stamp-work-title';title.textContent=saved[id]?.title||'';target.append(el,title);document.body.append(target)}
+  if(visible){target.classList.add('anilog-completion-host');target.append(el)}else{const title=document.createElement('span');title.className='stamp-work-title';title.textContent=saved[id]?.title||'';target.append(el,title);document.body.append(target);centerToastOnContent()}
   completionEffect=el;completionEffectTimer=setTimeout(clearCompletionEffect,1700);
  }catch{clearCompletionEffect()}
 }
