@@ -27,7 +27,7 @@ import {createPrivateCrossTabMaintenanceFence,createProductWalTabCoordinator} fr
 // Read-only diagnostics: never read or serialize conflict values. Unknown
 // property names are masked because custom JSON keys may contain private text.
 export function summarizeSyncConflictPaths(conflicts){
- const fields=new Set(['id','title','status','watchedEpisodes','episodes','year','season','type','score','members','scoredBy','english','synonyms','image','updatedAt','myRankOrder','rankUpdatedAt','review','overall','aspects','story','visual','character','music','note','text','noteDeletedAt','reviewDeletedAt','completedOn','droppedOn','nextWatchPinnedAt','streamPreference','service','url','weeklySchedule','mode','day','time','weeklyOptions','statuses','syncLineage','analysisMeta','studios','genres','themes','fetchedAt','deletedAt']);
+ const fields=new Set(['id','title','status','watchedEpisodes','episodes','year','season','type','score','members','scoredBy','english','synonyms','image','updatedAt','myRankOrder','rankUpdatedAt','review','overall','aspects','story','visual','character','music','note','text','noteDeletedAt','reviewDeletedAt','completedOn','droppedOn','rewatchHistory','rewatchSession','nextWatchPinnedAt','streamPreference','service','url','weeklySchedule','mode','day','time','weeklyOptions','statuses','syncLineage','analysisMeta','studios','genres','themes','fetchedAt','deletedAt']);
  const reasons=new Set(['concurrent-edit','missing-without-tombstone',...['live','deleted','absent'].flatMap(a=>['live','deleted','absent'].map(b=>a+'-versus-'+b))]);
  if(!Array.isArray(conflicts))return [];
  return conflicts.map(c=>{

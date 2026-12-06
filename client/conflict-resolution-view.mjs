@@ -3,7 +3,7 @@ const categories={progress:'視聴話数',status:'視聴状況',note:'メモ',re
 const statuses={watching:'見てる',watched:'見た',planned:'見たい',paused:'一時中断',dropped:'視聴中止'};
 function display(option){
  if(option.missing)return '未設定';if(option.kind==='deleted')return '削除済み';if(option.kind==='unknown')return '削除履歴が確認できません';if(option.kind==='live')return '作品を残す';
- const value=option.value;if(typeof value==='string')return statuses[value]??value;
+ const value=option.value;if(typeof value==='string'){const m=/^rw-[0-9a-f]{32}\|(watching|paused)\|(\d{1,4})$/.exec(value);return m?`再視聴：${statuses[m[1]]}・${m[2]}話`:statuses[value]??value;}
  if(value===null||value===undefined)return '未設定';if(typeof value!=='object')return String(value);
  if(value.text!==undefined)return String(value.text);if(value.overall!==undefined)return '総合評価 '+value.overall+' / '+Object.entries(value.aspects??{}).map(([k,v])=>({story:'ストーリー',visual:'映像',character:'キャラクター',music:'音楽'}[k]??'詳細評価')+' '+v).join('、');
  return Object.values(value).filter(v=>['string','number','boolean'].includes(typeof v)).join(' / ')||'保存内容が異なります';

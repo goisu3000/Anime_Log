@@ -53,7 +53,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c4e995%22%2F%3E%0A%3Cpath%20d%3D%22M9.8263671875%2026.4H13.446484375L14.6388671875%2022.683203125H20.321484375L21.5568359375%2026.4H25.1984375L19.591015625%2010.394140624999999H15.294140625ZM15.4552734375%2020.1158203125%2015.9171875%2018.6763671875C16.4005859375%2017.0650390625%2016.8732421875%2015.163671874999999%2017.4103515625%2012.961523437499999C17.9689453125%2015.142187499999999%2018.473828125%2017.0328125%2018.989453125%2018.6763671875L19.4728515625%2020.1158203125Z%22%20fill%3D%22%23182414%22%2F%3E%0A%3C%2Fsvg%3E">
 <!-- Single source of truth: update only the content below when releasing a new version. -->
-<meta name="ani-log-version" content="2.5.11">
+<meta name="ani-log-version" content="2.5.15">
 <meta name="ani-log-sync-integration" content="formal-development;sync-off">
 <meta name="ani-log-stage-api-origin" content="">
 <meta name="ani-log-formal-stage-approval" content="none">
@@ -436,6 +436,22 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .annual-e
 
 /* Annual summary: light local-only charts; no canvas or chart library. */
 .annual-panels-extra{margin-top:16px}
+/* Read-only discoveries and genre completion outcomes. */
+#annualDiscovery .discovery-list{display:grid;gap:10px}
+#annualDiscovery .discovery-card{padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);min-width:0;overflow-wrap:anywhere}
+#annualDiscovery .discovery-label{display:block;color:var(--muted);font-size:var(--fs-xs);font-weight:var(--fw-semi)}
+#annualDiscovery .discovery-value{display:block;color:var(--accent);font-size:var(--fs-xl);font-weight:var(--fw-bold);margin:6px 0}
+#annualDiscovery .discovery-card p{font-size:var(--fs-md);color:var(--muted);line-height:1.65;margin:0}
+#annualGenreDrop .genre-result-list{display:grid;gap:13px}
+#annualGenreDrop .genre-result-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:var(--fs-md);font-weight:var(--fw-semi);overflow-wrap:anywhere}
+#annualGenreDrop .genre-result-rate{font-variant-numeric:tabular-nums;white-space:nowrap}
+#annualGenreDrop .genre-result-meta{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted);font-size:var(--fs-xs);margin:4px 0 6px}
+#annualGenreDrop .genre-result-track{height:7px;background:var(--accent);border-radius:6px;overflow:hidden;display:flex;justify-content:flex-end}
+#annualGenreDrop .genre-result-fill{background:var(--pink);height:100%}
+#annualGenreDrop details{margin-top:14px}
+#annualGenreDrop summary{cursor:pointer;color:var(--ink);font-size:var(--fs-md);padding:6px 0}
+#annualGenreDrop details .genre-result-list{margin-top:10px}
+
 .annual-month-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end}
 .annual-month-col{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-variant-numeric:tabular-nums}
 .annual-month-count,.annual-month-label{font-size:var(--fs-xs);font-weight:var(--fw-semi);color:var(--muted);line-height:1.2}
@@ -2973,6 +2989,21 @@ html:has(>body.view-ranking){scrollbar-gutter:stable}
  #rankingView #rankToolbar.is-period>.rank-annual-jump{grid-row:5}
 }
 
+/* Today in your anime history. Hidden entirely when no exact anniversary exists. */
+.today-memory{display:none;min-width:0;margin:0 0 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .today-memory:not([hidden]){display:block}
+.today-memory .monthly-heading{flex-shrink:0}
+.today-memory .monthly-head{gap:12px}
+.memory-head-right{display:flex;align-items:center;gap:10px;min-width:0}
+.memory-preview{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:var(--fs-md)}
+.memory-count{white-space:nowrap;color:var(--muted);font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+.memory-count strong{color:var(--accent);font-weight:var(--fw-bold)}
+.today-memory .memory-count+.ui-icon{width:19px;height:19px;flex-shrink:0;color:var(--muted)}
+.today-memory .monthly-head[aria-expanded="true"] .memory-head-right>.ui-icon{transform:rotate(180deg)}
+.memory-entry{grid-template-columns:48px minmax(0,1fr)}
+.memory-year{color:var(--accent);font-size:var(--fs-sm);font-weight:var(--fw-semi)}
+@media(min-width:741px){.today-memory .memory-entry{grid-template-columns:48px minmax(0,1fr)}}
+@media(max-width:740px){.today-memory{margin-bottom:16px}.today-memory .memory-preview{display:none}.today-memory .memory-head-right{gap:6px}.today-memory .memory-count{font-size:var(--fs-sm)}.today-memory .memory-entry{grid-template-columns:42px minmax(0,1fr)}}
 /* Monthly journal and lifetime summary: read-only views of the committed records. */
 .monthly-log{display:none;min-width:0;margin:0 0 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0}
 body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-log{display:block}
@@ -3044,6 +3075,21 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
  /* A dropped card reserves its original caption height; the date uses the
     same absolute notice slot as watching, not an additional grid row. */
 }
+/* Rewatch uses the existing status/progress slots; no additional card rows. */
+.pattern-a-card .pattern-a-status-summary:has(.rewatch-status-text){padding-inline:5px;gap:3px}
+.pattern-a-card .pattern-a-status-summary:has(.rewatch-status-text) .ui-icon{width:12px;height:12px;flex:0 0 12px}
+.pattern-a-card .pattern-a-status-summary .rewatch-status-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;letter-spacing:-.2px}.pattern-a-card .rewatch-status-text .rewatch-round-suffix{color:var(--accent)}
+
+.rewatch-panel{border-top:1px solid var(--border);margin-top:12px;padding-top:12px;display:grid;gap:8px;min-width:0}
+.rewatch-heading,.rewatch-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rewatch-heading strong{color:var(--ink);font-size:var(--fs-sm)}
+.rewatch-count{color:var(--accent);font-weight:700;font-size:var(--fs-sm)}
+.rewatch-row{padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.rewatch-panel button{font:inherit;font-size:var(--fs-sm);color:var(--ink);border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;padding:6px 9px;cursor:pointer}
+.rewatch-panel button:hover{border-color:var(--accent)}
+.rewatch-panel p{margin:0;color:var(--muted);font-size:var(--fs-xs);line-height:1.5}
+#rewatchDialog{width:min(420px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#rewatchDialog menu{flex-wrap:wrap}#rewatchDialog [hidden]{display:none!important}
 #listDateDialog{position:fixed;inset:auto;margin:0;width:min(380px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;padding:16px}
 #listDateDialog::backdrop{background:transparent;backdrop-filter:none}
 #listDateWork{color:var(--muted);font-size:var(--fs-sm);overflow-wrap:anywhere;margin-top:6px}
@@ -3248,6 +3294,10 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
       <button type="button" class="monthly-head" id="monthlyToggle" aria-expanded="false" aria-controls="monthlyContent"><span class="monthly-heading"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span id="monthlyTitle">月間視聴記録</span></span><span class="monthly-summary"><span id="monthlyCurrentLabel"></span><strong id="monthlyCurrentCount">0</strong>作品<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#ui-chevron-down"/></svg></span></button>
       <div class="monthly-content" id="monthlyContent" hidden><div class="monthly-inner"><div class="monthly-nav"><button type="button" id="monthlyPrev" aria-label="前の月"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><strong id="monthlyPeriod" aria-live="polite"></strong><button type="button" id="monthlyNext" aria-label="次の月"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><div id="monthlyBody"></div></div></div>
     </section>
+    <section class="today-memory" id="todayMemory" aria-labelledby="memoryTitle" hidden>
+      <button type="button" class="monthly-head" id="memoryToggle" aria-expanded="false" aria-controls="memoryContent"><span class="monthly-heading"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7m2-5v5l3 2"/></svg><span id="memoryTitle">今日の思い出</span></span><span class="memory-head-right"><span class="memory-preview" id="memoryPreview"></span><span class="memory-count"><strong id="memoryCount"></strong>作品</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#ui-chevron-down"/></svg></span></button>
+      <div class="monthly-content" id="memoryContent" hidden><div class="monthly-inner"><h4 class="monthly-list-title" id="memoryPeriod"></h4><div class="monthly-list" id="memoryList"></div></div></div>
+    </section>
     <div class="saved-library-tools"><nav class="stats" aria-label="マイリストの視聴状況"><button type="button" class="stat" data-stat-filter="all"><span>すべて</span><span class="stat-count" id="countAll">0</span></button><button type="button" class="stat" data-stat-filter="watching"><span>見てる</span><span class="stat-count" id="countWatching">0</span></button><button type="button" class="stat" data-stat-filter="planned"><span>見たい</span><span class="stat-count" id="countPlanned">0</span></button><button type="button" class="stat" data-stat-filter="watched"><span>見た</span><span class="stat-count" id="countWatched">0</span></button><button type="button" class="stat" data-stat-filter="paused"><span>一時中断</span><span class="stat-count" id="countPaused">0</span></button><button type="button" class="stat" data-stat-filter="dropped"><span>視聴中止</span><span class="stat-count" id="countDropped">0</span></button></nav>
 <div class="library-toolbar season-toolbar">      <div class="controls"><div class="searchbox-shell"><form class="searchbox" id="searchForm" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><use href="#ui-search"/></svg><input id="searchInput" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" placeholder="作品名・略称・一部分で検索（例：ガンダム / まどマギ）" aria-label="作品を検索"><button type="submit" id="searchBtn">検索</button></form><div id="searchSuggest" class="search-suggest hidden" role="listbox" aria-label="作品名の検索候補"></div></div><select class="control-select season-year-control season-date-select" id="yearSelect" aria-label="検索する年代・放送年"></select><select class="control-select season-season-control season-date-select season-select" id="seasonSelect" aria-label="放送シーズン"><option value="all">通年（春夏秋冬すべて）</option><option value="spring">春（4〜6月）</option><option value="summer">夏（7〜9月）</option><option value="fall">秋（10〜12月）</option><option value="winter">冬（1〜3月）</option></select></div>
 <details class="filter-disclosure season-filter-control" id="filterDisclosure"><summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="filterSummary">絞り込み</span></summary><div class="filter-panel">      <p class="search-guide" id="searchGuide" aria-live="polite">選択中の放送年・シーズン（または全年代）から作品名で検索します。見つからない日本語の別名は、必要な場合だけWikipediaで補います。</p>
@@ -3286,6 +3336,10 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
         <section class="annual-panel" aria-labelledby="annualRatingsTitle"><div class="annual-panel-head"><div><span class="annual-section-index">04 / RATINGS</span><h2 id="annualRatingsTitle">自分の★評価の分布</h2></div><span class="annual-panel-note">★1〜5</span></div><div id="annualRatings"></div></section>
       </div>
       <section class="annual-panel" id="annualLifeDrop" aria-labelledby="annualLifeDropTitle" hidden style="margin-top:16px"><div class="annual-panel-head"><div><span class="annual-section-index" id="annualDropIndex">LIFE / VIEWING RESULTS</span><h2 id="annualLifeDropTitle">視聴中止率</h2></div><span class="annual-panel-note" id="annualDropPeriod">全期間</span></div><div id="annualLifeDropBody"></div></section>
+      <div class="annual-panels annual-panels-extra" id="annualDiscoveryPanels">
+        <section class="annual-panel" id="annualDiscovery" aria-labelledby="annualDiscoveryTitle"><div class="annual-panel-head"><div><span class="annual-section-index">DISCOVER / YOUR TASTE</span><h2 id="annualDiscoveryTitle">視聴傾向の発見</h2></div><span class="annual-panel-note">自分の★評価</span></div><div id="annualDiscoveryBody"></div></section>
+        <section class="annual-panel" id="annualGenreDrop" aria-labelledby="annualGenreDropTitle"><div class="annual-panel-head"><div><span class="annual-section-index">GENRES / VIEWING RESULTS</span><h2 id="annualGenreDropTitle">ジャンル別視聴中止率</h2></div><span class="annual-panel-note" id="annualGenreDropPeriod"></span></div><div id="annualGenreDropBody"></div></section>
+      </div>
       <section class="annual-coverage" aria-labelledby="annualCoverageTitle"><div class="annual-coverage-head"><span class="annual-section-index">05 / DATA QUALITY</span><h2 id="annualCoverageTitle">記録の集計について</h2></div><div id="annualCoverage"></div></section>
       <section class="annual-panel" id="lifeAchievements" aria-labelledby="lifeAchievementsTitle" hidden><div class="annual-panel-head"><div><span class="annual-section-index">LIFE / ACHIEVEMENTS</span><h2 id="lifeAchievementsTitle">称号コレクション</h2></div><span class="ach-count" id="achPreviewCount"></span></div><div id="achPreview" class="ach-grid ach-preview"></div><button type="button" id="achOpen" class="ach-open">すべての称号を見る ›</button><p class="annual-genre-note">現在の視聴記録から判定しています。</p></section>
       <p class="annual-foot" id="annualFoot">集計は「見た」作品に入力された<strong>見終わった年</strong>を基準にしています。放送年ではありません。</p>
@@ -3415,6 +3469,7 @@ body.saved-mode:not(.view-detail):not(.view-ranking):not(.view-annual) .monthly-
 </form></dialog>
 <dialog id="noteDialog" aria-labelledby="noteTitle"><form id="noteForm" class="review-dialog-inner"><div class="review-dialog-eyebrow">作品メモ · 点数なしで保存</div><h2 id="noteTitle">メモ</h2><label for="noteText">感想・印象に残ったこと</label><textarea id="noteText" maxlength="500" placeholder="3話の演出がよかった、視聴を中止した理由など"></textarea><div class="review-meta"><span>空欄で保存すると削除します。共有は作成時に選べます。</span><span id="noteCount"></span></div><div class="review-dialog-actions"><button type="button" id="noteCancel" class="review-cancel">キャンセル</button><button type="submit" class="review-save">メモを保存</button></div></form></dialog>
 <dialog id="listDateDialog" aria-labelledby="listDateTitle"><h3 id="listDateTitle"></h3><p id="listDateWork"></p><div id="listDateEditor"></div><menu><button type="button" class="secondary" id="listDateCancel">キャンセル</button></menu></dialog>
+<dialog id="rewatchDialog" aria-labelledby="rewatchTitle"><h3 id="rewatchTitle">再視聴を記録</h3><p id="rewatchWork"></p><div id="rewatchFields"></div><p class="watch-date-hint">初回の視聴完了日・評価・視聴話数は変更しません。</p><p id="rewatchDeleteHint" hidden>この再視聴記録だけを削除します。もう一度「削除する」を押してください。</p><menu><button type="button" class="secondary" id="rewatchDelete" hidden>削除</button><button type="button" class="secondary" id="rewatchCancel">キャンセル</button><button type="button" class="primary" id="rewatchSave">保存する</button></menu></dialog>
 <dialog id="achievementDialog" aria-labelledby="achDialogTitle"><div class="ach-dialog-head"><div><span class="annual-section-index">MY ANIME LIFE / ACHIEVEMENTS</span><h3 id="achDialogTitle">称号コレクション</h3></div><button type="button" id="achClose" class="ach-close" autofocus>閉じる</button></div><p id="achGalleryCount"></p><div id="achGallery"></div><p class="ach-note">現在の記録に応じたコレクションです。記録を変更・削除すると、獲得状態も変わります。ジャンル・テーマなど未登録の情報は推測しません。</p></dialog>
 <dialog id="ratingDialog" aria-labelledby="ratingTitle">
   <form id="ratingForm" class="review-dialog-inner">
@@ -4293,10 +4348,132 @@ function completionYearOptions(year){
  const options='<option value="">年を選択</option>'+presets.map(y=>`<option value="${y}" ${String(y)===chosen?'selected':''}>${y}年</option>`).join('')+`<option value="other" ${chosen==='other'?'selected':''}>他の年を入力</option>`;
  return {options,chosen};
 }
+// Rewatch events are independently keyed, so distinct concurrent additions
+// merge through the existing recursive record merge. Null is an explicit
+// deletion marker (not a missing property); retain it across old backups/pairing.
+function rewatchMap(record){
+ const raw=record?.rewatchHistory;
+ if(raw===undefined)return {};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.entries(raw).some(([k,v])=>!/^rw-[0-9a-f]{32}$/.test(k)||v!==null&&(typeof v!=='string'||!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(v))))return null;
+ return raw;
+}
+function rewatchEntries(record){return Object.entries(rewatchMap(record)||{}).filter(([,v])=>v!==null).sort((a,b)=>b[1].localeCompare(a[1])||a[0].localeCompare(b[0]));}
+// The original completion remains a completed work in all statistics. The
+// independent scalar session is merged atomically, not as separate progress/state fields.
+function rewatchSession(record){
+ if(record?.status!=='watched'||typeof record.rewatchSession!=='string')return null;
+ const m=/^(rw-[0-9a-f]{32})\|(watching|paused)\|(0|[1-9][0-9]{0,3})$/.exec(record.rewatchSession),map=rewatchMap(record);
+ return m&&map!==null&&!Object.hasOwn(map,m[1])?{key:m[1],status:m[2],progress:Number(m[3])}:null;
+}
+function viewingStatus(record){return rewatchSession(record)?.status||record?.status||''}
+function viewingLabel(record){const active=rewatchSession(record),n=rewatchEntries(record).length+1,status=viewingStatus(record);return active?`${statusLabels[status]}（${n+1}周目）`:status==='watched'&&n>1?`見た（${n}周完了）`:statusLabels[status]||'未登録'}
+function newRewatchKey(){return 'rw-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
+function rewatchStatusOptions(record,options){
+ const active=rewatchSession(record),status=viewingStatus(record);
+ if(active)return [['watching',`見てる（${rewatchEntries(record).length+2}周目）`],['paused',`一時中断（${rewatchEntries(record).length+2}周目）`],['watched','再視聴を完了'],['rewatch-cancel','再視聴を中止（初回記録を維持）']].map(([v,l])=>`<option value="${v}" ${v===status?'selected':''}>${safeText(l)}</option>`).join('');
+ const rows=options.map(([v,l])=>`<option value="${v}" ${status===v?'selected':''}>${safeText(v==='watched'&&status==='watched'?viewingLabel(record):l)}</option>`).join('');
+ return rows+(record?.status==='watched'&&rewatchMap(record)!==null?'<option value="rewatch-start">再視聴を開始</option>':'');
+}
+function rewatchAction(id,action,requested=null){return queueRecordWrite(()=>rewatchActionImpl(id,action,requested))}
+async function rewatchActionImpl(id,action,requested=null){
+ const item=saved[id],map=rewatchMap(item),active=rewatchSession(item);
+ if(mode==='share'||item?.status!=='watched'||map===null)return false;
+ const planned=structuredClone(item),now=new Date().toISOString();let message='',complete=false;
+ if(action==='rewatch-start'){
+  if(active)return false;
+  if(item.rewatchSession!=null&&!/^rw-[0-9a-f]{32}\|(watching|paused)\|(?:0|[1-9][0-9]{0,3})$/.test(item.rewatchSession)){toast('再視聴の保存形式を確認できません。','error');return false}
+  if(Object.keys(map).length>=120){toast('再視聴記録の保存上限に達しました。','error');return false}
+  const key=newRewatchKey();if(Object.hasOwn(map,key))return false;
+  planned.rewatchSession=key+'|watching|0';message='再視聴を開始しました';
+ }else{
+  if(!active)return false;
+  if(action==='progress'){
+   if(!Number.isSafeInteger(requested)||requested<0||requested>9999)return false;
+   if(requested===active.progress)return true;
+   const total=totalEpisodes(item)??(()=>{const values=$$('[data-progress-for]').filter(el=>el.dataset.progressFor===id).map(el=>Number(el.dataset.progressTotal)).filter(n=>Number.isInteger(n)&&n>0&&n<=9999);return values.length&&values.every(n=>n===values[0])?values[0]:null})();
+   complete=active.status==='watching'&&total!==null&&active.progress<total&&requested===total;
+   if(!complete)planned.rewatchSession=active.key+'|'+active.status+'|'+requested;
+  }else if(action==='watched')complete=true;
+  else if(action==='rewatch-cancel'){
+   if(Object.keys(map).length<120)planned.rewatchHistory={...map,[active.key]:null};
+   planned.rewatchSession=null;message='再視聴を中止しました（初回記録は維持）';
+  }else if(action==='watching'||action==='paused'){
+   if(action===active.status)return true;
+   planned.rewatchSession=active.key+'|'+action+'|'+active.progress;message=action==='paused'?'再視聴を一時中断しました':'再視聴を再開しました';
+  }else return false;
+  if(complete){
+   if(Object.keys(map).length>=120){toast('再視聴記録の保存上限に達しました。','error');return false}
+   const date=localTodayDate();if(validCompletedOn(item.completedOn)&&date.slice(0,item.completedOn.length)<item.completedOn){toast('初回の視聴完了時期より前には登録できません。','error');return false}
+   planned.rewatchHistory={...map,[active.key]:date};planned.rewatchSession=null;message=`${rewatchEntries(planned).length+1}周目の視聴を完了しました！`;
+  }
+ }
+ planned.updatedAt=now;
+ if(!await persist(false,{...saved,[id]:planned})){render();if(detailActiveItem?.id===id)renderDetailParts(detailNonce);return false}
+ const committed=saved[id];
+ if(!committed||!sameRecordValue(committed.rewatchSession,planned.rewatchSession)||(complete||action==='rewatch-cancel')&&!sameRecordValue(committed.rewatchHistory?.[active.key],planned.rewatchHistory?.[active.key])){toast('保存結果を確認できませんでした。最新の記録を確認してください。','error');return false}
+ // Undo only the fields this action changed, preserving unrelated merged data.
+ const undoBefore=structuredClone(committed);
+ for(const field of ['rewatchSession','rewatchHistory','updatedAt']){if(sameRecordValue(item[field],planned[field]))continue;if(Object.hasOwn(item,field))undoBefore[field]=structuredClone(item[field]);else delete undoBefore[field]}
+ // For automatic completion/cancellation, retain any unrelated merged events.
+ if(active&&(complete||action==='rewatch-cancel')){const h={...committed.rewatchHistory};delete h[active.key];if(Object.keys(h).length||Object.hasOwn(item,'rewatchHistory'))undoBefore.rewatchHistory=h;else delete undoBefore.rewatchHistory}
+ updateCounts();render();if(detailActiveItem?.id===id)renderDetailParts(detailNonce);
+ if(complete)showCompletionEffect(id,true);
+ if(message)offerUndo(id,undoBefore,committed,message,false,complete?10000:9500);
+ return true;
+}
+function rewatchMarkup(record){
+ if(mode==='share'||!record)return '';
+ const map=rewatchMap(record),entries=rewatchEntries(record);
+ if(record.status!=='watched'&&!Object.hasOwn(record,'rewatchHistory'))return '';
+ if(map===null)return '<div class="rewatch-panel"><p>再視聴記録の形式を確認できません。既存データを保護するため編集を停止しています。</p></div>';
+ if(record.status!=='watched'&&!entries.length)return '';
+ const rows=entries.map(([key,date])=>`<div class="rewatch-row"><span>${safeText(formatCompletedOn(date)||date)}</span><button type="button" data-rewatch-edit="${key}" aria-label="${safeText(date)}の再視聴記録を編集">編集</button></div>`).join('');
+ return `<section class="rewatch-panel" aria-label="再視聴記録"><div class="rewatch-heading"><strong>再視聴記録</strong><span class="rewatch-count">${entries.length}回</span></div>${record.status==='watched'&&!rewatchSession(record)?`<button type="button" data-rewatch-add>＋ 再視聴を記録</button>`:''}${rows?`<div class="rewatch-history">${rows}</div>`:'<p>2回目以降の視聴完了を記録できます。</p>'}${entries.length?'<p>初回の視聴完了とは別の記録です。</p>':''}</section>`;
+}
+let rewatchDraft=null,rewatchBusy=false;
+function openRewatch(key=null){
+ const record=saved[detailActiveItem?.id],dialog=$('#rewatchDialog'),map=rewatchMap(record);
+ if(mode==='share'||!record||map===null||dialog.open||document.querySelector('dialog[open]')||(!key&&(record.status!=='watched'||rewatchSession(record)))||(key&&(!Object.hasOwn(map,key)||map[key]===null)))return;
+ if(!key&&Object.keys(map).length>=120){toast('再視聴記録の保存上限（削除履歴を含む120件）に達しました。','error');return}
+ const date=key?map[key]:localTodayDate(),[year='',month='',day='']=date.split('-'),years=completionYearOptions(year);
+ const months=Array.from({length:12},(_,i)=>{const m=String(i+1).padStart(2,'0');return `<option value="${m}" ${m===month?'selected':''}>${i+1}月</option>`}).join('');
+ rewatchDraft={id:record.id,key,status:record.status,original:structuredClone(record.rewatchHistory),first:record.completedOn,deleteArmed:false};
+ $('#rewatchTitle').textContent=key?'再視聴記録を編集':'再視聴を記録';$('#rewatchWork').textContent=record.title||'';
+ $('#rewatchFields').innerHTML=`<div class="watch-date-fields"><label class="watch-date-field"><span>年</span><select id="rewatchCompletionYearPreset">${years.options}</select><input id="rewatchCompletionYear" type="number" inputmode="numeric" min="1900" max="${localTodayParts()[0]}" value="${safeText(year)}" aria-label="年を直接入力" ${years.chosen==='other'?'':'hidden disabled'}></label><label class="watch-date-field"><span>月（任意）</span><select id="rewatchCompletionMonth"><option value="">不明</option>${months}</select></label><label class="watch-date-field"><span>日（任意）</span><select id="rewatchCompletionDay" ${month?'':'disabled'}>${completionDayOptions(Number(year),Number(month),day)}</select></label></div>`;
+ $('#rewatchDelete').hidden=!key;$('#rewatchDelete').textContent='削除';$('#rewatchDeleteHint').hidden=true;clearDialogNotice(dialog);dialog.showModal();
+}
+function commitRewatch(remove=false){
+ const ctx=rewatchDraft,dialog=$('#rewatchDialog');if(!ctx||!dialog.open||rewatchBusy)return;
+ if(remove&&!ctx.key)return;
+ if(remove&&!ctx.deleteArmed){ctx.deleteArmed=true;$('#rewatchDeleteHint').hidden=false;$('#rewatchDelete').textContent='削除する';return}
+ let value=null;
+ if(!remove){const f=completionFields('rewatch'),year=completionYearValue('rewatch'),month=f.month.value,day=f.day.value;
+  value=year+(month?'-'+month:'')+(month&&day?'-'+day:'');
+  if(!validCompletedOn(value)){toast('年を選択し、未来ではない正しい日付を指定してください。','error');return}
+  if(validCompletedOn(ctx.first)){const n=Math.min(ctx.first.length,value.length);if(value.slice(0,n)<ctx.first.slice(0,n)){toast('初回の視聴完了時期より前には登録できません。','error');return}}
+ }
+ const key=ctx.key||newRewatchKey();
+ rewatchBusy=true;dialog.querySelectorAll('button').forEach(b=>b.disabled=true);
+ return queueRecordWrite(async()=>{
+  const item=saved[ctx.id],map=rewatchMap(item);
+  if(mode==='share'||detailActiveItem?.id!==ctx.id||!item||item.status!==ctx.status||(!ctx.key&&rewatchSession(item))||map===null||!sameRecordValue(item.rewatchHistory,ctx.original)||!sameRecordValue(item.completedOn,ctx.first)||(!ctx.key&&Object.hasOwn(map,key))){toast('記録が変更されました。閉じて最新の状態を確認してください。','error');return false}
+  if(map[key]!==value){const draft=structuredClone(saved),target=draft[ctx.id];target.rewatchHistory={...map,[key]:value};target.updatedAt=new Date().toISOString();
+   if(!await persist(false,draft))return false;
+   if(saved[ctx.id]?.rewatchHistory?.[key]!==value){toast('保存結果を確認できませんでした。最新の記録を確認してください。','error');return false}
+  }
+  dialog.close();if(detailActiveItem?.id===ctx.id)renderDetailParts(detailNonce);render();toast(remove?'再視聴記録を削除しました':'再視聴記録を保存しました');return true;
+ }).finally(()=>{rewatchBusy=false;dialog.querySelectorAll('button').forEach(b=>b.disabled=false)});
+}
+$('#detailView').addEventListener('click',e=>{const add=e.target.closest('[data-rewatch-add]'),edit=e.target.closest('[data-rewatch-edit]');if(add||edit)openRewatch(edit?.dataset.rewatchEdit||null)});
+$('#rewatchDialog').addEventListener('change',e=>{if(e.target.matches('#rewatchCompletionYearPreset,#rewatchCompletionYear,#rewatchCompletionMonth'))refreshCompletionDay('rewatch');if(rewatchDraft){rewatchDraft.deleteArmed=false;$('#rewatchDeleteHint').hidden=true;$('#rewatchDelete').textContent='削除'}});
+$('#rewatchSave').addEventListener('click',()=>commitRewatch());$('#rewatchDelete').addEventListener('click',()=>commitRewatch(true));
+$('#rewatchCancel').addEventListener('click',()=>{if(!rewatchBusy)$('#rewatchDialog').close()});
+$('#rewatchDialog').addEventListener('cancel',e=>{if(rewatchBusy)e.preventDefault()});
+$('#rewatchDialog').addEventListener('close',()=>{rewatchDraft=null;$('#rewatchFields').replaceChildren();clearDialogNotice($('#rewatchDialog'))});
 function completionDateMarkup(a,scope='detail'){
  const drop=scope==='drop'||scope==='listDrop',field=drop?'droppedOn':'completedOn',label=drop?'視聴中止した':'見終わった';
  if(mode==='share'||saved[a.id]?.status!==(drop?'dropped':'watched'))return '';
- const prefix=scope==='rating'?'ratingCompletion':scope.startsWith('list')?'listCompletion':'completion';
+ const prefix=scope==='rewatch'?'rewatchCompletion':scope==='rating'?'ratingCompletion':scope.startsWith('list')?'listCompletion':'completion';
  const rawDate=saved[a.id]?.[field],savedDate=validCompletedOn(rawDate)?rawDate:'';
  const [year='',month='',day='']=savedDate.split('-');
  const years=completionYearOptions(year);
@@ -4304,7 +4481,7 @@ function completionDateMarkup(a,scope='detail'){
  return `<div class="watch-date"${drop?` data-drop-date-original="${safeText(savedDate)}"`:""}><strong class="watch-date-title">${label}時期（任意）</strong><div class="watch-date-fields" role="group" aria-label="${label}時期"><label class="watch-date-field" for="${prefix}YearPreset"><span>年</span><select id="${prefix}YearPreset" aria-label="${label}年">${years.options}</select><input id="${prefix}Year" type="number" inputmode="numeric" min="1900" max="${localTodayParts()[0]}" step="1" placeholder="例：1995" value="${safeText(year)}" aria-label="${label}年を直接入力" ${years.chosen==='other'?'':'hidden disabled'}></label><label class="watch-date-field" for="${prefix}Month"><span>月（任意）</span><select id="${prefix}Month" aria-label="${label}月"><option value="">不明</option>${months}</select></label><label class="watch-date-field" for="${prefix}Day"><span>日（任意）</span><select id="${prefix}Day" aria-label="${label}日" ${!month?'disabled':''}>${completionDayOptions(Number(year),Number(month),day)}</select></label></div>${scope==='rating'?'':`<div class="watch-date-actions"><button type="button" data-completion-save="${safeText(a.id)}" data-completion-scope="${scope}">時期を保存</button>${savedDate?`<button type="button" data-completion-clear="${safeText(a.id)}" data-completion-scope="${scope}">記録を消す</button>`:''}</div>`}<p class="watch-date-hint">1999年以前は「他の年を入力」から登録できます。</p></div>`;
 }
 function completionFields(scope='detail'){
- const prefix=scope==='rating'?'ratingCompletion':scope.startsWith('list')?'listCompletion':'completion';
+ const prefix=scope==='rewatch'?'rewatchCompletion':scope==='rating'?'ratingCompletion':scope.startsWith('list')?'listCompletion':'completion';
  return {preset:document.getElementById(prefix+'YearPreset'),input:document.getElementById(prefix+'Year'),month:document.getElementById(prefix+'Month'),day:document.getElementById(prefix+'Day')};
 }
 function completionYearValue(scope='detail'){
@@ -4514,10 +4691,10 @@ function clearRating(...args){return queueRecordWrite(()=>clearRatingImpl(...arg
 async function clearRatingImpl(){if(!ratingItemId||!saved[ratingItemId])return;const item=saved[ratingItemId];if(!sameRecordValue(item.review??null,ratingOriginalReview)){toast('別のタブで評価が変更されました。閉じて最新の評価を確認してください。','error');return}const before=structuredClone(item);carryLegacyNote(item);delete item.review;item.reviewDeletedAt=new Date().toISOString();
  if(!await persist()){saved[item.id]=before;return}closeRating();render();if(detailActiveItem?.id===item.id)renderDetailParts(detailNonce);toast('評価を削除しました');
 }
-function updateCounts(){let counts={watched:0,watching:0,planned:0,paused:0,dropped:0};Object.values(saved).forEach(v=>{if(v&&validStatuses.has(v.status))counts[v.status]++});$('#countWatched').textContent=counts.watched;$('#countWatching').textContent=counts.watching;$('#countPlanned').textContent=counts.planned;$('#countPaused').textContent=counts.paused;$('#countDropped').textContent=counts.dropped;$('#savedBadge').textContent=Object.values(counts).reduce((a,b)=>a+b,0);$('#countAll').textContent=$('#savedBadge').textContent}
+function updateCounts(){let counts={watched:0,watching:0,planned:0,paused:0,dropped:0};Object.values(saved).forEach(v=>{if(v&&validStatuses.has(v.status))counts[viewingStatus(v)]++});$('#countWatched').textContent=counts.watched;$('#countWatching').textContent=counts.watching;$('#countPlanned').textContent=counts.planned;$('#countPaused').textContent=counts.paused;$('#countDropped').textContent=counts.dropped;$('#savedBadge').textContent=Object.values(counts).reduce((a,b)=>a+b,0);$('#countAll').textContent=$('#savedBadge').textContent}
 let completionEffect=null,completionEffectTimer=null;
 function clearCompletionEffect(){clearTimeout(completionEffectTimer);if(completionEffect){const host=completionEffect.parentElement;host?.classList.remove('anilog-completion-host');completionEffect.remove();if(host?.classList.contains('anilog-completion-fallback'))host.remove();completionEffect=null}}
-function showCompletionEffect(id){
+function showCompletionEffect(id,rewatch=false){
  // UI effect only. Never let animation failure affect a committed record.
  try{
   clearCompletionEffect();if(saved[id]?.status!=='watched'||document.hidden)return;
@@ -4528,7 +4705,7 @@ function showCompletionEffect(id){
   const target=visible?host:document.createElement('span');
   if(!visible){target.className='anilog-completion-fallback';target.setAttribute('aria-hidden','true');}
   const count=Object.values(saved).filter(a=>a?.status==='watched').length;
-  const gold=[10,50,100,250,500,750,1000,1500].includes(count),label=gold?count+'作品到達':'視聴完了',en=gold?'MILESTONE / '+count:'WATCHED';
+  const gold=!rewatch&&[10,50,100,250,500,750,1000,1500].includes(count),label=gold?count+'作品到達':'視聴完了',en=gold?'MILESTONE / '+count:'WATCHED';
   const el=document.createElement('span');el.className='anilog-completion-stamp'+(gold?' is-gold':'');el.setAttribute('aria-hidden','true');
   el.innerHTML=`<span class="stamp-ripple"></span><span class="stamp-ink"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#18231f" fill-opacity=".96" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><text x="100" y="42" fill="currentColor" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="2">ANI:LOG</text><path d="M78 67l15 15 31-32" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 96H174M26 137H174" stroke="currentColor" stroke-width="2"/><text x="100" y="125" font-size="${gold?24:29}" font-weight="900" fill="currentColor" text-anchor="middle" letter-spacing="1">${label}</text><text x="100" y="161" font-size="12" font-weight="750" fill="currentColor" text-anchor="middle" letter-spacing="1.3">${en}</text></svg></span>`;
   if(visible){target.classList.add('anilog-completion-host');target.append(el)}else{const title=document.createElement('span');title.className='stamp-work-title';title.textContent=saved[id]?.title||'';target.append(el,title);document.body.append(target);centerToastOnContent()}
@@ -4563,6 +4740,10 @@ async function toggleNextWatchImpl(id){
 document.addEventListener('click',e=>{const pin=e.target.closest('[data-next-watch-id]');if(pin)toggleNextWatch(pin.dataset.nextWatchId)});
 async function setStatusImpl(id,status,options={}){const candidate=saved[id]||(detailActiveItem?.id===id?detailActiveItem:null)||items.find(a=>a.id===id)||rankingData.find(a=>a.id===id);if(!candidate)return;
  const before=saved[id]?structuredClone(saved[id]):null;
+ if(mode==='share')return false;
+ if(status==='rewatch-start'||status==='rewatch-cancel'||rewatchSession(before)){
+  const result=await rewatchActionImpl(id,status);if(!result){render();if(detailActiveItem?.id===id)renderDetailParts(detailNonce)}return result;
+ }
  // A deliberate re-add must not carry old user fields from an open detail view.
  // The detail model may still reference the record deleted moments earlier.
  let userReAdd=false;
@@ -4584,10 +4765,11 @@ async function setStatusImpl(id,status,options={}){const candidate=saved[id]||(d
    }
   }
   saved[id]={...recordSeed,...(saved[id]||{}),status,updatedAt:new Date().toISOString()};
+  if(before&&before.status!==status&&Object.hasOwn(before,'rewatchSession')&&before.rewatchSession!=null)saved[id].rewatchSession=null;
   // Record only an explicit new dropped transition, never backfill old records.
   if(status==='dropped'&&before?.status!=='dropped')saved[id].droppedOn=localTodayDate();
   else if(status!=='dropped')delete saved[id].droppedOn;
-  if(fromFinalPlusOne&&!before.completedOn){
+  if(fromFinalPlusOne&&!before.completedOn&&!Object.hasOwn(before,'rewatchHistory')){
    const [y,m,d]=localTodayParts();saved[id].completedOn=[y,m,d].map((v,i)=>i?String(v).padStart(2,'0'):String(v)).join('-');
   }
 
@@ -4618,7 +4800,7 @@ async function setStatusImpl(id,status,options={}){const candidate=saved[id]||(d
 
 // A transient completion invitation is valid only after a +1 button reached the known final episode.
 const recentFinalPlusOne=new Map();
-function watchedCount(a){const n=Number(saved[a.id]?.watchedEpisodes);return Number.isInteger(n)&&n>=0&&n<=9999?n:0}
+function watchedCount(a){const n=Number(rewatchSession(saved[a.id])?.progress??saved[a.id]?.watchedEpisodes);return Number.isInteger(n)&&n>=0&&n<=9999?n:0}
 function totalEpisodes(a,extra){const n=Number(extra??saved[a.id]?.episodes??a.episodes);return Number.isInteger(n)&&n>0&&n<=9999?n:null}
 function progressCountLabel(n,total){return total!==null&&n<=total?`${n} / ${total}話`:`${n}話視聴`}
 function progressHint(n,total,inDetail=false){return total!==null&&n>total?'総話数はAPIの更新待ちかもしれません。':total!==null&&n===total?'':(inDetail?'数字を直接入力することもできます。':'')}
@@ -4628,7 +4810,7 @@ function completionTopLabel(a,current,total,status){
  }
  return `<span>${status==='dropped'?'<span class="progress-label-original">中止した話数</span><span class="progress-label-grid">中止話数</span>':'<span class="progress-label-original">視聴進捗</span><span class="progress-label-grid">視聴話数</span>'}</span>`;
 }
-function progressMarkup(a,extra=null,inDetail=false){const s=saved[a.id]?.status||'';
+function progressMarkup(a,extra=null,inDetail=false){const s=viewingStatus(saved[a.id]);
  if(mode==='share')return '';
  if(!['watching','paused','dropped'].includes(s))return '';
  const current=watchedCount(a),total=totalEpisodes(a,extra),usable=total!==null&&current<=total;
@@ -4637,6 +4819,7 @@ function progressMarkup(a,extra=null,inDetail=false){const s=saved[a.id]?.status
 }
 function setWatchedProgress(...args){return queueRecordWrite(()=>setWatchedProgressImpl(...args))}
 async function setWatchedProgressImpl(id,requested,fromPlusOne=false){const item=saved[id];
+ if(rewatchSession(item))return rewatchActionImpl(id,'progress',Number(requested));
  if(!item||!['watching','paused','dropped'].includes(item.status)||mode==='share')return false;
  const next=Number(requested);
  if(!Number.isSafeInteger(next)||next<0||next>9999){toast('話数は0〜9999の整数で入力してください。','error');return false}
@@ -4661,7 +4844,7 @@ async function setWatchedProgressImpl(id,requested,fromPlusOne=false){const item
   planned.episodeNoticeAckThrough=Math.max(item.episodeNoticeAckThrough,Math.min(next,reviewed));
  if(autoComplete){
   planned.status='watched';
-  if(!item.completedOn){const [y,m,d]=localTodayParts();planned.completedOn=[y,m,d].map((v,i)=>i?String(v).padStart(2,'0'):String(v)).join('-');}
+  if(!item.completedOn&&!Object.hasOwn(item,'rewatchHistory')){const [y,m,d]=localTodayParts();planned.completedOn=[y,m,d].map((v,i)=>i?String(v).padStart(2,'0'):String(v)).join('-');}
  }
  // Save progress and completion together; never report success before persist.
  const draft={...saved,[id]:planned};
@@ -4737,7 +4920,7 @@ function acceptProgressCompletion(button){
  const displayedTotal=group.dataset.progressTotal?Number(group.dataset.progressTotal):null;
  return queueRecordWrite(()=>{
   const item=saved[id],total=item?totalEpisodes(item,displayedTotal):null;
-  if(!item||!['watching','paused'].includes(item.status)||total===null||watchedCount(item)!==total){
+  if(!item||!['watching','paused'].includes(viewingStatus(item))||total===null||watchedCount(item)!==total){
    toast('視聴進捗が変更されています。状態を確認してからもう一度お試しください。','error');return false;
   }
   const proof=recentFinalPlusOne.get(id);
@@ -4820,17 +5003,17 @@ function observeSavedPosters(){
  missing.forEach(node=>posterRecoveryObserver.observe(node));
 }
 function recordTitle(a){return `<h3 class="card-title"><button type="button" class="title-button" data-detail-id="${safeText(a.id)}">${safeText(a.title)}</button></h3>`}
-function stateMenu(a){const status=saved[a.id]?.status||'';return `<div class="record-menu record-select-Direct"><span class="record-select-label">${status?'状態を変更':'別の状態で登録'}${uiIcon('chevron-down')}</span><select data-status-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の視聴状況"><option value="">${status?'リストから削除':'未登録'}</option>${Object.entries(statusLabels).filter(([s])=>validStatuses.has(s)).map(([s,l])=>`<option value="${s}" ${s===status?'selected':''}>${l}</option>`).join('')}</select></div>`}
+function stateMenu(a){const record=saved[a.id],status=viewingStatus(record);return `<div class="record-menu record-select-Direct"><span class="record-select-label">${status?'状態を変更':'別の状態で登録'}${uiIcon('chevron-down')}</span><select data-status-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の視聴状況">${rewatchStatusOptions(record,[['',status?'リストから削除':'未登録'],...Object.entries(statusLabels).filter(([s])=>validStatuses.has(s))])}</select></div>`}
 function quickStatus(a,status,label){return `<button type="button" class="record-primary" data-record-id="${safeText(a.id)}" data-quick-status="${status}">${uiIcon(status==='planned'?'plus':'play')}${label}</button>`}
 function card(a){return mode==='saved'?recordCard(a):discoveryCard(a)}
-function discoveryCard(a){const status=saved[a.id]?.status;return `<article class="anime-card discovery-card"><div class="poster-wrap"><button class="poster-button" data-detail-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の詳細">${posterMarkup(a)}</button></div><div class="card-body">${recordTitle(a)}<div class="card-meta"><span>${a.year?a.year+'年':'放送年未登録'}${a.type?' · '+safeText(typeJa(a.type)):''}</span></div>${a.score?`<div class="public-score">MAL ${Number(a.score).toFixed(1)} / 10</div>`:''}<div class="discovery-actions">${status?`<button type="button" class="record-secondary" data-detail-id="${safeText(a.id)}">${savedStatusIcons[status]||''}${safeText(statusLabels[status])} · 記録を開く</button>`:quickStatus(a,'planned','見たいに追加')}${stateMenu(a)}</div></div></article>`}
+function discoveryCard(a){const status=viewingStatus(saved[a.id]);return `<article class="anime-card discovery-card"><div class="poster-wrap"><button class="poster-button" data-detail-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の詳細">${posterMarkup(a)}</button></div><div class="card-body">${recordTitle(a)}<div class="card-meta"><span>${a.year?a.year+'年':'放送年未登録'}${a.type?' · '+safeText(typeJa(a.type)):''}</span></div>${a.score?`<div class="public-score">MAL ${Number(a.score).toFixed(1)} / 10</div>`:''}<div class="discovery-actions">${status?`<button type="button" class="record-secondary" data-detail-id="${safeText(a.id)}">${savedStatusIcons[status]||''}${safeText(viewingLabel(saved[a.id]))} · 記録を開く</button>`:quickStatus(a,'planned','見たいに追加')}${stateMenu(a)}</div></div></article>`}
 
-function patternAStatusMenu(a){const status=a.status||'watched',id=safeText(a.id),label=safeText(statusLabels[status]||'未登録');
- return `<div class="record-menu pattern-a-status-menu"><div class="pattern-a-status-summary" aria-hidden="true">${savedStatusIcons[status]||uiIcon('check')}<span>${label}</span>${uiIcon('chevron-down')}</div><select data-status-id="${id}" aria-label="${safeText(a.title)}の視聴状況（現在：${label}）"><option value="">リストから削除</option>${Object.entries(statusLabels).filter(([v])=>validStatuses.has(v)).map(([v,l])=>`<option value="${v}" ${v===status?'selected':''}>${safeText(l)}</option>`).join('')}</select>${status==='dropped'?listDateMarkup(a,'list-drop-near'):''}</div>`;
+function patternAStatusMenu(a){const status=viewingStatus(a)||'watched',id=safeText(a.id),label=safeText(viewingLabel(a)),hasRound=rewatchSession(a)||a.status==='watched'&&rewatchEntries(a).length;
+ return `<div class="record-menu pattern-a-status-menu"><div class="pattern-a-status-summary" aria-hidden="true">${savedStatusIcons[status]||uiIcon('check')}<span${hasRound?' class="rewatch-status-text"':''}>${hasRound?label.replace(/（([^）]+)）$/,'<span class="rewatch-round-suffix">（$1）</span>'):label}</span>${uiIcon('chevron-down')}</div><select data-status-id="${id}" aria-label="${safeText(a.title)}の視聴状況（現在：${label}）">${rewatchStatusOptions(a,[['','リストから削除'],...Object.entries(statusLabels).filter(([v])=>validStatuses.has(v))])}</select>${status==='dropped'?listDateMarkup(a,'list-drop-near'):''}</div>`;
 }
 function patternAReview(a){const r=readReview(saved[a.id]?.review);if(!REVIEWABLE_STATUSES.has(a.status))return `<div class="pattern-a-rating-unavailable">評価は視聴後に記録できます</div>`;
  if(!r)return `<div class="pattern-a-rating"><button type="button" class="pattern-a-rate-cta" data-rate-id="${safeText(a.id)}" aria-label="${safeText(a.title)}を評価する">${uiIcon('star')}<span>作品を評価する</span></button></div>`;
- const score=`${r.overall} / 5`,label=reviewStateLabel(a.status);
+ const score=`${r.overall} / 5`,label=rewatchSession(a)?'評価':reviewStateLabel(a.status);
  return `<div class="pattern-a-rating"><button type="button" class="pattern-a-rating-line" data-rate-id="${safeText(a.id)}" title="評価を編集する" aria-label="${safeText(a.title)}：${label} ${score}。評価を編集"><span class="pattern-a-field-name pattern-a-rating-label">${label}</span>${reviewStars(r.overall)}<span class="pattern-a-rating-score">${r.overall} / 5</span><span class="pattern-a-rate-edit">評価を編集</span></button></div>`;}
 function patternACompactReview(a){
  const r=readReview(saved[a.id]?.review);
@@ -5407,13 +5590,13 @@ function listDateMarkup(a,kind){
  const drop=a.status==='dropped',raw=a[drop?'droppedOn':'completedOn'];
  const originalSlot=kind==='record-date pattern-a-date'||kind==='pattern-a-date-watch';
  const label=originalSlot?(raw?'見終えた時期：'+formatCompletedOn(raw):'見終えた時期を記録'):validCompletedOn(raw)?(drop?'中止日：':'完了日：')+(raw.length===4?raw+'年':raw.replaceAll('-','/')):(drop?'中止時期を設定':'完了時期を設定');
- return `<button type="button" class="${kind}" data-list-date-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の${drop?'視聴中止':'視聴完了'}時期を編集：${safeText(label)}" title="${safeText(label)}">${safeText(label)}</button>`;
+ return `<button type="button" class="${kind}" data-list-date-id="${safeText(a.id)}" aria-label="${safeText(a.title)}の${drop?'視聴中止':'視聴完了'}時期を編集：${safeText(label)}" title="${safeText(!drop&&rewatchEntries(a).length?'初回の'+label:label)}">${safeText(label)}</button>`;
 }
-function recordCard(a){const status=a.status,id=safeText(a.id),watch=['watching','paused'].includes(status),completed=status==='watched';
+function recordCard(a){const status=viewingStatus(a),id=safeText(a.id),watch=['watching','paused'].includes(status),completed=status==='watched';
  const date=completed?listDateMarkup(a,'record-date pattern-a-date'):'';
  const malMetric=patternAMalMetric(a);
  const current=watchedCount(a),total=totalEpisodes(a),progressReserve=total!==null&&current>total?'warning':'normal';
- return `<article class="anime-card record-card record-row pattern-a-card pattern-a-${safeText(status)}" data-progress-reserve="${progressReserve}"><button class="record-poster" data-detail-id="${id}" aria-label="${safeText(a.title)}の作品詳細を開く">${posterMarkup(a)}${episodeNewBadgeMarkup(a)}</button><div class="record-main"><div class="pattern-a-main-copy">${recordTitle(a)}${patternARecordMeta(a)}${patternAGridTools(a)}${streamRowMarkup(a)}${date}${status==='planned'?nextWatchToggleMarkup(a):''}</div><div class="pattern-a-score-aside">${malMetric}</div></div><div class="pattern-a-watch-column">${patternAStatusMenu(a)}${completed||status==='dropped'?listDateMarkup(a,'episode-notice list-date-notice'):episodeNoticeMarkup(a)}${watch||status==='dropped'?progressMarkup(a):''}${status==='planned'?quickStatus(a,'watching','見始める'):''}${completed?listDateMarkup(a,'pattern-a-date-watch'):''}${malMetric?`<div class="pattern-a-mobile-score" aria-label="スマホ用MAL評価">${malMetric}</div>`:''}</div><div class="pattern-a-personal-column">${patternAReview(a)}${noteMarkup(a)}${a.updatedAt&&Number.isFinite(Date.parse(a.updatedAt))?`<span class="pattern-a-update">更新日：${safeText(new Date(a.updatedAt).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'}))}</span>`:''}</div></article>`;
+ return `<article class="anime-card record-card record-row pattern-a-card pattern-a-${safeText(status)}" data-progress-reserve="${progressReserve}"><button class="record-poster" data-detail-id="${id}" aria-label="${safeText(a.title)}の作品詳細を開く">${posterMarkup(a)}${episodeNewBadgeMarkup(a)}</button><div class="record-main"><div class="pattern-a-main-copy">${recordTitle(a)}${patternARecordMeta(a)}${patternAGridTools(a)}${streamRowMarkup(a)}${date}${status==='planned'?nextWatchToggleMarkup(a):''}</div><div class="pattern-a-score-aside">${malMetric}</div></div><div class="pattern-a-watch-column">${patternAStatusMenu(a)}${completed||status==='dropped'?listDateMarkup(a,'episode-notice list-date-notice'):rewatchSession(a)?(reviewedEpisodeThrough(a.id)?`<span class="episode-notice">${safeText(episodeBroadcastLabel(a.id,reviewedEpisodeThrough(a.id)))}</span>`:''):episodeNoticeMarkup(a)}${watch||status==='dropped'?progressMarkup(a):''}${status==='planned'?quickStatus(a,'watching','見始める'):''}${completed?listDateMarkup(a,'pattern-a-date-watch'):''}${malMetric?`<div class="pattern-a-mobile-score" aria-label="スマホ用MAL評価">${malMetric}</div>`:''}</div><div class="pattern-a-personal-column">${patternAReview(a)}${noteMarkup(a)}${a.updatedAt&&Number.isFinite(Date.parse(a.updatedAt))?`<span class="pattern-a-update">更新日：${safeText(new Date(a.updatedAt).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'}))}</span>`:''}</div></article>`;
 }
 document.addEventListener('click',e=>{const panel=$('#filterDisclosure');if(panel.open&&!panel.contains(e.target))panel.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#filterDisclosure').open){$('#filterDisclosure').open=false;$('#filterDisclosure summary').focus()}});
@@ -5827,10 +6010,42 @@ $('#monthlyBody').addEventListener('click',e=>{const b=e.target.closest('[data-m
 // Refresh after tab resumes (including month rollover), without new API or timers.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isWeeklyCalendarVisible())renderMonthlyLog()});
 
+// Exact local-calendar anniversaries only: no inferred dates or new stored state.
+let memoryOpen=false,memoryDay='',memoryMarkup='';
+function todayMemoryEntries(all=annualValidEntries(),today=localTodayParts()){
+ const [year,month,day]=today;
+ const suffix=`-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+ return all.filter(a=>a?.status==='watched'&&typeof a.completedOn==='string'&&a.completedOn.length===10&&a.completedOn.endsWith(suffix)&&Number(a.completedOn.slice(0,4))<year&&validCompletedOn(a.completedOn)).sort((a,b)=>b.completedOn.localeCompare(a.completedOn)||String(a.title||'').localeCompare(String(b.title||''),'ja')||String(a.id).localeCompare(String(b.id)));
+}
+function renderTodayMemory(){
+ const el=$('#todayMemory');if(!el)return;
+ const visible=isWeeklyCalendarVisible()&&window.__formalStorage?.ready===true;
+ const today=localTodayParts(),day=today.join('-');
+ if(memoryDay!==day){memoryDay=day;memoryOpen=false}
+ const entries=visible?todayMemoryEntries(annualValidEntries(),today):[];
+ el.hidden=!entries.length;
+ if(!entries.length){memoryOpen=false;memoryMarkup='';$('#memoryList').replaceChildren();$('#memoryPreview').textContent='';$('#memoryCount').textContent='';$('#memoryContent').hidden=true;$('#memoryToggle').setAttribute('aria-expanded','false');return}
+ const first=entries[0],ago=today[0]-Number(first.completedOn.slice(0,4));
+ $('#memoryPreview').textContent=`${ago}年前の今日：${first.title||'タイトル不明'}`;
+ $('#memoryCount').textContent=String(entries.length);
+ $('#memoryToggle').setAttribute('aria-expanded',String(memoryOpen));$('#memoryContent').hidden=!memoryOpen;
+ if(!memoryOpen){if(memoryMarkup){memoryMarkup='';$('#memoryList').replaceChildren()}return}
+ $('#memoryPeriod').textContent=`${today[1]}月${today[2]}日に見終わった作品`;
+ const html=entries.map(a=>{
+  const img=safeImage(a.image),years=today[0]-Number(a.completedOn.slice(0,4));
+  return `<button type="button" class="monthly-entry memory-entry" data-memory-id="${safeText(a.id)}"><span class="monthly-poster" aria-hidden="true">${uiIcon('book')}${img?`<img src="${safeText(img)}" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`:''}</span><span class="monthly-work"><span class="memory-year">${years}年前の今日</span><span class="monthly-work-name">${safeText(a.title||'タイトル不明')}</span><span class="monthly-date">${formatCompletedOn(a.completedOn)} 視聴完了</span></span></button>`;
+ }).join('');
+ if(html!==memoryMarkup){$('#memoryList').innerHTML=html;memoryMarkup=html}
+}
+$('#memoryToggle').addEventListener('click',()=>{memoryOpen=!memoryOpen;renderTodayMemory()});
+$('#memoryList').addEventListener('click',e=>{const b=e.target.closest('[data-memory-id]');if(b&&isWeeklyCalendarVisible()&&window.__formalStorage?.ready===true){const a=saved[b.dataset.memoryId];if(a&&todayMemoryEntries([a]).length)openDetail(a);else renderTodayMemory()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderTodayMemory()});
+window.addEventListener('focus',()=>renderTodayMemory());
+
 function render(){
  if(document.body.classList.contains('view-detail')){updateCounts();setNav();pendingViewRender=true;return;}
  pendingViewRender=false;
- if(mode==='annual'){renderMonthlyLog();updateCounts();renderAnnual();return;}
+ if(mode==='annual'){renderMonthlyLog();renderTodayMemory();updateCounts();renderAnnual();return;}
  document.body.classList.toggle('saved-mode',mode==='saved');
  $('#cards').classList.toggle('saved-grid',mode==='saved');
  $('#collectionEyebrow').textContent=mode==='saved'?'YOUR ANIME JOURNAL':'DISCOVER ANIME';
@@ -5843,7 +6058,7 @@ function render(){
  $('#filterSummary').textContent=activeFilters.length?'絞り込み · '+activeFilters.join(' / '):'絞り込み';
  $('#filterDisclosure').classList.toggle('has-filters',activeFilters.length>0);
  if(isWeeklyCalendarVisible()) { ensureWeeklySchedules(); renderWeeklyCalendar(); ensureWeeklyEpisodes(); }
- renderMonthlyLog();
+ renderMonthlyLog();renderTodayMemory();
  $('.stats').classList.toggle('hidden',mode!=='saved');
  updateCounts();setNav();if(mode==='share')return;if(mode==='ranking'){renderRanking();return;}
  const isSaved=mode==='saved', exploreRegistered=!isSaved&&exploreStatusFilter!=='all';
@@ -5859,10 +6074,10 @@ function render(){
  $('#searchInput').placeholder=isSaved?'リスト内を検索':exploreRegistered?'登録済みの作品を絞り込み':'作品名・略称・一部分で検索（例：ガンダム / まどマギ）';
  let list;
  if(isSaved)list=Object.values(saved).filter(a=>a&&validStatuses.has(a.status));
- else if(exploreRegistered){list=Object.values(saved).filter(a=>a&&a.status===exploreStatusFilter&&matchingPeriod(a))}
+ else if(exploreRegistered){list=Object.values(saved).filter(a=>a&&viewingStatus(a)===exploreStatusFilter&&matchingPeriod(a))}
  else list=items.filter(matchingPeriod);
  let filtered=list.filter(a=>(typeFilter==='all'||String(a.type||'').toLowerCase()===typeFilter.toLowerCase()));
- if(isSaved&&statusFilter!=='all')filtered=filtered.filter(a=>a.status===statusFilter);
+ if(isSaved&&statusFilter!=='all')filtered=filtered.filter(a=>viewingStatus(a)===statusFilter);
  if(isSaved&&statusFilter==='watched'&&finishedYearFilter!=='all')filtered=filtered.filter(a=>finishedYearFilter==='unknown'?!a.completedOn:String(a.completedOn||'').slice(0,4)===finishedYearFilter);
  if(isSaved&&statusFilter==='watched'&&unratedOnly)filtered=filtered.filter(a=>!readReview(a.review));
  if(isSaved||exploreRegistered){const q=$('#searchInput').value.trim();if(q){
@@ -5874,7 +6089,7 @@ function render(){
  const grid=$('#cards');
  $('#reviewListTools')?.remove();
  if(isSaved&&statusFilter==='watched'){
-  const allWatched=Object.values(saved).filter(a=>a?.status==='watched');const visibleWatched=finishedYearFilter==='all'?allWatched:allWatched.filter(a=>finishedYearFilter==='unknown'?!a.completedOn:String(a.completedOn||'').slice(0,4)===finishedYearFilter);const unrated=visibleWatched.filter(a=>!readReview(a.review)).length;
+  const allWatched=Object.values(saved).filter(a=>viewingStatus(a)==='watched');const visibleWatched=finishedYearFilter==='all'?allWatched:allWatched.filter(a=>finishedYearFilter==='unknown'?!a.completedOn:String(a.completedOn||'').slice(0,4)===finishedYearFilter);const unrated=visibleWatched.filter(a=>!readReview(a.review)).length;
   const years=[...new Set(allWatched.map(a=>String(a.completedOn||'').slice(0,4)).filter(x=>/^\d{4}$/.test(x)))].sort((a,b)=>Number(b)-Number(a));
   const tools=document.createElement('div');tools.className='review-list-actions';tools.id='reviewListTools';
   tools.innerHTML=`<label class="review-list-count" for="finishedYearFilter">見終えた年 <select id="finishedYearFilter" aria-label="見終えた年で絞り込む"><option value="all">すべて</option>${years.map(y=>`<option value="${y}" ${finishedYearFilter===y?'selected':''}>${y}年</option>`).join('')}<option value="unknown" ${finishedYearFilter==='unknown'?'selected':''}>時期未登録</option></select></label><div class="review-list-count"><b>${visibleWatched.length-unrated} / ${visibleWatched.length}作品</b>を評価済み</div><label class="review-unrated-checkbox" for="unratedOnlyCheckbox"><input type="checkbox" id="unratedOnlyCheckbox" ${unratedOnly?'checked':''}><span>未評価のみ表示（${unrated}）</span></label>`;
@@ -6325,6 +6540,56 @@ function renderLifeDrop(year='all'){
  $('#annualDropPeriod').textContent=life?'全期間':year+'年・時期登録済み';
  $('#annualLifeDropBody').innerHTML=`<div class="life-drop-layout"><div class="life-drop-ring${total?'':' is-empty'}" style="--drop-angle:${rate===null?0:rate*3.6}deg" role="img" aria-label="視聴中止率：${display}"><div class="life-drop-center"><strong>${display}</strong><span>視聴中止率</span></div></div><div class="life-drop-legend"><div class="life-drop-line"><span class="life-drop-dot"></span>視聴完了<strong>${completed}作品</strong></div><div class="life-drop-line"><span class="life-drop-dot dropped"></span>視聴中止<strong>${dropped}作品</strong></div><p class="annual-chart-note">${total?`対象 ${total}作品 · ${life?'現在の登録状況':'時期登録済みの記録'}`:'集計対象の記録がありません。'}</p>${life?'':`<p class="annual-chart-note">全期間の視聴中止率：${all.rate===null?'--':all.rate.toFixed(1)+'%'}</p>`}</div></div><p class="annual-chart-note">視聴中止 ÷（視聴完了＋視聴中止）。見てる・見たい・一時中断は含みません。</p>${life?'':`<p class="annual-chart-note">全期間で時期不明：完了 ${d.unknownCompleted}作品・中止 ${d.unknownDropped}作品。年間集計には含まれません。現在の視聴状態と登録時期による集計です。</p>`}`;
 }
+// Genre identity follows annualData; only existing saved analysis metadata is used.
+function summaryGenreGroups(records,year){
+ const groups=new Map(),coverage={completed:0,dropped:0,missingCompleted:0,missingDropped:0,unknownCompleted:0,unknownDropped:0};
+ for(const a of Object.values(records)){
+  if(a?.status!=='watched'&&a?.status!=='dropped')continue;
+  const done=a.status==='watched',date=done?a.completedOn:a.droppedOn;
+  if(year!=='all'){
+   if(!validCompletedOn(date)){coverage[done?'unknownCompleted':'unknownDropped']++;continue}
+   if(Number(date.slice(0,4))!==year)continue;
+  }
+  coverage[done?'completed':'dropped']++;
+  const tags=cleanAnalysisMeta(a.analysisMeta)?.genres||[];
+  if(!tags.length){coverage[done?'missingCompleted':'missingDropped']++;continue}
+  const score=done?readReview(a.review)?.overall:null;
+  const seen=new Set();
+  for(const t of tags){const key=t.id?'id:'+t.id:'name:'+t.name.trim().toLowerCase();if(seen.has(key))continue;seen.add(key);
+   if(!groups.has(key))groups.set(key,{key,name:genreJa(t.name),completed:0,dropped:0,rated:0,stars:0});
+   const g=groups.get(key);if(done){g.completed++;if(score){g.rated++;g.stars+=score}}else g.dropped++;
+  }
+ }
+ return {coverage,groups:[...groups.values()].map(g=>({...g,total:g.completed+g.dropped,rate:100*g.dropped/(g.completed+g.dropped),avg:g.rated?g.stars/g.rated:null})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name,'ja')||a.key.localeCompare(b.key))};
+}
+function viewingDiscoveries(works,groups){
+ const out=[],ranked=groups.filter(g=>g.rated>=5).sort((a,b)=>b.avg-a.avg||b.rated-a.rated||a.name.localeCompare(b.name,'ja'));
+ const watched=groups.filter(g=>g.completed>0).sort((a,b)=>b.completed-a.completed||a.name.localeCompare(b.name,'ja'));
+ const best=ranked[0],frequent=watched[0],second=ranked[1];
+ if(best&&second&&best.avg-second.avg>=.2-1e-9){
+  out.push({label:'評価が高いジャンル',value:best.name+' · ★'+best.avg.toFixed(2),desc:'評価'+best.rated+'作品の平均。次点の'+second.name+'は★'+second.avg.toFixed(2)+'（'+second.rated+'作品）。'});
+ }
+ if(best&&frequent&&best.key!==frequent.key&&best.completed<frequent.completed&&frequent.rated>=5&&best.avg-frequent.avg>=.2-1e-9){
+  out.push({label:'観る頻度と評価の違い',value:frequent.name+' → '+best.name,desc:frequent.name+'は完了'+frequent.completed+'作品・平均★'+frequent.avg.toFixed(2)+'（評価'+frequent.rated+'作品）。'+best.name+'は完了'+best.completed+'作品・平均★'+best.avg.toFixed(2)+'（評価'+best.rated+'作品）。'});
+ }
+ const format={tv:{n:0,sum:0},movie:{n:0,sum:0}};
+ for(const a of works){const t=String(a.type||'').trim().toLowerCase(),r=readReview(a.review);if(r&&Object.hasOwn(format,t)){format[t].n++;format[t].sum+=r.overall}}
+ const tv=format.tv,movie=format.movie;
+ if(tv.n>=5&&movie.n>=5){const ta=tv.sum/tv.n,ma=movie.sum/movie.n;if(Math.abs(ta-ma)>=.2-1e-9)out.push({label:'作品形式による評価の違い',value:ma>ta?'劇場版の評価が高め':'TVアニメの評価が高め',desc:'劇場版：★'+ma.toFixed(2)+'（'+movie.n+'作品）／TVアニメ：★'+ta.toFixed(2)+'（'+tv.n+'作品）。'})}
+ return out;
+}
+function renderViewingDiscoveries(d,summary,year){
+ const discoveries=viewingDiscoveries(d.works,summary.groups);
+ $('#annualDiscoveryBody').innerHTML=(discoveries.length?`<div class="discovery-list">${discoveries.map(v=>`<div class="discovery-card"><span class="discovery-label">${safeText(v.label)}</span><strong class="discovery-value">${safeText(v.value)}</strong><p>${safeText(v.desc)}</p></div>`).join('')}</div>`:annualNoContent('まだ明確な傾向が見つかりません','評価や作品情報が増えると、新しい傾向が見つかることがあります。'))+`<p class="annual-chart-note">現在の「見た」作品の自分の★評価から判定。比較する両方に評価5作品以上、平均差0.20以上がある場合のみ表示します。ジャンルの重複を含む参考情報です。</p><p class="annual-chart-note">視聴完了 ${d.works.length}作品・評価済み ${d.rated.length}作品・ジャンル情報なし ${summary.coverage.missingCompleted}作品。</p>`;
+}
+function renderGenreDrop(summary,year){
+ const {groups,coverage:c}=summary;
+ $('#annualGenreDropPeriod').textContent=year==='all'?'全期間':year+'年';
+ const row=g=>`<div class="genre-result"><div class="genre-result-head"><span>${safeText(g.name)}</span><strong class="genre-result-rate">${g.rate.toFixed(1)}%</strong></div><div class="genre-result-meta"><span>中止 ${g.dropped} / ${g.total}作品</span><span>完了 ${g.completed}作品</span>${g.total<5?'<span>少数の参考値</span>':''}</div><div class="genre-result-track" role="img" aria-label="${safeText(g.name)}：中止 ${g.rate.toFixed(1)}%"><span class="genre-result-fill" style="width:${g.rate.toFixed(4)}%"></span></div></div>`;
+ const list=gs=>`<div class="genre-result-list">${gs.map(row).join('')}</div>`;
+ const body=groups.length?list(groups.slice(0,5))+(groups.length>5?`<details><summary>すべてのジャンルを見る（残り${groups.length-5}件）</summary>${list(groups.slice(5))}</details>`:''):annualNoContent('ジャンルデータがありません','作品にジャンル情報が登録されると表示されます。');
+ $('#annualGenreDropBody').innerHTML=body+`<p class="annual-chart-note">対象数が多い順。中止 ÷（完了＋中止）。複数ジャンルは各ジャンルに1作品として加算。5作品未満は参考値です。</p><p class="annual-chart-note">ジャンル情報あり：完了 ${c.completed-c.missingCompleted}/${c.completed}作品・中止 ${c.dropped-c.missingDropped}/${c.dropped}作品。ジャンル不明の作品は除外。${c.missingDropped?'中止作品の情報が不足しているため、中止率が偏る場合があります。':''}</p>${year==='all'?'':`<p class="annual-chart-note">全期間の時期不明：完了 ${c.unknownCompleted}作品・中止 ${c.unknownDropped}作品（年間集計から除外）。</p>`}`;
+}
 // Lifetime achievements: current data only; no award ledger or write hooks.
 function lifeAchievements(works){
  const genres=new Set(),decades=new Set(),seasons=new Map();let isekai=0,movies=0,stars=0,notes=0,classic=false,masterpiece=false;
@@ -6437,6 +6702,9 @@ function renderAnnual(){
  else $('#annualCoverage').innerHTML=`<div class="annual-coverage-grid"><div class="annual-coverage-item"><strong>見終わった年が未登録：${d.missingDate.length}作品</strong><p>これは全期間の「見た」作品のうち、年が不明な件数です。${annualYear}年の作品とは限らないため、年間集計には含めていません。</p><button type="button" data-annual-missing ${d.missingDate.length?'':'disabled'}>未登録の作品を確認</button></div><div class="annual-coverage-item"><strong>ジャンル情報なし：${d.missingGenres.length}作品</strong><p>${annualYear}年に見終わった作品のうち、ジャンルを取得できていない件数です。未登録作品はジャンルランキングに含まれません。</p><button type="button" data-annual-insights ${d.missingGenres.length?'':'disabled'}>視聴分析で作品情報を確認</button></div></div>`;
  $('#annualLifeDrop').hidden=false;
  renderLifeDrop(annualYear);
+ const genreSummary=summaryGenreGroups(saved,annualYear);
+ renderViewingDiscoveries(d,genreSummary,annualYear);
+ renderGenreDrop(genreSummary,annualYear);
  renderLifeAchievements(d,life);
  $('#annualFoot').innerHTML=life?'ANI:LOGに登録された<strong>全期間の「見た」作品</strong>を集計しています。視聴完了年が不明な作品も含みます。':'集計は「見た」作品に入力された<strong>見終わった年</strong>を基準にしています。放送年ではありません。';
  $('#breadcrumb').textContent='視聴まとめ';
@@ -6453,7 +6721,7 @@ function showAnnual(){
  $$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='saved'&&b.closest('.mobile-bottom')));
  $$('[data-status-filter]').forEach(b=>b.classList.remove('active'));$$('[data-rank-open]').forEach(b=>b.classList.remove('rank-selected'));$('#mobileRanking').classList.remove('active');
  $$('[data-annual-open]').forEach(b=>b.classList.add('active'));
- renderMonthlyLog();renderAnnual();window.scrollTo({top:0,behavior:'instant'});
+ renderMonthlyLog();renderTodayMemory();renderAnnual();window.scrollTo({top:0,behavior:'instant'});
 }
 $$('[data-annual-open]').forEach(b=>b.addEventListener('click',()=>showAnnual()));
 $('#annualYear').addEventListener('change',e=>{const y=e.target.value==='all'?'all':Number(e.target.value);if(y==='all'||annualYears().includes(y)){invalidateAnnualRecap();annualYear=y;renderAnnual();aniHistorySave()}});
@@ -7143,8 +7411,8 @@ function getSuggestions(term){
  const sources=isSaved||exploreReg?Object.values(saved):[...suggestionCache.values(),...searchMemory.values(),...Object.values(saved)];
  for(const a of sources){
   if(!a||!a.id)continue;
-  if(isSaved&&(!validStatuses.has(a.status)||(statusFilter!=='all'&&a.status!==statusFilter)))continue;
-  if(exploreReg&&a.status!==exploreStatusFilter)continue;
+  if(isSaved&&(!validStatuses.has(a.status)||(statusFilter!=='all'&&viewingStatus(a)!==statusFilter)))continue;
+  if(exploreReg&&viewingStatus(a)!==exploreStatusFilter)continue;
   if(!isSaved&&scoped&&!matchingPeriod(a))continue;
   if(!matchType(a))continue;
   const prev=byId.get(a.id);
@@ -7274,7 +7542,7 @@ $('#exportBtn').addEventListener('click',exportData);$('#mobileExport').addEvent
 const ANI_DIALOG_BACKDROP_POLICY=Object.freeze({
  'anilog-sync-dialog':'always',backupDialog:'always',shareDialog:'share-before-generated',streamDialog:'if-clean',
  weeklyEditDialog:'if-clean',addDialog:'add-when-idle',importModeDialog:'never',
- noteDialog:'never',ratingDialog:'rating-cancel',listDateDialog:'never',achievementDialog:'always'
+ noteDialog:'never',ratingDialog:'rating-cancel',listDateDialog:'never',rewatchDialog:'never',achievementDialog:'always'
 });
 function clickedDialogBackdrop(e,dialog){
  if(e.target!==dialog)return false;
@@ -7860,14 +8128,14 @@ function detailHeader(a,full=null){
  const facts=[(d.episodes||a.episodes)?`${d.episodes||a.episodes}話`:null,d.duration||null,({'Currently Airing':'放送中','Finished Airing':'放送終了','Not yet aired':'放送前'}[d.status]||d.status)||null,Number.isFinite(d.score)&&d.score>0?`MAL ${d.score.toFixed(2)} / 10`:null,d.broadcast?.string||null].filter(Boolean);
  const tags=[...(Array.isArray(d.genres)?d.genres:[]).map(x=>({...x,kind:'genre'})),...(Array.isArray(d.themes)?d.themes:[]).map(x=>({...x,kind:'theme'}))].filter(x=>typeof x?.name==='string'&&x.name.trim());
  const studios=Array.isArray(d.studios)?d.studios.filter(x=>typeof x?.name==='string'&&x.name.trim()).slice(0,12):[];
- const optionHtml=detailStatusOptions.map(([v,l])=>`<option value="${v}" ${status===v?'selected':''}>${l}</option>`).join('');
+ const optionHtml=rewatchStatusOptions(record,detailStatusOptions);
  const dropDate=status==='dropped',dateField=dropDate?'droppedOn':'completedOn';
  const date=mode!=='share'&&(status==='watched'||dropDate)?completionDateMarkup(a,dropDate?'drop':'detail'):'';
  const savedDate=date&&validCompletedOn(record?.[dateField])?formatCompletedOn(record[dateField]):'未登録';
  const header=`<section class="detail-head detail-profile" aria-label="作品情報"><div class="detail-cover">${detailPoster(image)}</div><div class="detail-head-info"><div class="detail-heading-badges" aria-label="作品形式と放送時期">${badges.map((b,i)=>`<span class="detail-chip ${i===1?'accent':''}">${safeText(b)}</span>`).join('')}</div><h1>${safeText(title)}</h1>${alt?`<p class="detail-english">${safeText(alt)}</p>`:""}<div class="detail-facts">${facts.map(f=>`<span>${safeText(f)}</span>`).join('')}</div>${tags.length?`<div class="detail-tags">${tags.slice(0,12).map(t=>Number.isSafeInteger(t.mal_id)&&t.mal_id>0&&t.mal_id<=100000000?`<button type="button" class="detail-tag-link" data-category-id="${t.mal_id}" data-category-kind="${t.kind}" data-category-name="${safeText(t.name)}" aria-label="${safeText(genreJa(t.name))}の関連作品を見る">${safeText(genreJa(t.name))}</button>`:`<span>${safeText(genreJa(t.name))}</span>`).join('')}</div>`:""}${studios.length?`<div class="detail-studio"><span>制作会社</span><div class="detail-studio-links">${studios.map(x=>Number.isSafeInteger(x.mal_id)&&x.mal_id>0?`<button type="button" class="detail-studio-link" data-studio-id="${x.mal_id}" data-studio-name="${safeText(x.name)}">${safeText(analysisDisplayName('studios',x.name))}</button>`:`<span class="detail-studio-text">${safeText(analysisDisplayName('studios',x.name))}</span>`).join('<span aria-hidden="true">/</span>')}</div></div>`:""}${detailStreamingLinks(d,title)}${detailLinks(d)}</div>${seriesWatchSummary(a.id,d)}</section>`;
 
- const datePanel=date?`<div class="detail-status-completion"><div class="detail-date-current"><span>${uiIcon('book')} ${dropDate?'視聴中止した時期':'見終わった時期'}</span><strong>${safeText(savedDate)}</strong></div><details class="detail-date-disclosure"><summary>${uiIcon('edit')} ${validCompletedOn(record?.[dateField])?'時期を編集する':'時期を記録する'}</summary>${date}</details></div>`:'';
- const watchPanel=`<div class="detail-journal-cell detail-journal-watch"><div class="detail-journal-cell-heading">視聴状況</div><div class="detail-status-controls"><div class="detail-status-area">${mode==='share'?`<span class="detail-readonly">${safeText(statusLabels[a.status]||'閲覧専用')}</span>`:`<label class="sr-only" for="detailStatus">視聴状況</label><select id="detailStatus" aria-label="${safeText(title)}の視聴状況">${optionHtml}</select>`}</div>${status==='planned'&&mode!=='share'?nextWatchToggleMarkup(a):''}</div>${progressMarkup(a,d.episodes||a.episodes,true)}${datePanel}</div>`;
+ const datePanel=date?`<div class="detail-status-completion"><div class="detail-date-current"><span>${uiIcon('book')} ${dropDate?'視聴中止した時期':(rewatchSession(record)||rewatchEntries(record).length)?'初回の視聴完了時期':'見終わった時期'}</span><strong>${safeText(savedDate)}</strong></div><details class="detail-date-disclosure"><summary>${uiIcon('edit')} ${validCompletedOn(record?.[dateField])?'時期を編集する':'時期を記録する'}</summary>${date}</details></div>`:'';
+ const watchPanel=`<div class="detail-journal-cell detail-journal-watch"><div class="detail-journal-cell-heading">視聴状況</div><div class="detail-status-controls"><div class="detail-status-area">${mode==='share'?`<span class="detail-readonly">${safeText(statusLabels[a.status]||'閲覧専用')}</span>`:`<label class="sr-only" for="detailStatus">視聴状況</label><select id="detailStatus" aria-label="${safeText(title)}の視聴状況">${optionHtml}</select>`}</div>${status==='planned'&&mode!=='share'?nextWatchToggleMarkup(a):''}</div>${progressMarkup(a,d.episodes||a.episodes,true)}${datePanel}${rewatchMarkup(record)}</div>`;
  const reviewPanel=`<div class="detail-journal-cell detail-journal-review">${mode==='share'?(publicReviewMarkup(a)||'<div class="detail-journal-cell-heading">自分の評価</div><p class="detail-journal-empty">共有されている評価はありません</p>'):(reviewDetail(a)||'<div class="detail-journal-cell-heading">自分の評価</div><p class="detail-journal-empty">「見てる」などに登録すると★評価を記録できます</p>')}</div>`;
  const detailNote=saved[a.id]?readNote(saved[a.id]):null;
 
@@ -8563,7 +8831,7 @@ async function detailMoreEpisodes(){const a=detailActiveItem;if(!a||detailEpisod
  catch{if(token===detailNonce)toast('エピソードを追加取得できませんでした','error')}
  finally{if(token===detailNonce){detailEpisodeBusy=false;renderDetailParts(token)}}
 }
-function closeDetail(restoreScroll=true){if(!document.body.classList.contains('view-detail'))return;if(document.body.classList.contains('view-studio'))studioCloseUi();seriesExploreGeneration++;detailNonce++;detailActiveItem=null;detailHistorySteps=0;document.body.classList.remove('view-detail');$('#detailView').classList.add('hidden');$('#detailContent').innerHTML='';if(restoreScroll&&pendingViewRender)render();else pendingViewRender=false;$('#breadcrumb').textContent=mode==='saved'?'マイリスト':mode==='share'?'共有リスト':mode==='ranking'?'ランキング':mode==='annual'?'年間まとめ':'アニメを探す';if(restoreScroll)window.scrollTo({top:detailReturnScroll,behavior:'instant'})}
+function closeDetail(restoreScroll=true){if(!document.body.classList.contains('view-detail'))return;if(document.body.classList.contains('view-studio'))studioCloseUi();seriesExploreGeneration++;detailNonce++;detailActiveItem=null;detailHistorySteps=0;document.body.classList.remove('view-detail');$('#detailView').classList.add('hidden');$('#detailContent').innerHTML='';if(restoreScroll&&pendingViewRender)render();else pendingViewRender=false;$('#breadcrumb').textContent=mode==='saved'?'マイリスト':mode==='share'?'共有リスト':mode==='ranking'?'ランキング':mode==='annual'?'年間まとめ':'アニメを探す';if(restoreScroll){renderTodayMemory();window.scrollTo({top:detailReturnScroll,behavior:'instant'})}}
 $('#detailBack').addEventListener('click',()=>{
  if(aniHistoryReady&&aniHistoryDepth>0&&history.state?.__aniLogRouteV1){const steps=Math.min(aniHistoryDepth,Math.max(1,detailHistorySteps||1));history.go(-steps);return}
  if(aniPathRoute?.kind==='anime'&&aniHistoryDepth===0){

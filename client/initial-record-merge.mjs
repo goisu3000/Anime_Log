@@ -89,6 +89,7 @@ function resolveRecord(local,remote,preview,now){
   const parts=conflict.path.split('/').map(x=>x.replaceAll('~1','/').replaceAll('~0','~'));
   if(parts.length<3)continue;
   if(progressFields.has(parts[2])||groupFields.has(parts[2])||metadataFields.has(parts[2]))continue;
+  if(parts[2]==='rewatchHistory'&&parts.length===4&&(local.rewatchHistory?.[parts[3]]===null||remote.rewatchHistory?.[parts[3]]===null)){out.rewatchHistory[parts[3]]=null;continue;}
   const source=prefer==='local'?local:remote;
   let node=out,from=source;
   for(let i=2;i<parts.length-1;i++){

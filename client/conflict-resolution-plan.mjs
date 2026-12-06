@@ -11,7 +11,7 @@ function put(s,path,source){const keys=parts(path);let parent=s;for(const k of k
  const key=keys.at(-1);if(['__proto__','constructor','prototype'].includes(key))stop('UNSAFE_PATH');if(source.missing)delete parent[key];else parent[key]=cp(source.value);
 }
 const category=p=>{const k=parts(p);return k[0]==='settings'?'settings':k[2]==='watchedEpisodes'?'progress':k[2]==='status'?'status':k[2]?.startsWith('note')?'note':k[2]?.startsWith('review')?'review':'other'};
-const fields={watchedEpisodes:'視聴話数',status:'視聴状況',review:'評価',overall:'総合評価',aspects:'詳細評価',story:'ストーリー',visual:'映像',character:'キャラクター',music:'音楽',note:'メモ',text:'メモ',noteDeletedAt:'メモの削除',reviewDeletedAt:'評価の削除',completedOn:'視聴完了日',droppedOn:'視聴中止時期',streamPreference:'視聴サイト',weeklySchedule:'週間予定',weeklyOptions:'カレンダー設定',updatedAt:'更新情報',rankUpdatedAt:'順位情報'};
+const fields={watchedEpisodes:'視聴話数',status:'視聴状況',review:'評価',overall:'総合評価',aspects:'詳細評価',story:'ストーリー',visual:'映像',character:'キャラクター',music:'音楽',note:'メモ',text:'メモ',noteDeletedAt:'メモの削除',reviewDeletedAt:'評価の削除',completedOn:'視聴完了日',droppedOn:'視聴中止時期',rewatchHistory:'再視聴記録',rewatchSession:'再視聴の進捗',streamPreference:'視聴サイト',weeklySchedule:'週間予定',weeklyOptions:'カレンダー設定',updatedAt:'更新情報',rankUpdatedAt:'順位情報'};
 function label(path){const keys=parts(path);return fields[keys.at(-1)]??fields[keys[2]]??'保存内容'}
 function state(s,id){return own(s.records,id)?{kind:'live',record:cp(s.records[id])}:own(s.tombstones,id)?{kind:'deleted',deletedAt:s.tombstones[id].deletedAt}:{kind:'unknown'}}
 function rankComponents(snapshots,ids){
@@ -54,6 +54,21 @@ export function buildConflictReview(base,local,remote){
   units.push({kind:'ranking',category:'ranking',dangerous:works.some(w=>ids.includes(parts(w.path)[1])),label:'順位・評価グループ全体',ratings,memberIds:ids,paths:conflicts.map(c=>c.path),options:{local:option(local),remote:option(remote)}});
   conflicts.forEach(c=>used.add(c.path));
  }
+ // If the same ongoing round is completed/cancelled on one device and
+ // its progress is edited on the other, the chosen session and its own
+ // terminal event must travel together. Do not touch unrelated history IDs.
+ for(const c of merge.conflicts){
+  const p=parts(c.path);if(p[0]!=='records'||p[2]!=='rewatchSession'||p.length!==3||used.has(c.path))continue;
+  const id=p[1],match=/^(rw-[0-9a-f]{32})\|(watching|paused)\|\d{1,4}$/.exec(base.records[id]?.rewatchSession??'');if(!match)continue;
+  const key=match[1],l=local.records[id],r=remote.records[id];if(!l||!r)continue;
+  const active=x=>typeof x.rewatchSession==='string'&&x.rewatchSession.startsWith(key+'|')&&!own(x.rewatchHistory,key);
+  const terminal=x=>own(x.rewatchHistory,key);
+  if(!((active(l)&&terminal(r))||(active(r)&&terminal(l))))continue;
+  const eventPath='records/'+id.replaceAll('~','~0').replaceAll('/','~1')+'/rewatchHistory/'+key;
+  const option=x=>active(x)?{value:x.rewatchSession}:{value:x.rewatchHistory[key]===null?'再視聴を中止':'再視聴完了：'+x.rewatchHistory[key]};
+  units.push({kind:'rewatch-session',category:'progress',dangerous:false,recordId:id,title:l.title??r.title,label:'再視聴の進捗と完了',paths:[c.path,eventPath],options:{local:option(l),remote:option(r)}});
+  used.add(c.path);used.add(eventPath);
+ }
  for(const c of merge.conflicts){
   if(used.has(c.path))continue;const p=parts(c.path);
   if(works.some(w=>parts(w.path)[1]===p[1]))continue;
@@ -95,6 +110,11 @@ export function applyConflictChoices({review,base,local,remote,choices}={}){
    if(choice.source==='manual'){
     if(u.property!=='note'||typeof choice.value!=='string'||!choice.value.trim()||choice.value.trim().length>500)stop('MANUAL_VALUE_NOT_SUPPORTED');record.note={text:choice.value.trim(),updatedAt:new Date().toISOString()};delete record.noteDeletedAt;
    }else for(const key of [u.property,u.property+'DeletedAt']){if(own(source(choice.source).records[u.recordId],key))record[key]=cp(source(choice.source).records[u.recordId][key]);else delete record[key]}
+   continue;
+  }
+  if(u.kind==='rewatch-session'){
+   if(choice.source==='manual')stop('GROUP_SOURCE_REQUIRED');
+   for(const path of u.paths)put(next,path,at(source(choice.source),path));
    continue;
   }
   if(u.kind==='field'){
